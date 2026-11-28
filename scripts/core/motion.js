@@ -5,11 +5,11 @@
  * Never throws; every public function is safe to call before init, twice, or with missing hooks.
  *
  * WHAT INIT DOES (initMotion(), idempotent)
- *   - registers ScrollTrigger, SplitText, Flip, CustomEase and ScrollToPlugin once (all re-exported below, so
- *     every module shares one gsap instance: `import { gsap, ScrollTrigger } from './motion.js'`)
+ *   - registers ScrollTrigger and SplitText once (re-exported below so every module shares one gsap instance:
+ *     `import { gsap, ScrollTrigger } from './motion.js'`)
  *   - Lenis smoothing is OFF (SMOOTH_WHEEL = false, owner 2026-11-25: the lerp made wheel/trackpad scrolling feel
- *     like it was being slowed down). Every visitor gets native scroll; the Lenis path below stays for a quick revert.
- *     When enabled it would start only on fine pointers with motion allowed.
+ *     like it was being slowed down). Every visitor gets native scroll; the Lenis path below stays as a lazy dynamic
+ *     import for a quick revert. When enabled it starts only on fine pointers with motion allowed.
  *   - syncs Lenis with ScrollTrigger on the GSAP ticker (lenis.on('scroll', ScrollTrigger.update),
  *     gsap.ticker.add(raf), lagSmoothing(0)); lagSmoothing is restored when Lenis is torn down
  *   - follows live changes: reduced-motion toggled in the OS, pointer type changing (devtools device mode,
@@ -51,20 +51,16 @@
  *                                      motion.js supplies the Lenis stop/start policy. Menus, dialogs, intro use it.
  *   isScrollLocked()                   true while any key is held
  *   headerHeight()                     resolved --header-h in px
- *   gsap, ScrollTrigger, SplitText, Flip, CustomEase, ScrollToPlugin   re-exports
+ *   gsap, ScrollTrigger, SplitText      re-exports
  */
 
 import { gsap } from '../../vendor/gsap/index.js';
 import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
 import { SplitText } from '../../vendor/gsap/SplitText.js';
-import { Flip } from '../../vendor/gsap/Flip.js';
-import { CustomEase } from '../../vendor/gsap/CustomEase.js';
-import { ScrollToPlugin } from '../../vendor/gsap/ScrollToPlugin.js';
-import Lenis from '../../vendor/lenis/lenis.js';
 import { lockScroll, unlockScroll, isScrollLocked, applyScrollLock, setLockHandler } from './lock.js';
 
 export { lockScroll, unlockScroll, isScrollLocked };
-export { gsap, ScrollTrigger, SplitText, Flip, CustomEase, ScrollToPlugin };
+export { gsap, ScrollTrigger, SplitText };
 
 const root = document.documentElement;
 const mq = (q) => { try { return matchMedia(q); } catch { return null; } };
@@ -118,31 +114,42 @@ const wantSmooth = () => {
 /* ---------- Lenis lifecycle ---------- */
 
 let settleBound = false;
+let lenisLoading = null;
 
 function startLenis() {
-  if (lenis) return;
-  try {
-    lenis = new Lenis({ autoRaf: false, lerp, smoothWheel: true, syncTouch: false, allowNestedScroll: true, anchors: false });
-    lenis.on('scroll', ScrollTrigger.update);
-    // Lenis quirk: a native scroll event that arrives with zero velocity (a layout shift right after a jump) sets
-    // isScrolling = 'native' but never arms the timer that clears it, so html.lenis-scrolling can stay for good.
-    // Once the page has been quiet for 450ms, clear that state ourselves (a 'smooth' run is left alone).
-    if (!settleBound) {
-      settleBound = true;
-      let quiet = 0;
-      window.addEventListener('scroll', () => {
-        clearTimeout(quiet);
-        quiet = setTimeout(() => { try { if (lenis && lenis.isScrolling === 'native') lenis.isScrolling = false; } catch {} }, 450);
-      }, { passive: true });
-    }
-    tick = (time) => { try { lenis && lenis.raf(time * 1000); } catch {} };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    if (isScrollLocked()) lenis.stop();
-  } catch {
-    lenis = null;
-    tick = null;
-  }
+  if (lenis || lenisLoading) return;
+  lenisLoading = import('../../vendor/lenis/lenis.js')
+    .then(({ default: Lenis }) => {
+      if (!wantSmooth() || lenis) return;
+      lenis = new Lenis({ autoRaf: false, lerp, smoothWheel: true, syncTouch: false, allowNestedScroll: true, anchors: false });
+      lenis.on('scroll', ScrollTrigger.update);
+      // Lenis quirk: a native scroll event that arrives with zero velocity (a layout shift right after a jump) sets
+      // isScrolling = 'native' but never arms the timer that clears it, so html.lenis-scrolling can stay for good.
+      // Once the page has been quiet for 450ms, clear that state ourselves (a 'smooth' run is left alone).
+      if (!settleBound) {
+        settleBound = true;
+        let quiet = 0;
+        window.addEventListener('scroll', () => {
+          clearTimeout(quiet);
+          quiet = setTimeout(() => { try { if (lenis && lenis.isScrolling === 'native') lenis.isScrolling = false; } catch {} }, 450);
+        }, { passive: true });
+      }
+      tick = (time) => { try { lenis && lenis.raf(time * 1000); } catch {} };
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+      if (isScrollLocked()) lenis.stop();
+      root.classList.toggle('is-smooth-scroll', !!lenis);
+      applyScrollLock();
+      refresh();
+      document.dispatchEvent(new CustomEvent('motion:change', { detail: { reduced: reducedMotion(), smooth: !!lenis } }));
+    })
+    .catch(() => {
+      lenis = null;
+      tick = null;
+    })
+    .finally(() => {
+      lenisLoading = null;
+    });
 }
 
 function stopLenis() {
@@ -252,7 +259,7 @@ export function initMotion(options = {}) {
     if (!initialised) {
       initialised = true;
       if (Number.isFinite(options.lerp)) lerp = options.lerp;
-      try { gsap.registerPlugin(ScrollTrigger, SplitText, Flip, CustomEase, ScrollToPlugin); } catch {}
+      try { gsap.registerPlugin(ScrollTrigger, SplitText); } catch {}
       try { ScrollTrigger.config({ ignoreMobileResize: true }); } catch {}
       watchPreference();
       syncMode();

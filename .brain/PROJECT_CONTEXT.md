@@ -36,7 +36,7 @@ live in [DECISIONS.md](DECISIONS.md).
 - **Live (pre-v5)**: [mcleinjeionza.vercel.app](https://mcleinjeionza.vercel.app/) (Vercel project `onzamj`; the old
   `onzamj.vercel.app` still redirects with a temporary 307).
 - **Instrument redesign (v5)** is implemented in the working tree (uncommitted, not yet deployed); `assets/images/og-image.jpg`
-  and its alt text still reflect the 2026-11-18 Signal hero pending regeneration.
+  was regenerated from the current hero on 2026-11-28 (alt text unchanged and still accurate).
 - Google Search Console verified, sitemap submitted, indexing requested (2026-11-03); indexing/ranking still
   unconfirmed. See [SEO_SETUP.md](SEO_SETUP.md).
 - Open work is in [TODO.md](TODO.md). Owner design rules live in [DECISIONS.md](DECISIONS.md).

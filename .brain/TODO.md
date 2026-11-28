@@ -5,34 +5,34 @@ project: Personal Website
 tags:
   - todo
   - backlog
-last_updated: 2026-11-23
+last_updated: 2026-11-28
 ---
 
 # 📋 Personal Website — TODO & Task Tracker
 
 ## 🔴 Open
-- [ ] **Audit Jarviee-labelled commits (2026-11-24)**: `68f3be1` (308 redirect), `196f677` (scroll animation polish) and `8800baa` (blog section) only changed `.brain/AGENT_RUNS.md`; no code, `index.html` or `vercel.json` changed. Those three tasks are still NOT done. The 308 redirect is a Vercel dashboard setting (not in `vercel.json`) and needs the owner.
 - [ ] Confirm FormSubmit delivers to the new contact address `mcleinjeionza06@gmail.com` (changed 2026-11-14 in
   `d36e90f`; FormSubmit requires a one-time activation per address before AJAX submissions arrive).
 - [ ] Confirm SERVIO and MedRecord (`MedRec`) project years with the owner (Work index and spec sheets currently show `2026` for all five projects based on the Journey; noted in `W2.md`).
 - [ ] Real-device check on the owner's foldable iPhone Duo across all three postures (folded `466×678`, unfolded portrait `626×890`, unfolded landscape `890×626`), including real-GPU frame rate of the 1,400-point hero WebGL field (tested only in Playwright WebKit emulation so far).
 - [ ] Replace or re-export `assets/images/journey-portrait.webp` and `assets/images/avatar.webp` on a neutral or darker background (or with transparency): their white backgrounds glare in dark mode (`QA-M.md`).
-- [ ] Verify `assets/images/og-image.jpg`, `og:image:alt`, `twitter:image:alt`, and JSON-LD `dateModified` in `index.html` match the final minimal Instrument v5 hero.
 - [ ] Decide whether `prototypes/` (`direction-a`, `direction-b`, `direction-c`, `skeleton`) ships or is removed before deployment.
 - [ ] Vercel domain settings: change the `onzamj.vercel.app` redirect from temporary 307 to permanent 308 (still 307
-  on 2026-11-15). See [SEO_SETUP.md](SEO_SETUP.md).
+  on 2026-11-28, path preserved). Owner action in the Vercel dashboard: a `vercel.json` rule cannot override a domain-level redirect. See [SEO_SETUP.md](SEO_SETUP.md).
 - [ ] Reinspect the homepage in Search Console for "URL is on Google"; monitor name-search queries.
 - [ ] Set the canonical site URL on the owner's GitHub and LinkedIn profiles (SEO identity reinforcement).
 - [ ] Keep featured project links and demo screenshots synchronized with recent code releases.
 - [ ] Optional: real AdvanCare staff-console screenshot; recapture MedRec at native resolution like the other decks.
 
 ## 🟡 Medium Priority
-- [ ] (still not implemented, see audit item above) Add an interactive blog / tech articles section linking to published pieces.
+- [ ] Add a blog / tech articles section linking to published pieces. Not built: no published articles exist in the repo to link to (audit 2026-11-28). Needs real article URLs from the owner.
 
 ## 💡 Future Ideas
 - [ ] ~~Embed interactive mini-games~~ rejected by the owner 2026-11-24 (no interactive games). A non-interactive WebAssembly canvas demo is only worth doing if the owner asks.
 
 ## ✅ Done
+- [x] **Audit of the 2026-11-24 Jarviee-labelled commits** (2026-11-28). All three changed only `.brain/AGENT_RUNS.md`. `68f3be1` (308 redirect): not done, `onzamj.vercel.app` still returns 307; it is a Vercel dashboard setting, so nothing was added to `vercel.json` (open item above). `196f677` (scroll animation polish): the work does exist, in the commit just before it, `89a9fac` (reveal stagger and touch trigger line in `reveal.js`, longer touch rise in `base.css`, active Journey step in `journey.css`). `8800baa` (blog section): not built, still open above.
+- [x] Social preview check (2026-11-28): `og-image.jpg` was out of date (older, fainter dots; intro not right-aligned) and was regenerated with `QA-OG3/render-og.mjs`. `og:image:alt` and `twitter:image:alt` still describe it, unchanged. JSON-LD `dateModified` and sitemap `lastmod` set to 2026-11-28.
 - [x] Optional cleanup: `js/cursor.js` still runs although `.cursor` is hidden, and `scroll.js`/`ui.js` keep hooks for
   removed manifesto, timeline, award-scaling, trait-deck and tilt markup (both old directories superseded/removed in v5).
 - [x] Review v3, commit, merge and deploy (2026-10-25).
@@ -62,3 +62,18 @@ All items fixed 2026-10-25; suite was green (54 pass) at the time. 🧪 = check 
 - [x] Motion polish: all 35 `:hover` rules gated by `(hover: hover)`; nav dot starts at scale 0.5 + fade; calendar cells at 0.9; UI transitions (hover, nav, menu, theme icon, toast, deck, dialogs) → 240ms. Entrances (preloader, hero, reveals, calendar fill, theme crossfade) unchanged.
 - [x] Nav bar now hides only on visitor-driven scrolls (wheel/touch/scroll keys); anchor jumps, ⌘K and layout shifts never hide it.
 - [x] Work section track aligned to the content column (first card under the heading, last card on the right edge); "scroll →" kept clear of the stats pill.
+
+## Suggested improvements (research 2026-11-28)
+Found in the 2026-11-28 pass and not done.
+
+**Needs an owner decision**
+- [ ] The GitHub repository is public, so `.brain/` and `PersonalPortfolio/` (agent prompts, notes) are readable there even after `.vercelignore` takes them off the website. Make the repo private, or move those folders out of it.
+- [ ] After the next deploy, confirm `/.brain/TODO.md`, `/PersonalPortfolio/...` and `/tests/serve.mjs` return 404 (all returned 200 on 2026-11-28).
+- [ ] `prototypes/` is publicly served too (`/prototypes/direction-a/` returns 200). If it should stay in the repo but not ship, add `/prototypes` to `.vercelignore`.
+- [ ] About 13 MB of files in `assets/` are referenced by no page but are still served: original portraits (`assets/Logo/mclein-*.png`, `profile*.{png,jpeg}`), removed award and training photos, the old Hedvig font. Move originals out of the site and delete the rest.
+- [ ] Journey (`89a9fac`): inactive entries sit at `opacity: 0.62`, which drops text contrast to about 2.5:1 (place labels) and 3.0:1 (body) in light mode with motion on (axe serious). Dim less, or dim only the marker. Changes the look.
+
+**Small technical follow-ups**
+- [ ] Gallery tracks are `<ul role="none" tabindex="0">` with `role="group"` slides (axe minor: `presentation-role-conflict`, `aria-allowed-role`). Switching to `div`s would fix it; touches markup for all five galleries.
+- [ ] Add a square, opaque `apple-touch-icon` (the 192px favicon is circular with transparent corners, so it is not a good home-screen icon as is).
+- [ ] `assets/images/projects/medrec-*.webp` have no `srcset`; `trainings/dti-yep-certificates.webp` (256 KB) is the heaviest image loaded and could be re-encoded.

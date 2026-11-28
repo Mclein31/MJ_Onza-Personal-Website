@@ -5,12 +5,21 @@ project: Personal Website
 tags:
   - changelog
   - history
-last_updated: 2026-11-25
+last_updated: 2026-11-28
 ---
 
 # 📜 Personal Website — Changelog
 
 Newest first. Entries dated 2026-10-31 and older (including the versioned 1.0.0–3.0.0 releases) are archived verbatim in [archive/CHANGELOG_ARCHIVE.md](archive/CHANGELOG_ARCHIVE.md).
+
+## 2026-11-28 — Social preview refresh, lighter JS, internal files kept off the site
+Not deployed.
+- **Social preview**: regenerated `assets/images/og-image.jpg` from the current hero (heavier dots, right-aligned intro); `render-og.mjs` now uses the installed Chrome. Alt texts unchanged. JSON-LD `dateModified` and sitemap `lastmod` set to 2026-11-28.
+- **JS** (`motion.js`): dropped the unused `Flip`, `CustomEase` and `ScrollToPlugin` imports and made Lenis a lazy import, so none of the four files is downloaded. The `SMOOTH_WHEEL` one-line revert was checked in Chrome and still starts Lenis.
+- **CSS** (`base.css`): removed a duplicate `.sr-only` rule.
+- **Delivery**: new `.vercelignore` keeps `.brain/`, `PersonalPortfolio/`, `.vscode/`, tests and test output off the website (the live site served them on 2026-11-28; takes effect on the next deploy). `vercel.json` adds `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and a no-cache rule for `/index.html`.
+- **Audit**: of the 2026-11-24 Jarviee-labelled commits, only the scroll polish exists in code (`89a9fac`); the 308 redirect is still a dashboard task and the blog section was not built. Details in TODO.md.
+- **Verified**: full `playwright test` 104 passed, 6 skipped; `node --test tests/stats-api.node.mjs` 4 passed.
 
 ## 2026-11-25 — Native scroll, right-aligned hero intro, aligned contact handles
 - **Scroll**: Lenis smooth-wheel turned off (`SMOOTH_WHEEL = false` in `scripts/core/motion.js`); desktop and laptop now scroll natively. Two `test:v5` assertions that expected Lenis were updated.

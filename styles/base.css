@@ -426,7 +426,6 @@ html.has-reveal:not(.reveal-live) :is([data-reveal], [data-scan] :is(img, video,
 }
 
 /* ---- Functional minimum carried over from the skeleton (keep; restyle freely) ---- */
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 [hidden] { display: none !important; }
 [id] { scroll-margin-top: var(--header-h, var(--nav-h, 56px)); }
 .form__hp { position: absolute; left: -9999px; }

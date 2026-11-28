@@ -7,7 +7,7 @@ tags:
   - portfolio
   - web
   - serverless
-last_updated: 2026-11-24
+last_updated: 2026-11-28
 ---
 
 # 🏛️ Personal Website — Architecture
@@ -83,7 +83,7 @@ The old `js/` directory was removed. `scripts/main.js` is the single module entr
 ### Core Init Order (`scripts/main.js`)
 1. `theme` (`scripts/core/theme.js`) — `initTheme()`: syncs `[data-theme-toggle]`, `aria-pressed`, `data-theme-current`, and `meta[name="theme-color"]` from `--theme-color-light/dark`; drives circular `document.startViewTransition()` with `--theme-x/--theme-y/--theme-r` (instant under reduced motion); listens to OS changes until `localStorage['portfolio-theme']` is explicitly set. Flash-free bootstrap runs inline in `<head>`.
 2. `intro` (`scripts/core/intro.js`) — `initIntro()`: owns the once-per-session intro gate (details below).
-3. `motion` (`scripts/core/motion.js`) — `initMotion()`: registers GSAP `ScrollTrigger`, `SplitText`, `Flip`, `CustomEase`, and `ScrollToPlugin` (re-exported so all modules share one instance); initializes Lenis (`lerp: 0.1`, `syncTouch: false`, `allowNestedScroll: true`, `anchors: false`) only when `(pointer: fine)` and motion is not reduced (rebuilding live on preference changes); attaches the Lenis lock handler to `lock.js`; debounces `refresh()` on late image/video loads.
+3. `motion` (`scripts/core/motion.js`) — `initMotion()`: registers GSAP `ScrollTrigger` and `SplitText` (re-exported so all modules share one instance; `Flip`, `CustomEase` and `ScrollToPlugin` stay in `vendor/` but are not imported, since 2026-11-28); Lenis is off (`SMOOTH_WHEEL = false`) and `vendor/lenis/lenis.js` is only lazy-imported if the flag is turned on (then `lerp: 0.1`, `syncTouch: false`, `allowNestedScroll: true`, `anchors: false`, for `(pointer: fine)` with motion allowed, rebuilt live on preference changes); attaches the Lenis lock handler to `lock.js`; debounces `refresh()` on late image/video loads.
 4. `nav` (`scripts/core/nav.js`) — `initNav()` (skipped if `motion.js` failed): scroll-spy across the 8 `[data-nav]` links, header hide/show past `[data-hero]` with an 8px dead zone, phone menu drawer (`[data-menu]`, Tab trap, `[data-menu-inert]`, `Escape`, click-outside, auto-close at desktop width), and `a[href="#id"]` routing via `motion.scrollTo` + `pushState` + target focus.
 5. `toast` (`scripts/core/toast.js`) — `initToast()`: manages `[data-toast]` / `[data-toast-text]` polite live region and `toast:show` events.
 6. `page` (`scripts/core/page.js`) — `initPage()`: updates `[data-year]` and handles delegated `[data-copy]` clicks with clipboard fallback, `[data-copy-label]` toast, `data-state="copied"`, and `copy:done`.
