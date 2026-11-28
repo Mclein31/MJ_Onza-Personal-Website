@@ -71,9 +71,9 @@ Found in the 2026-11-28 pass and not done.
 - [ ] After the next deploy, confirm `/.brain/TODO.md`, `/PersonalPortfolio/...` and `/tests/serve.mjs` return 404 (all returned 200 on 2026-11-28).
 - [ ] `prototypes/` is publicly served too (`/prototypes/direction-a/` returns 200). If it should stay in the repo but not ship, add `/prototypes` to `.vercelignore`.
 - [ ] About 13 MB of files in `assets/` are referenced by no page but are still served: original portraits (`assets/Logo/mclein-*.png`, `profile*.{png,jpeg}`), removed award and training photos, the old Hedvig font. Move originals out of the site and delete the rest.
-- [ ] Journey (`89a9fac`): inactive entries sit at `opacity: 0.62`, which drops text contrast to about 2.5:1 (place labels) and 3.0:1 (body) in light mode with motion on (axe serious). Dim less, or dim only the marker. Changes the look.
+- [x] Journey (`89a9fac`): inactive entries sit at `opacity: 0.62`, which drops text contrast to about 2.5:1 (place labels) and 3.0:1 (body) in light mode with motion on (axe serious). Dim less, or dim only the marker. Changes the look. (2026-11-28: replaced `opacity: 0.62` with `--ink-3`/`--ink-2` color dimming in `styles/journey.css`, ≥5.0:1 contrast).
 
 **Small technical follow-ups**
-- [ ] Gallery tracks are `<ul role="none" tabindex="0">` with `role="group"` slides (axe minor: `presentation-role-conflict`, `aria-allowed-role`). Switching to `div`s would fix it; touches markup for all five galleries.
-- [ ] Add a square, opaque `apple-touch-icon` (the 192px favicon is circular with transparent corners, so it is not a good home-screen icon as is).
-- [ ] `assets/images/projects/medrec-*.webp` have no `srcset`; `trainings/dti-yep-certificates.webp` (256 KB) is the heaviest image loaded and could be re-encoded.
+- [x] Gallery tracks are `<ul role="none" tabindex="0">` with `role="group"` slides (axe minor: `presentation-role-conflict`, `aria-allowed-role`). Switching to `div`s would fix it; touches markup for all five galleries. (2026-11-28: switched all 5 galleries in `index.html` to `div`).
+- [x] Add a square, opaque `apple-touch-icon` (the 192px favicon is circular with transparent corners, so it is not a good home-screen icon as is). (2026-11-28: added 180×180 opaque `assets/Logo/apple-touch-icon.png` and linked in `index.html` and `404.html`).
+- [x] `assets/images/projects/medrec-*.webp` have no `srcset`; `trainings/dti-yep-certificates.webp` (256 KB) is the heaviest image loaded and could be re-encoded. (2026-11-28: added `800w`/`1600w` variants + `srcset` for `medrec-{1,2,3}` and `800w`/`1200w` variants + re-encoded `dti-yep-certificates.webp`).

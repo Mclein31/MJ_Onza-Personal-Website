@@ -110,13 +110,13 @@
   box-shadow: inset 0 0 0 1px var(--orange);
 }
 
-html.has-reveal .journey__year:not(.is-active) .journey__when,
-html.has-reveal .journey__year:not(.is-active) .journey__body.is-in {
-  opacity: 0.62;
+html.has-reveal .journey__year:not(.is-active) .journey__label,
+html.has-reveal .journey__year:not(.is-active) .journey__copy {
+  color: var(--ink-3);
 }
-html.has-reveal .journey__when,
-html.has-reveal .journey__body {
-  transition: opacity 280ms var(--ease-out);
+html.has-reveal .journey__year:not(.is-active) .journey__line,
+html.has-reveal .journey__year:not(.is-active) .journey__title {
+  color: var(--ink-2);
 }
 
 /* Left columns: large tabular Geist Mono year + mono status readout */
@@ -162,6 +162,7 @@ html.has-reveal .journey__body {
   display: block;
   color: var(--ink);
   font-weight: 500;
+  transition: color 220ms ease-out;
 }
 
 /* Middle columns: aligns vertically with .section-head > h2 */
@@ -179,6 +180,7 @@ html.has-reveal .journey__body {
   letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
+  transition: color 220ms ease-out;
 }
 
 .journey__copy {
@@ -188,6 +190,7 @@ html.has-reveal .journey__body {
   color: var(--ink-2);
   max-width: 44ch;
   text-wrap: pretty;
+  transition: color 220ms ease-out;
 }
 
 .journey__cta {
@@ -288,22 +291,24 @@ html.has-reveal .journey__body {
 @media (prefers-reduced-motion: reduce) {
   .journey__marker,
   .journey__label,
-  .journey__node,
-  html.has-reveal .journey__when,
-  html.has-reveal .journey__body {
+  .journey__line,
+  .journey__title,
+  .journey__copy,
+  .journey__node {
     transition: none;
-  }
-
-  html.has-reveal .journey__year:not(.is-active) .journey__when,
-  html.has-reveal .journey__year:not(.is-active) .journey__body {
-    opacity: 1;
   }
 
   .journey__spine-fill {
     display: none;
   }
 
-  .journey__label {
+  .journey__label,
+  html.has-reveal .journey__year:not(.is-active) .journey__label,
+  html.has-reveal .journey__year:not(.is-active) .journey__line,
+  html.has-reveal .journey__year:not(.is-active) .journey__title {
     color: var(--ink);
+  }
+  html.has-reveal .journey__year:not(.is-active) .journey__copy {
+    color: var(--ink-2);
   }
 }
