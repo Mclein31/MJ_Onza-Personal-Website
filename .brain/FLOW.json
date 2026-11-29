@@ -16,8 +16,16 @@
    "label": "Single page (index)",
    "kind": "screen",
    "layer": "frontend",
-   "detail": "The one-page site: hero, work, journey, skills, awards, contact wallet and footer.",
+   "detail": "The one-page site: hero, work, about, journey, activity, stack, recognition, training, contact and footer.",
    "file": "index.html"
+  },
+  {
+   "id": "ui.404",
+   "label": "404 page",
+   "kind": "screen",
+   "layer": "frontend",
+   "detail": "Not-found page that shows the requested path, applies the saved theme and links to home and contact.",
+   "file": "404.html"
   },
   {
    "id": "ui.main",
@@ -296,8 +304,8 @@
    "label": "Recognition and training",
    "kind": "component",
    "layer": "frontend",
-   "detail": "Editorial indexes with desktop hover previews that open certificates in the lightbox.",
-   "file": "scripts/design/recognition.js"
+   "detail": "Recognition and Training sections whose proof photos open in the lightbox.",
+   "file": "index.html"
   },
   {
    "id": "ui.footer",
@@ -618,11 +626,6 @@
   },
   {
    "from": "ui.designidx",
-   "to": "ui.recognition",
-   "label": "inits"
-  },
-  {
-   "from": "ui.designidx",
    "to": "ui.footer",
    "label": "inits"
   },
@@ -730,6 +733,31 @@
    "from": "core.intro",
    "to": "ui.reveal",
    "label": "intro:done releases reveals"
+  },
+  {
+   "from": "visitor",
+   "to": "ui.404",
+   "label": "hits bad URL"
+  },
+  {
+   "from": "ext.vercel",
+   "to": "ui.404",
+   "label": "serves"
+  },
+  {
+   "from": "ui.404",
+   "to": "ui.page",
+   "label": "links home / contact"
+  },
+  {
+   "from": "ui.404",
+   "to": "store.local",
+   "label": "reads theme"
+  },
+  {
+   "from": "ui.404",
+   "to": "cfg.css",
+   "label": "styled by"
   }
  ],
  "flows": [
