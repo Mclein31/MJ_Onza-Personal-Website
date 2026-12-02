@@ -1,325 +1,698 @@
-/* hero: Instrument redesign v5. Owner: W1 foundation; grid + strip rebuilt in H2. */
-/* Spec strip, the data field (one WebGL piece over a static SVG poster), the name, the intro and the two actions,
-   then a quiet toolchain row. Desktop with a fine pointer holds the hero for half a screen while the field settles
-   onto the column hairlines; touch never pins. */
+/* hero: redesign v7 "Sticker" (BRIEF-STICKER.md §4). Owner: hero worker. Prototype: prototypes/v6-hero/stickers/.
+   A desk of matte die-cut stickers: the ALL CAPS name (one sticker per letter, orange only on its dots), torn scraps,
+   washi tape, a hand-lettered note with a doodle arrow, and the one project sticker allowed outside Work: AdvanCare
+   with its 2nd-place burst. Then the intro line, the two actions and the 24-tool row as round paper stickers.
+   Builds on styles/stickers.css (.stk label / burst / peel, .tape) and base.css (.btn). Owner rules: no status or
+   "live" dots, no gloss or holographic sheen (flat fills, a white die-cut edge, one soft shadow), no WebGL field.
 
-/* ONE GRID. Every vertical line, tick and text edge below is derived from the .container grid (12 columns, 4 on
-   phones, margin --m, gutter --g, the same 2400px cap): a column line sits at the gutter centre, so line k is at
-   (box-left + --m - --g/2) + k * (column + --g). Text sits --g/2 inside its column line. Nothing here uses 100vw. */
-.hero { position: relative; --hair: var(--rule-2); }
+   COMPOSITION (round 2, owner: "nothing may overlap the note or the name"). The collage is one box (.hero__wrap)
+   that holds everything it shows: a top band for the hi-I'm note, its arrow, a tool sticker and the sparkles, the
+   name, and the AdvanCare prize as a grid item (so its real height grows the box). The desk row never shrinks below
+   that box, so centring can never push the note into the label or the prize into the buttons. Two arrangements:
+   "MCLEIN · JEI / ONZA." with the prize hanging under JEI (most screens), and three stacked rows with the prize
+   below (narrow portrait phones). Every spot is in em of the name, measured from the h1's top-left corner. */
+
+.hero {
+  position: relative;
+  height: max(100svh, 560px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: clip;
+}
 html.is-intro [data-hero] { opacity: 0; }
 
-.hero__stage {
-  position: relative;
-  height: 100svh;
-  min-height: 620px;
-}
-@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
-  html.has-reveal .hero__hold { height: 150svh; min-height: 930px; }
-  html.has-reveal .hero__stage { position: sticky; top: 0; }
-}
-/* Phones and tablets get the same hold while the dots settle, when the whole hero fits on screen */
-@media (max-width: 960px) and (min-height: 620px), (min-width: 961px) and (pointer: coarse) and (min-height: 620px) {
-  html.has-reveal .hero__hold { height: 150svh; }
-  html.has-reveal .hero__stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
-  html.has-reveal .hero__inner { height: 100%; min-height: 0; }
-}
-
-/* Column hairlines at gutter centres (the loader draws the same ones) */
-.hero__cols { position: absolute; inset: 0; height: 100%; pointer-events: none; }
-.hero__cols i { position: relative; }
-.hero__cols i::before,
-.hero__cols i:last-child::after {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0;
-  left: calc(var(--g) / -2);
-  width: 1px;
-  background: var(--hair);
-  transform-origin: 50% 0;
-}
-.hero__cols i:last-child::after { left: auto; right: calc(var(--g) / -2); }
-
-.hero__inner {
+/* the first screen: top row, desk, foot */
+.hero__sheet {
   position: relative;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding-top: calc(var(--nav-h) + env(safe-area-inset-top));
-  padding-bottom: clamp(18px, 3.2vh, 40px);
-}
-
-/* ---- status line: one quiet line above the name (the old four-cell strip is gone) ---- */
-.hero__status {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-block: 0 clamp(14px, 2.2vh, 22px);
-  margin-top: clamp(16px, 3vh, 36px); /* breathing room under the stage labels (owner: hero felt crowded) */
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.3;
-  color: var(--ink-2);
-}
-/* text starts at --m (the first column line sits --g/2 left of it), the same edge as the name, intro and buttons */
-/* status square: static, no pulse */
-.hero__dot { flex: none; width: 6px; height: 6px; background: var(--orange); }
-
-/* the toolchain row's rule runs from the first column line to the last, the same extent as the vertical hairlines */
-.hero__tools::after {
-  content: '';
-  position: absolute;
-  left: calc(var(--m) - var(--g) / 2);
-  right: calc(var(--m) - var(--g) / 2);
-  bottom: 0;
-  height: 1px;
-  background: var(--hair);
-  pointer-events: none;
-}
-
-/* ---- the plot: where the field streams ---- */
-/* the plot is exactly the container box (never 100vw), so the field, the axis and the column lines share one frame */
-.hero__plot {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 180px;
-  width: 100%;
-  max-width: 2400px;
-  align-self: center;
-}
-.hero__canvas,
-.hero__poster {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hero__canvas { opacity: 0; transition: opacity 600ms ease-out; }
-.hero__poster { transition: opacity 600ms ease-out; }
-.hero__plot.is-gl-ready:not(.is-gl-fallback) .hero__canvas { opacity: 1; }
-.hero__plot.is-gl-ready:not(.is-gl-fallback) .hero__poster { opacity: 0; }
-.hero__poster i {
-  position: absolute;
-  inset: 0;
-  -webkit-mask: var(--mask) 0 0 / 100% 100% no-repeat;
-  mask: var(--mask) 0 0 / 100% 100% no-repeat;
-}
-.hero__poster-grey { --mask: url('/assets/images/hero-field-grey.svg'); background: var(--field); }
-.hero__poster-orange { --mask: url('/assets/images/hero-field-orange.svg'); background: var(--orange); }
-/* the still frame matches the live points */
-.hero__poster-grey { opacity: 0.85; }
-.hero__poster-orange { opacity: 1; }
-:root[data-theme='dark'] .hero__poster-grey { opacity: 0.9; }
-/* phones have a 4-column grid, so the still frame is drawn for stage lines 1, 2, 3 of 4 */
-@media (max-width: 720px) {
-  .hero__poster-grey { --mask: url('/assets/images/hero-field-grey-phone.svg'); }
-  .hero__poster-orange { --mask: url('/assets/images/hero-field-orange-phone.svg'); }
-}
-
-/* Stage labels sit centred ON column lines 2, 6 and 10 (lines 1, 2, 3 of 4 on phones): the box is the content width,
-   so line k is at (100% + --g) * k / n - --g / 2. The label's ground cuts the hairline behind it. */
-.hero__axis {
-  display: none;
-  --n: 12;
-  position: absolute;
-  left: var(--m); right: var(--m);
-  bottom: 10px;
-  height: 20px;
-}
-.hero__axis li {
-  --l: var(--l12);
-  position: absolute;
-  left: calc((100% + var(--g)) * var(--l) / var(--n) - var(--g) / 2);
-  bottom: 0;
-  transform: translateX(-50%);
-  padding: 0 6px;
-  background: var(--bg);
-}
-.hero__axis li::before {
-  content: '';
-  position: absolute;
-  left: 50%; bottom: calc(100% + 5px);
-  width: 5px; height: 5px;
-  margin-left: -2.5px;
-  background: var(--ink-3);
-}
-.hero__axis li:nth-child(2)::before { background: var(--orange); }
-
-@media (min-width: 961px) and (hover: hover) and (pointer: fine) { .hero__axis { display: block; } }
-
-/* ---- the name and the intro ---- */
-.hero__foot { align-items: end; padding-top: 6px; }
-.hero__name {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  font-size: var(--t-hero);
-  font-weight: 600;
-  line-height: 0.86;
-  letter-spacing: -0.052em;
-  white-space: nowrap;
-}
-/* Ink, not box, sits on the column start: Geist 600 has a 0.08em left side bearing on "M" and 0.043em on "O" */
-.hero__name .line:nth-child(1) { margin-left: -0.08em; }
-.hero__name .line:nth-child(2) { margin-left: -0.043em; }
-.hero__name .line { overflow: clip; overflow-clip-margin: 0.1em; padding-bottom: 0.06em; margin-bottom: -0.06em; }
-.hero__name .line > span { display: block; }
-.hero__aside {
-  grid-column: 7 / 13;
-  grid-row: 1;
-  align-self: end;
+  min-height: 0;
   display: grid;
-  gap: 20px;
-  justify-items: end;     /* beside the name the intro and buttons sit flush on the right margin (owner 2026-11-25) */
-  text-align: right;
-  padding-bottom: 0.35vw;
-}
-.hero__intro {
-  max-width: 26ch;
-  font-size: var(--t-lede);
-  font-weight: 500;
-  line-height: 1.38;
-  letter-spacing: -0.012em;
-  text-wrap: pretty;
-}
-.hero__cta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
-/* under the name (the stacked layouts below) everything starts on the left column again */
-@media (max-width: 1199px) {
-  .hero__aside { justify-items: start; text-align: left; }
-  .hero__intro { margin-left: -0.08em; }   /* the "I" has the same side bearing as the name: ink on the column start */
-  .hero__cta { justify-content: flex-start; }
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  overflow: clip;                       /* a tossed sticker can never widen the page */
 }
 
-/* ---- toolchain row ---- */
-.hero__tools {
+/* ---- top row: the status label (a sky label sticker, no dot), top right (owner, round 3; the old meta line is gone) ---- */
+.hero__top {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: flex-end; gap: 16px;
+  padding-top: clamp(10px, 1.8vh, 22px);
+}
+.hero__status {
+  margin: 0;
+  padding: .45em .8em;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* ---- the desk: everything on it is a sticker (.hs) that can be grabbed ---- */
+.hero__desk {
   position: relative;
-  align-items: center;
-  row-gap: 16px;
-  padding-block: clamp(22px, 2.6vw, 40px);
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 1.8vh, 24px) var(--m) clamp(30px, 5vh, 56px);   /* bottom: keeps the name block >= 24px clear of the pitch line */
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
 }
-.hero__tools-label { grid-column: 1 / 4; }
-.hero__tools-n { color: var(--ink-2); margin-left: 6px; }
-.hero__tool-list {
-  grid-column: 4 / 13;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px clamp(14px, 1.5vw, 22px);
+.hero__wrap {
+  /* one size drives the collage: every sticker on the desk is sized in em of the name. The collage box is about
+     4.65em x 3.05em here (see the band paddings below); fallback if container query units are unsupported */
+  --fs: max(44px, min(calc((100vw - 2 * var(--m)) / 4.85), calc((max(100svh, 560px) - var(--nav-h) - 270px) / 3.14), 260px));
+  /* the bands around the name: the note row on top, the burst on the right, the prize's tail below */
+  --pt: .74em; --pr: .3em; --pb: .04em; --pl: .04em;
+  --cut: #fff;
+  /* die-cut white edge: 16 offset copies of the glyph (round, follows the letter; flat, no sheen) */
+  --ring: .085em 0 0 var(--cut), .0785em .0325em 0 var(--cut), .0601em .0601em 0 var(--cut), .0325em .0785em 0 var(--cut), 0 .085em 0 var(--cut), -.0325em .0785em 0 var(--cut), -.0601em .0601em 0 var(--cut), -.0785em .0325em 0 var(--cut), -.085em 0 0 var(--cut), -.0785em -.0325em 0 var(--cut), -.0601em -.0601em 0 var(--cut), -.0325em -.0785em 0 var(--cut), 0 -.085em 0 var(--cut), .0325em -.0785em 0 var(--cut), .0601em -.0601em 0 var(--cut), .0785em -.0325em 0 var(--cut);
+  --ring-line: .032em 0 0 var(--cobalt), .0296em .0122em 0 var(--cobalt), .0226em .0226em 0 var(--cobalt), .0122em .0296em 0 var(--cobalt), 0 .032em 0 var(--cobalt), -.0122em .0296em 0 var(--cobalt), -.0226em .0226em 0 var(--cobalt), -.0296em .0122em 0 var(--cobalt), -.032em 0 0 var(--cobalt), -.0296em -.0122em 0 var(--cobalt), -.0226em -.0226em 0 var(--cobalt), -.0122em -.0296em 0 var(--cobalt), 0 -.032em 0 var(--cobalt), .0122em -.0296em 0 var(--cobalt), .0226em -.0226em 0 var(--cobalt), .0296em -.0122em 0 var(--cobalt);
+  --ring-wide: .11em 0 0 var(--cut), .1046em .034em 0 var(--cut), .089em .0647em 0 var(--cut), .0647em .089em 0 var(--cut), .034em .1046em 0 var(--cut), 0 .11em 0 var(--cut), -.034em .1046em 0 var(--cut), -.0647em .089em 0 var(--cut), -.089em .0647em 0 var(--cut), -.1046em .034em 0 var(--cut), -.11em 0 0 var(--cut), -.1046em -.034em 0 var(--cut), -.089em -.0647em 0 var(--cut), -.0647em -.089em 0 var(--cut), -.034em -.1046em 0 var(--cut), 0 -.11em 0 var(--cut), .034em -.1046em 0 var(--cut), .0647em -.089em 0 var(--cut), .089em -.0647em 0 var(--cut), .1046em -.034em 0 var(--cut);
+  /* one soft shadow + a 1px cut edge; it lifts (bigger, softer) while held and grows in when a sticker slaps down */
+  --sh: drop-shadow(max(.5px, .003em) max(.8px, .005em) 0 rgb(112 124 158 / .45)) drop-shadow(0 .026em .03em rgb(14 26 79 / .24));
+  --sh-0: drop-shadow(0 0 0 rgb(112 124 158 / 0)) drop-shadow(0 .004em .006em rgb(14 26 79 / 0));
+  --sh-held: drop-shadow(max(.5px, .003em) max(.8px, .005em) 0 rgb(112 124 158 / .3)) drop-shadow(.012em .085em .07em rgb(14 26 79 / .26));
+  --sh-lift: drop-shadow(max(.5px, .003em) max(.8px, .005em) 0 rgb(112 124 158 / .35)) drop-shadow(.02em .06em .06em rgb(14 26 79 / .26));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-areas: 'name';
+  padding: var(--pt) var(--pr) var(--pb) var(--pl);
+  font-size: var(--fs);
 }
-.hero__tool { width: 26px; height: 26px; }
-.hero__tool img {
-  width: 100%; height: 100%;
-  object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.78;
-  transition: filter 200ms ease-out, opacity 200ms ease-out;
-}
-/* pale pastel marks lose contrast under grayscale(1) on the light ground */
-:root[data-theme='light'] .hero__tool img:is([alt='Drizzle'], [alt='React'], [alt='Neon']) {
-  filter: grayscale(1) brightness(0.5) contrast(1.7);
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero__tool-list:hover .hero__tool img { opacity: 0.5; }
-  .hero__tool-list .hero__tool:hover img,
-  :root[data-theme='light'] .hero__tool-list .hero__tool:hover img:is([alt='Drizzle'], [alt='React'], [alt='Neon']) {
-    filter: none;
-    opacity: 1;
+@supports (height: 1cqh) {
+  .hero__wrap {
+    /* 100cqw / 100cqh are the desk's actual content box after header, top row, foot, tools and desk padding.
+       3.14 covers the proportional collage (~3.05em); (100cqh - 148px) / 2.04 covers small-fs where the prize card hits its readable floor. */
+    --fs: max(44px, min(calc(100cqw / 4.85), calc(100cqh / 3.14), calc((100cqh - 148px) / 2.04), 260px));
   }
 }
-/* near-black marks would vanish on the dark ground: draw them light */
-:root[data-theme='dark'] .hero__tool img:is([alt='Vercel'], [alt='GitHub'], [alt='Expo'], [alt='Ollama'], [alt='SQLite'], [alt='Angular']) {
-  filter: grayscale(1) invert(1);
+
+.hero__name {
+  grid-area: name;
+  align-self: start;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font: 400 1em/1.06 var(--display);
+  letter-spacing: 0;
+  color: var(--cobalt);
 }
-:root[data-theme='dark'] .hero__tool-list .hero__tool:hover img:is([alt='Vercel'], [alt='GitHub'], [alt='Expo'], [alt='Ollama']) {
-  filter: invert(1);
+.hero__line { display: flex; align-items: center; }
+.hero__word { position: relative; display: flex; align-items: center; }
+.hero__word--3 { margin: -.045em 0 0 .06em; }
+
+/* every sticker: the outer box is moved by stickers.js (translate + rotate + the 1.03 press), the inner one carries
+   the authored tilt, the slap, the lifted shadow and the idle corner lift */
+.hs { position: relative; touch-action: pan-y pinch-zoom; cursor: grab; }
+.hs > .hs__in {
+  display: block;
+  rotate: var(--r, 0deg);
+  filter: var(--sh);
+  transition: filter 280ms ease-out;
 }
+.hs.is-dragging > .hs__in { filter: var(--sh-held); transition-duration: 160ms; }
+.hs__in > .stk { --r: 0deg; }           /* the tilt lives on .hs__in: a nested sticker does not tilt twice */
+
+/* letters */
+.hl { color: var(--hl, var(--cobalt)); }
+.hl + .hl, .hl-dot + .hl, .hl + .hl-dot { margin-left: -.024em; }
+.hl > .hs__in { translate: 0 var(--dy, 0); padding-inline: .012em; text-shadow: var(--ring); }
+.hl--navy { --hl: var(--navy); }
+.hl--outline > .hs__in { color: #fff; text-shadow: var(--ring-line), var(--ring-wide); }
+/* material letters (distress.css .mat-*): the white die-cut vinyl is the element, the textured ink its ::after.
+   A peeled/folded letter is masked, so its ring and shadow need room inside the box (padding, cancelled by margin). */
+.hl > .hs__in.tx-ink { --tx-die: var(--cut); }
+.hl > .hs__in.tx-peel {
+  --bleed: .2em;
+  --tx-peel-ox: calc(var(--bleed) - .052em);
+  --tx-peel-oy: calc(var(--bleed) - .03em);
+  padding: var(--bleed);
+  margin: calc(-1 * var(--bleed));
+  scale: var(--peel-lift, 1);           /* lifts a touch while peeled (scripts/core/peel.js) */
+}
+
+/* hit areas (owner round 5: "fix the hitboxes of the letters"): a letter's box is the whole line box (and a peeled
+   letter's also carries .2em of bleed for its fold), so neighbours stole each other's clicks, the I of MCLEIN lost
+   90% of itself to the N. The boxes stop taking the pointer; each letter takes it on a plain glyph-sized ::after
+   instead: the cap height (Anton caps sit .088em to .955em down a 1.06 line), the advance width, plus a few hundredths. */
+.hl { pointer-events: none; }
+.hl::after {
+  content: '';
+  position: absolute;
+  left: -.01em; right: -.01em;
+  top: .07em; bottom: .085em;
+  translate: 0 var(--dy, 0);
+  rotate: var(--r, 0deg);
+  pointer-events: auto;
+}
+
+/* the orange dots: the only orange on the page (the period after ONZA and the word separators) */
+.hl-dot { --sz: .19em; flex: none; z-index: 1; }
+.hl-dot > .hs__in {
+  width: var(--sz); height: var(--sz);
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 .048em var(--cut);
+  color: transparent;
+  overflow: hidden;
+  line-height: 0;
+}
+.hl-dot--sep { margin: 0 .13em 0 .15em; translate: 0 .02em; }
+.hl-dot--sep2 { display: none; }
+.hl-dot--period { --sz: .235em; align-self: flex-end; margin: 0 0 .13em .07em; }
+
+/* torn paper scraps behind the words: white pulp edge, coloured face (both clipped, so the shadow lives on .hs__in) */
+.hs--scrap { position: absolute; z-index: -1; width: var(--w); height: var(--h); }
+.hs--scrap > .hs__in { position: relative; width: 100%; height: 100%; }
+.hs--scrap > .hs__in::before,
+.hs--scrap > .hs__in::after { content: ''; position: absolute; clip-path: var(--tear); }
+.hs--scrap > .hs__in::before { inset: 0; background: #FAFBFD; }
+.hs--scrap > .hs__in::after { inset: max(2px, .014em); background: var(--face); }
+.hs--scrap-grid {
+  --w: 1.45em; --h: .9em; left: -.14em; top: -.2em; --r: -5.5deg;
+  --face: linear-gradient(90deg, rgb(36 72 216 / .13) 1px, transparent 1px) 0 0 / .07em .07em,
+          linear-gradient(rgb(36 72 216 / .13) 1px, transparent 1px) 0 0 / .07em .07em, #E3E9F5;
+  --tear: polygon(0% 0%,5% 2%,10% 1.3%,15% 1.7%,20% .8%,25% 1.8%,30% 1.5%,35% 2.7%,40% .3%,45% 0%,50% .8%,55% 2.1%,60% .9%,65% 2.4%,70% 1.1%,75% 0%,80% 0%,85% .9%,90% 0%,95% .2%,99.6% 0%,98.1% 5%,97.4% 10%,99.3% 15%,97.3% 20%,99.1% 25%,97.4% 30%,98.6% 35%,100% 40%,98.6% 45%,99.6% 50%,100% 55%,99.2% 60%,97.4% 65%,97.7% 70%,97.7% 75%,98.9% 80%,97.2% 85%,99.3% 90%,97.6% 95%,100% 97.8%,95% 97.3%,90% 100%,85% 98.6%,80% 97.7%,75% 99.7%,70% 98.3%,65% 99.6%,60% 97.9%,55% 98.7%,50% 100%,45% 97.7%,40% 98.1%,35% 99.1%,30% 100%,25% 98.6%,20% 98.4%,15% 99.6%,10% 97.6%,5% 99.9%,1.6% 100%,1.4% 95%,1% 90%,2.4% 85%,.8% 80%,.3% 75%,.1% 70%,.7% 65%,1.7% 60%,1.7% 55%,0% 50%,0% 45%,2.1% 40%,0% 35%,1.9% 30%,1.7% 25%,1.5% 20%,.4% 15%,1.5% 10%,1.8% 5%);
+}
+.hs--scrap-ruled {
+  --w: 1.36em; --h: .84em; left: .5em; top: .3em; --r: 4.2deg;
+  --face: linear-gradient(90deg, transparent .11em, rgb(36 72 216 / .3) .11em, rgb(36 72 216 / .3) calc(.11em + 1px), transparent calc(.11em + 1px)),
+          repeating-linear-gradient(180deg, transparent 0 .064em, rgb(36 72 216 / .15) .064em calc(.064em + 1px)), #F5F7FB;
+  --tear: polygon(0% 0%,5% 2.5%,10% 2.3%,15% 2%,20% 0%,25% 2.6%,30% 1.1%,35% .5%,40% 1.1%,45% 2.6%,50% .3%,55% 1.9%,60% 2.8%,65% .5%,70% 0%,75% 1.1%,80% .1%,85% 1.1%,90% 1.6%,95% 0%,97.4% 0%,98.8% 5%,99.9% 10%,97.5% 15%,99% 20%,99.7% 25%,98.3% 30%,97.8% 35%,98.3% 40%,98.1% 45%,97.4% 50%,99.1% 55%,99.2% 60%,98.2% 65%,100% 70%,100% 75%,97.3% 80%,99.6% 85%,99.8% 90%,99.2% 95%,100% 99.5%,95% 97.7%,90% 100%,85% 98.9%,80% 99.2%,75% 100%,70% 97.4%,65% 97.8%,60% 97.2%,55% 97.8%,50% 98.9%,45% 98.8%,40% 99.9%,35% 98.9%,30% 98.1%,25% 98.4%,20% 99.3%,15% 98.9%,10% 98.4%,5% 98.7%,1.4% 100%,2.3% 95%,1.9% 90%,1.6% 85%,2.4% 80%,2.5% 75%,0% 70%,.6% 65%,1.6% 60%,.5% 55%,0% 50%,.4% 45%,1.1% 40%,2.2% 35%,1% 30%,2.1% 25%,1.4% 20%,1.6% 15%,.7% 10%,1.6% 5%);
+}
+.hs--scrap-navy {
+  --w: 1.5em; --h: .82em; right: -.66em; top: .2em; --r: 3.1deg;
+  --face: radial-gradient(circle, rgb(255 255 255 / .16) .6px, transparent 1.2px) 0 0 / .07em .07em, var(--navy);
+  --tear: polygon(0% 1%,5% 2.7%,10% .1%,15% .9%,20% 1.8%,25% .9%,30% .2%,35% .3%,40% 1.2%,45% 1.1%,50% 0%,55% .8%,60% 1.1%,65% 0%,70% 0%,75% 1.7%,80% 2.7%,85% 2.8%,90% 0%,95% 1.4%,97.2% 0%,98.6% 5%,100% 10%,99.2% 15%,99.5% 20%,100% 25%,100% 30%,99.8% 35%,99.4% 40%,97.5% 45%,99.1% 50%,98.9% 55%,100% 60%,99.1% 65%,98.1% 70%,98.7% 75%,100% 80%,99.3% 85%,99.5% 90%,97.6% 95%,100% 100%,95% 98.8%,90% 100%,85% 100%,80% 98.1%,75% 97.9%,70% 97.5%,65% 98.7%,60% 98.8%,55% 98.8%,50% 98.8%,45% 99.6%,40% 99%,35% 97.7%,30% 99.2%,25% 99.6%,20% 100%,15% 97.2%,10% 99%,5% 98.7%,0% 100%,2.6% 95%,1.4% 90%,2.7% 85%,2.5% 80%,2.4% 75%,1.3% 70%,.4% 65%,1.5% 60%,1.2% 55%,.2% 50%,1.4% 45%,1.9% 40%,.6% 35%,2.7% 30%,2.8% 25%,1.6% 20%,2.1% 15%,2.4% 10%,.6% 5%);
+}
+.hs--scrap-navy > .hs__in::before { background: #D3DAE8; }
+
+/* washi tape (the shared .tape), sized to the letters and stuck across one: it travels with that letter */
+.hero__tape { --tape-w: .56em; --tape-h: .14em; z-index: 3; }
+.hero__tape--a { left: -.06em; top: -.05em; --tape-r: -18deg; }
+.hero__tape--b { left: -.2em; top: -.04em; --tape-w: .46em; --tape-r: 24deg; }
+.hero__tape--c { left: -.16em; bottom: .04em; --tape-w: .5em; --tape-r: 13deg; }
+
+/* hand-lettered note + doodle arrow. The note sits in the top band over M; the arrow leaves its right edge and its
+   head stops just above the C (both spots are solved from the arrow's own path: tail (8,12), head (90.6,71) of a
+   110 x 86 box, turned by --r about its centre) */
+.hero__note { position: absolute; z-index: 4; left: var(--pl); top: calc(var(--pt) - .7em); width: .66em; }
+.hero__note > .hs__in {
+  padding: .035em .05em .02em;
+  border-radius: max(3px, .02em);
+  background: var(--sky);
+  box-shadow: 0 0 0 max(3px, .022em) var(--cut);
+}
+.hero__note svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__ink path { fill: none; stroke: var(--navy); stroke-width: 3.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.hero__arrow { --r: 20deg; position: absolute; z-index: 4; left: calc(var(--pl) + .588em); top: calc(var(--pt) - .515em); width: .575em; pointer-events: none; }
+.hero__arrow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__arrow path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; pointer-events: stroke; }
+.hero__arrow-cut { stroke: var(--cut); stroke-width: 13; }
+.hero__arrow-ink { stroke: var(--cobalt); stroke-width: 4.4; }
+
+/* deco slots (index.html: data-deco-slot a/b/c): empty anchors kept clear of the note, the name and the prize, where a
+   later pass drops new decorative stickers. Each is a ~.4em square in em of the name; a sticker put inside fills it. */
+.hero__slot { position: absolute; z-index: 2; width: .4em; aspect-ratio: 1; pointer-events: none; }
+.hero__slot > * { pointer-events: auto; }
+.hero__slot--a { left: calc(var(--pl) + 2.42em); top: calc(var(--pt) - .58em); }   /* the note row, between the arrow and JEI */
+.hero__slot--b { left: calc(var(--pl) + 3.45em); top: calc(var(--pt) + 1.6em); width: .34em; }   /* under JEI, left of the tag */
+.hero__slot--c { left: calc(var(--pl) - .3em); top: calc(var(--pt) + 2.02em); width: .3em; }    /* below ONZA, bottom left */
+
+/* the prize: AdvanCare (2nd place, Cagayan Innovation Hack 2026) as a hanging tag under JEI: the card hangs from one
+   strip of tape at its top centre (the tape is outside .hs__in, so the card swings under it) with a burst on it */
+.hero__prize {
+  grid-area: name;                      /* shares the name's cell: a taller card grows the box instead of spilling */
+  justify-self: end; align-self: start;
+  position: relative; z-index: 2;
+  margin: 1.24em .08em 0 0;
+  width: max(1.25em, min(134px, 1.5em));   /* a readable card, but never wider than its slot under JEI */
+}
+.hero__prize > .hs__in { position: relative; filter: none; transform-origin: 50% 0; }   /* the card is a .stk: its own shadow */
+.hero__card {
+  --peel: clamp(14px, .09em, 24px);
+  --stk-cut: clamp(5px, .032em, 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  padding: 0;
+  white-space: normal;
+  letter-spacing: normal;               /* .stk's em tracking would resolve against the name size here */
+  cursor: inherit;
+}
+.hero__prize.is-dragging .hero__card { --stk-lift: 1; }
+.hero__card img { display: block; width: 100%; height: auto; border-radius: 1px; -webkit-user-drag: none; pointer-events: none; }
+.hero__cap { display: grid; gap: 3px; padding: 7px 4px 9px; color: var(--navy); text-align: left; }
+.hero__cap { padding: clamp(6px, .04em, 12px) 4px clamp(8px, .05em, 14px); }
+.hero__cap b { font: 400 clamp(.95rem, .085em, 1.6rem)/1 var(--display); letter-spacing: .03em; }
+.hero__cap span { font: 500 clamp(.625rem, .05em, 1rem)/1.2 var(--sans); color: var(--ink-2); }
+.hero__tape--prize {
+  --tape-w: clamp(46px, .36em, 104px); --tape-h: clamp(14px, .1em, 28px); --tape-r: -5deg;
+  left: 50%; top: calc(var(--tape-h) * -.55); translate: -50% 0; z-index: 4;
+}
+.hero__burst {
+  position: absolute; z-index: 3;
+  top: -.08em; right: -.2em;
+  width: clamp(60px, .38em, 112px);
+  padding: 0;
+  gap: 2px;                             /* (em gaps from .stk would resolve against the name size) */
+  letter-spacing: normal;
+  --stk-cut: clamp(4px, .025em, 7px);
+}
+.hero__burst b { font: 400 clamp(1.35rem, .13em, 2.4rem)/.92 var(--display); letter-spacing: .02em; }
+.hero__burst span { font: 700 clamp(.5rem, .04em, .75rem)/1 var(--sans); letter-spacing: .12em; }
+
+/* sparkle doodles: one up by JEI, a small one in the note row */
+.hero__spark { position: absolute; z-index: 3; left: calc(var(--pl) + 4.16em); top: calc(var(--pt) - .46em); width: .2em; pointer-events: none; }
+.hero__spark--2 { left: calc(var(--pl) + 1.62em); top: calc(var(--pt) - .4em); width: .14em; }
+.hero__spark svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__spark path { fill: var(--cobalt); stroke: var(--cut); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; pointer-events: visiblePainted; }
+
+/* ---- foot: intro, hint and the two actions (base .btn stickers, tilted; no marker squares) ---- */
+.hero__foot {
+  position: relative; z-index: 2;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px;
+  padding-bottom: clamp(10px, 1.6vh, 18px);
+}
+.hero__copy { display: grid; gap: 10px; max-width: 40ch; }
+.hero__intro {
+  margin: 0;
+  font: 500 calc(var(--t-lede) * .88)/1.6 var(--sans);
+  letter-spacing: -.012em;
+  color: var(--navy);
+  text-wrap: pretty;
+}
+/* "full-stack" and "data engineering" are the same die-cut Anton cut-word stickers as the section headings
+   (styles/cutwords.css), sized from the line */
+.hero__intro .cut { margin: .1em .04em; }
+.hero__intro .cut__txt { font-size: 1em; }
+/* the right-column copies (wide layout only) and the foot copies (every other layout) */
+.hero__intro.hero__intro--aside, .hero__cta.hero__cta--aside { display: none; }   /* (doubled: .hero__cta below sets display: flex) */
+.hero__hint {
+  margin: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  font: 500 .75rem/1.3 var(--sans);
+  color: var(--muted);
+}
+.hero__hint kbd {
+  display: inline-block; padding: 1px 5px; border-radius: 3px;
+  font: 500 .6875rem/1.3 var(--mono); color: var(--navy);
+  background: #fff; box-shadow: 0 0 0 1px rgb(14 26 79 / .14), 0 1px 0 1px rgb(14 26 79 / .1);
+}
+.hero__hint--coarse { display: none; }
+@media (hover: none), (pointer: coarse) { .hero__hint--fine { display: none; } .hero__hint--coarse { display: inline; } }
+.hero__tidy { font-size: .75rem; cursor: pointer; color: var(--cobalt); }
+/* the Tidy button keeps its space while hidden: showing it must never reflow the foot (that would shift the centred
+   collage, i.e. move every sticker the visitor just dropped) */
+.hero__tidy.is-off { visibility: hidden; }   /* (not [hidden]: base.css makes that display: none) */
+.hero__tidy:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; }
+
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; flex: none; padding: 4px; }
+.hero__btn {
+  --btn-cut: 4px;
+  rotate: -1.4deg;
+  transition: transform 100ms var(--ease-out), translate 220ms var(--ease-out), rotate 220ms var(--ease-out),
+    background-color 160ms ease-out, color 160ms ease-out, box-shadow 220ms var(--ease-out), opacity 160ms ease-out;
+}
+.hero__btn.btn--secondary { rotate: 1.2deg; }
+@media (hover: hover) and (pointer: fine) {
+  .hero__btn:hover { rotate: 0deg; }
+  .hero__btn svg { transition: translate 200ms var(--ease-out); }
+  .hero__btn:hover svg { translate: 3px 0; }
+}
+
+/* ---- the 24-tool row: compact bottom strip inside the 100svh hero; round paper stickers, logos printed in one dark ink
+        (brand colour on hover). ---- */
+.hero__tools {
+  position: relative;
+  display: flex; flex-direction: row; align-items: center; gap: 14px;
+  padding-block: 10px 14px;
+}
+.hero__tools::before {
+  content: '';
+  position: absolute;
+  left: var(--m); right: var(--m); top: 0;
+  height: 1px;
+  background: var(--rule-2);
+}
+.hero__tools-label { margin: 0; flex: none; white-space: nowrap; }
+.hero__tools-n { color: var(--ink-2); margin-left: 6px; }
+.hero__tool-list { --tool-sz: 36px; display: grid; grid-template-columns: repeat(24, var(--tool-sz)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hero__tool { width: var(--tool-sz); height: var(--tool-sz); min-width: 0; padding: 0; }
+.hero__tool:nth-child(4n + 1) { --r: -5deg; }
+.hero__tool:nth-child(4n + 2) { --r: 3deg; }
+.hero__tool:nth-child(4n + 3) { --r: -2deg; }
+.hero__tool:nth-child(4n + 4) { --r: 5deg; }
+.hero__tool img { width: 54%; height: 54%; object-fit: contain; filter: brightness(0); opacity: .66; transition: filter 200ms ease-out, opacity 200ms ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  .hero__tool:hover img { filter: none; opacity: 1; }
+}
+
+/* the toolchain cursor (hero.js initToolCursor): over the row the pointer becomes a tilted matte navy sticker label
+   with the tool's name, the same look as the Work "View" cursor (styles/work.css .view-cursor). Fine pointers only;
+   the outer box follows the pointer by transform, the label scales in. Geist, not Mono: a name is not a data value. */
+.tool-cursor { position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none; display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .tool-cursor { display: block; }
+  html.has-tool-cursor .hero__tool-list,
+  html.has-tool-cursor .hero__tool-list * { cursor: none; }
+}
+.tool-cursor__box {
+  position: absolute; left: 0; top: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 12px;
+  background: var(--navy);
+  color: #fff;
+  border: 2.5px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgb(14 26 79 / .07), 0 1px 0 1px rgb(14 26 79 / .05), 0 6px 14px -6px rgb(14 26 79 / .35);
+  font: 600 .75rem/1 var(--sans);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 14px)) rotate(-3deg) scale(.65);
+  transform-origin: 50% 100%;
+  transition: opacity 120ms ease-out, transform var(--dur-1) var(--ease-out);
+}
+.tool-cursor.is-on .tool-cursor__box { opacity: 1; transform: translate(-50%, calc(-100% - 14px)) rotate(-3deg) scale(1); }
 
 /* ---- layouts ---- */
-/* Below 1200px the first line of the name runs into the aside columns: the aside moves under the name */
-@media (max-width: 1199px) and (min-width: 961px) {
-  .hero__foot { row-gap: 22px; }
-  .hero__aside { grid-column: 1 / -1; grid-row: 2; padding-bottom: 0; grid-template-columns: minmax(0, 30ch) auto; align-items: end; column-gap: var(--g); }
-  .hero__intro { max-width: 30ch; }
+@media (min-width: 1700px) {
+  /* large screens: the label, hint and tool row grow a little with the collage instead of staying laptop-sized */
+  .hero__status { font-size: clamp(.75rem, .5vw, .9375rem); }
+  .hero__hint { font-size: clamp(.75rem, .5vw, .9375rem); }
+  .hero__intro { font-size: clamp(calc(var(--t-lede) * .88), 1vw, 1.5rem); }
+  .hero__tool-list { --tool-sz: clamp(36px, 2vw, 50px); gap: clamp(8px, .45vw, 12px); }
 }
-
-@media (max-width: 960px) {
-  .hero__foot { row-gap: 22px; }
-  .hero__aside { grid-column: 1 / -1; grid-row: 2; padding-bottom: 0; }
-  .hero__intro { max-width: 30ch; }
-  /* not pinned: the hero grows with its content instead of spilling into Work */
-  .hero__stage { height: auto; min-height: 0; }
-  .hero__inner { height: auto; min-height: max(100svh, 600px); }
+@media (max-width: 1359px) {
+  .hero__tool-list { --tool-sz: 34px; gap: 6px; }
 }
-
-/* Short and wide (foldable landscape 890x626, phones on their side): name and intro share a row */
-@media (max-width: 960px) and (min-width: 721px) and (max-height: 760px) {
-  .hero__name { grid-column: 1 / 8; font-size: min(var(--t-hero), 17svh); }
-  .hero__aside { grid-column: 8 / 13; grid-row: 1; padding-bottom: 4px; gap: 14px; justify-items: end; text-align: right; }
-  .hero__intro { max-width: 26ch; font-size: 1.0625rem; margin-left: 0; }
-  .hero__cta { justify-content: flex-end; }
-  .hero__plot { min-height: 130px; }
-  .hero__cta { gap: 8px; }
-  .hero__cta .btn { padding-inline: 14px; }
+@media (max-width: 1199px) {
+  .hero__tools { gap: 12px; padding-block: 8px 12px; }
+  .hero__tool-list { --tool-sz: 30px; gap: 4px; }
+  .hero__tool { --stk-cut: 2.5px; }
 }
-
+@media (max-width: 959px) {
+  .hero__tools { gap: 10px; padding-block: 8px 10px; }
+  .hero__tool-list { --tool-sz: 26px; gap: 2px; }
+  .hero__tool { --stk-cut: 2px; }
+}
+@media (max-width: 839px) {
+  .hero__tools { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hero__tool-list { --tool-sz: 32px; grid-template-columns: repeat(12, var(--tool-sz)); gap: 6px; }
+  .hero__tool { --stk-cut: 2.5px; }
+}
 @media (max-width: 720px) {
-  .hero__inner { min-height: 100svh; }
-  .hero__status { font-size: 0.75rem; }
-  .hero__tools { display: none; }
-  .hero__plot { min-height: clamp(104px, 19svh, 156px); }
-  /* 4 columns: five lines. Only the first four <i> exist; the right edge comes from the fourth */
-  .hero__cols { grid-auto-rows: 100%; }
-  .hero__cols i:nth-child(n+5) { display: none; }
-  .hero__cols i:nth-child(4)::after { content: ''; position: absolute; top: 0; bottom: 0; right: calc(var(--g) / -2); left: auto; width: 1px; background: var(--hair); transform-origin: 50% 0; }
-  .hero__cols i:last-child::after { content: none; }
-  .hero__axis { --n: 4; }
-  .hero__axis li { --l: var(--l4); }
-  .hero__name { line-height: 0.88; }
-  .hero__cta { width: 100%; }
-  .hero__cta .btn { flex: 1 1 auto; }
-  .hero__tools-label, .hero__tool-list { grid-column: 1 / -1; }
-  .hero__tool-list { gap: 14px 16px; }
-  .hero__tool { width: 24px; height: 24px; }
+  .hero__tools { display: none; }      /* phones: the tools live in Stack */
+  .hero__foot { padding-bottom: max(clamp(14px, 2.6vh, 26px), env(safe-area-inset-bottom, 0px)); }
 }
-@media (max-width: 400px) {
-  .hero__axis li { padding-inline: 3px; }
+@media (max-width: 640px) {
+  .hero__desk { padding-block: 8px 12px; }
+  .hero__foot { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero__cta { gap: 12px; }
+  .hero__btn { flex: 1 1 0; padding-inline: 12px; }
 }
-@media (max-width: 380px) {
-  .hero__name { font-size: clamp(3rem, 11vw, 3.75rem); }
-  .hero__foot { row-gap: 14px; }
-  .hero__aside { gap: 12px; }
-  .hero__intro { font-size: 1rem; line-height: 1.32; }
-  .hero__cta { gap: 8px; }
-  .hero__cta .btn { padding-inline: 10px; font-size: 0.875rem; gap: 6px; }
+/* The two compositions (owner round 5: "the phone layout the same as desktop"). Both use the desktop's name block:
+   "MCLEIN  JEI" over an indented "ONZA.", no separator dots, the hi-I'm note above the M with its arrow at the C.
+   WIDE (landscape, 640px+, wider than 6:5: laptops, desktops, landscape tablets and phones): the intro, the AdvanCare tag and
+   the two actions in a column to its right. STACKED (everything else: phones, portrait tablets, narrow windows): the
+   same three, in the same order, centred under the name. The foot keeps only the toss hint in both. */
+@media not all and (min-width: 640px) and (min-aspect-ratio: 6/5) {
+  /* Width: the name row is ~4.3em. Height: note band .66em + name ~2.1em + tag ~2.05em (1.95em wide) and ~190px of
+     intro, buttons and gaps, so fs <= (desk - 190px) / 4.85. */
+  .hero__wrap {
+    --pt: .66em; --pr: .1em; --pb: .04em; --pl: .06em;
+    --fs: max(40px, min(calc((100vw - 2 * var(--m)) / 4.4), calc((max(100svh, 560px) - var(--nav-h) - 330px) / 4.85), 190px));
+    grid-template-areas: 'name' 'intro' 'prize' 'cta';
+    grid-template-columns: minmax(0, auto);
+    justify-items: center;
+    align-content: center;
+    max-width: 100%;
+    padding-top: 0;
+  }
+  @supports (height: 1cqh) {
+    .hero__wrap { --fs: max(40px, min(calc(100cqw / 4.4), calc((100cqh - 190px) / 4.85), 190px)); }
+  }
+  .hero__name { justify-self: start; margin-top: var(--pt); }
+  .hl-dot--sep, .hl-dot--sep2 { display: none; }
+  .hero__word--2 { margin-left: .2em; }
+  .hero__word--3 { margin: -.03em 0 0 .52em; }
+  .hs--scrap-ruled { left: .02em; top: .34em; --w: 1.3em; }
+  .hs--scrap-navy { right: -.62em; top: .16em; }
+
+  .hero__intro.hero__intro--aside {
+    display: block;
+    grid-area: intro;
+    max-width: min(34ch, calc(var(--fs) * 4.3));   /* never wider than the name: the name sets the column */
+    position: relative; z-index: 5;
+    margin: calc(var(--fs) * .1) 0 0;
+    font-size: clamp(1rem, calc(var(--fs) * .11), 1.625rem);
+    line-height: 1.65;
+    text-align: center;
+    -webkit-user-select: text; user-select: text;
+  }
+  .hero__prize { grid-area: prize; justify-self: center; align-self: start; margin: calc(var(--fs) * .16) 0 0; width: clamp(168px, 1.95em, 330px); }
+  .hero__cta.hero__cta--aside {
+    display: flex;
+    grid-area: cta;
+    width: 100%;
+    max-width: max(320px, calc(var(--fs) * 3.4));
+    justify-content: center;
+    gap: 12px;
+    position: relative; z-index: 5;
+    margin-top: calc(var(--fs) * .2);
+  }
+  .hero__cta--aside .hero__btn {
+    flex: 1 1 0;
+    --btn-h: clamp(46px, calc(var(--fs) * .3), 56px);
+    padding-inline: 12px;
+    font-size: clamp(.9375rem, calc(var(--fs) * .09), 1.125rem);
+  }
+  .hero__foot .hero__intro--foot, .hero__foot .hero__cta--foot { display: none; }
+  .hero__foot { justify-content: center; text-align: center; }
+  .hero__hint { justify-content: center; }
+
+  .hero__spark { left: calc(var(--pl) + 4.0em); top: calc(var(--pt) - .34em); }
+  .hero__spark--2 { left: calc(var(--pl) + 2.02em); top: calc(var(--pt) - .22em); }
+  .hero__slot--a { left: calc(var(--pl) + 2.5em); top: .02em; width: .4em; }
+  .hero__slot--b { left: calc(var(--pl) + 3.1em); top: calc(var(--pt) + 1.22em); width: .4em; }
+  .hero__slot--c { left: calc(var(--pl) - .02em); top: calc(var(--pt) + 1.2em); width: .3em; }
 }
 
-/* ---- entrance (CSS only, keyed on html.is-ready: right after the loader, or at first paint on repeat visits).
-        Nothing is hidden by these before they start, so a failed script can never leave the hero blank. ---- */
-.hero__cols i:nth-child(2) { --k: 1; } .hero__cols i:nth-child(3) { --k: 2; } .hero__cols i:nth-child(4) { --k: 3; }
-.hero__cols i:nth-child(5) { --k: 4; } .hero__cols i:nth-child(6) { --k: 5; } .hero__cols i:nth-child(7) { --k: 6; }
-.hero__cols i:nth-child(8) { --k: 7; } .hero__cols i:nth-child(9) { --k: 8; } .hero__cols i:nth-child(10) { --k: 9; }
-.hero__cols i:nth-child(11) { --k: 10; } .hero__cols i:nth-child(12) { --k: 11; }
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) {
+  /* WIDE: landscape screens from 640px (owner, round 5, from a screenshot): the name on the left as "MCLEIN  JEI" (no dot
+     between them) over an indented "ONZA.", the hi-I'm note above the M with its arrow at the C; a right column
+     with the intro line (full-stack / data engineering as cut-word stickers) on top, the AdvanCare tag in the
+     middle and the two actions under it. The foot keeps only the toss hint.
+     Width: .04 + ~4.06 name + .5 gap + the column (1.82em, never under 350px so both buttons fit on one row) + .14.
+     Height: the note band is the name's own top margin (not the box's padding), so the column can use it too;
+     the name block is ~2.8em and the column (intro, ~1.2em tag, buttons) fits inside it from fs ~140px up.
+     The column is minmax(0, ...): if the name ever renders wider, the column narrows instead of leaving the page. */
+  .hero__wrap {
+    --pt: .66em; --pr: .14em; --pb: .04em; --pl: .04em;
+    --col: max(1.82em, 350px);
+    --fs: max(44px, min(calc((100vw - 2 * var(--m)) / 7.3), calc((100vw - 2 * var(--m) - 350px) / 4.8), calc((max(100svh, 560px) - var(--nav-h) - 230px) / 2.95), 360px));
+    grid-template-areas: 'name intro' 'name prize' 'name cta';
+    grid-template-columns: auto minmax(0, var(--col));
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    column-gap: .5em;
+    max-width: 100%;
+    padding-top: 0;
+    top: calc(-1 * clamp(10px, 4.5vh, 48px));   /* sits a little above centre (owner round 5: "move it up a bit"); cq version below */
+  }
+  @supports (height: 1cqh) {
+    .hero__wrap {
+      --fs: max(44px, min(calc(100cqw / 7.3), calc((100cqw - 350px) / 4.8), calc(100cqh / 2.95), 360px));
+      /* lift by a third of the spare height, so it sits a little above centre on every
+         screen instead of a fixed amount: none when it already fills the desk, at most 64px */
+      top: calc(-1 * clamp(0px, (100cqh - max(2.85em, 1.6em + 175px)) * .34, 64px));   /* box: the name (~2.85em) or, on short screens, the column */
+    }
+  }
+  .hero__name { grid-row: 1 / -1; align-self: center; margin-top: var(--pt); }
+  .hl-dot--sep { display: none; }
+  .hero__word--2 { margin-left: .2em; }
+  .hero__word--3 { margin: -.03em 0 0 .52em; }
+  .hs--scrap-ruled { left: .02em; top: .34em; --w: 1.3em; }
+  .hs--scrap-navy { right: -.62em; top: .16em; }
 
-html.has-reveal.is-ready:not(.intro-played) .hero__cols i::before,
-html.has-reveal.is-ready:not(.intro-played) .hero__cols i:last-child::after {
-  animation: hero-col 900ms var(--ease-draw) calc(var(--k, 0) * 45ms) backwards;
+  .hero__intro.hero__intro--aside {
+    display: block;
+    grid-area: intro;
+    align-self: end;
+    min-width: 0;
+    position: relative; z-index: 5;
+    margin: 0 0 .16em;
+    font-size: clamp(1.0625rem, .112em, 2.125rem);   /* in step with the name (em = the name size) */
+    line-height: 1.7;
+    text-align: center;
+    -webkit-user-select: text; user-select: text;
+  }
+  .hero__prize { grid-area: prize; justify-self: center; align-self: center; margin: .1em 0 0; width: min(max(1.62em, 132px), 100%); }
+  .hero__cta.hero__cta--aside {
+    display: flex;
+    grid-area: cta;
+    align-self: start;
+    flex-wrap: wrap;                  /* one row from the 350px column floor; wraps rather than overflow */
+    justify-content: center;
+    position: relative; z-index: 5;   /* always above a sticker tossed onto them */
+    margin-top: .2em;
+  }
+  .hero__cta--aside .hero__btn {
+    flex: none;
+    /* sized from the name (--fs; em here would be the button's own font size) */
+    --btn-h: clamp(40px, calc(var(--fs) * .205), 60px);
+    padding-inline: clamp(16px, calc(var(--fs) * .1), 30px);
+    gap: clamp(8px, calc(var(--fs) * .045), 14px);
+    font-size: clamp(.9375rem, calc(var(--fs) * .068), 1.3125rem);
+  }
+  .hero__cta--aside { gap: clamp(12px, .07em, 22px); }
+  .hero__cta--aside .hero__btn svg { width: 1.05em; height: 1.05em; }
+  .hero__foot .hero__intro--foot, .hero__foot .hero__cta--foot { display: none; }
+
+  .hero__spark { left: calc(var(--pl) + 4.12em); top: calc(var(--pt) - .3em); }
+  .hero__spark--2 { left: calc(var(--pl) + 2.02em); top: calc(var(--pt) - .2em); }
+  .hero__slot--a { left: calc(var(--pl) + 2.5em); top: .02em; width: .4em; }              /* top band, over LEIN */
+  .hero__slot--b { left: calc(var(--pl) + 3.1em); top: calc(var(--pt) + 1.22em); width: .4em; }   /* under JEI, right of ONZA */
+  .hero__slot--c { left: calc(var(--pl) - .02em); top: calc(var(--pt) + 1.2em); width: .3em; }    /* left of ONZA */
 }
-html.has-reveal.is-ready .hero__name .line > span { animation: hero-line 620ms var(--ease-out) 40ms backwards; }
-html.has-reveal.is-ready .hero__name .line:nth-child(2) > span { animation-delay: 100ms; }
-html.has-reveal.is-ready .hero__status { animation: hero-up 520ms var(--ease-out) 40ms backwards; }
-html.has-reveal.is-ready .hero__aside > * { animation: hero-up 520ms var(--ease-out) 140ms backwards; }
-html.has-reveal.is-ready .hero__aside > :nth-child(2) { animation-delay: 200ms; }
-html.has-reveal.is-ready .hero__axis { animation: hero-fade 460ms ease-out 220ms backwards; }
 
-@keyframes hero-col { from { transform: scaleY(0); } }
-@keyframes hero-rule { from { transform: scaleX(0); } }
-@keyframes hero-up { from { opacity: 0; translate: 0 12px; } }
-@keyframes hero-line { from { translate: 0 108%; } }
-@keyframes hero-fade { from { opacity: 0; } }
+/* ---- motion: one strong moment (~3 s once), then calm. The name slaps down letter by letter, the orange full stop
+        drops last; then the status label peels on (hero.js, stickers.js peelIn), the AdvanCare tag swings in on its
+        tape, the note writes itself, two tool stickers slap onto the paper, the arrow draws itself at the name and
+        the sparkles pop. The desk and the label are hidden only while the script is about to play it; a timed CSS
+        failsafe shows everything at 3.6 s if it never runs. ---- */
+html.has-reveal .hero__desk:not(.is-slap):not(.is-in) .hs__in,
+html.has-reveal .hero__sheet:not(.is-slap):not(.is-in) .hero__status {
+  opacity: 0;
+  animation: hs-reveal 1ms linear 3.6s forwards;
+}
+.hero__desk.is-slap .hs > .hs__in { animation: hs-slap 440ms var(--d, 0ms) both; }
+.hero__desk.is-slap .hs--scrap > .hs__in { animation-name: hs-slap-soft; animation-duration: 380ms; }
+.hero__desk.is-slap .hl-dot--period > .hs__in { animation-name: hs-drop; animation-duration: 620ms; }
+.hero__desk.is-slap .hero__prize > .hs__in { animation: hs-slap-soft 380ms var(--d, 0ms) both; }   /* (was a 1.4 s pendulum swing; owner round 5) */
+.hero__desk.is-slap .hero__card { animation: hs-sa 520ms ease-in var(--d, 0ms) both; }
+.hero__desk.is-slap .hero__tape { animation: hs-tape 300ms cubic-bezier(.3, .7, .2, 1) var(--dt, 0ms) both; }
+.hero__desk.is-slap .hero__burst { animation: hs-burst 520ms cubic-bezier(.3, .7, .3, 1) var(--db, 0ms) both; }
+.hero__desk.is-slap .hero__ink path { animation: hs-draw 140ms linear calc(var(--dn, 0ms) + var(--k, 0) * 80ms) both; }
+.hero__desk.is-slap .hero__arrow > .hs__in { animation: none; }       /* the arrow is not slapped: it draws itself */
+.hero__desk.is-slap .hero__arrow path { animation: hs-draw 460ms cubic-bezier(.5, 0, .3, 1) var(--da, 0ms) both; }
+.hero__desk.is-slap .hero__arrow .hero__arrow-head { animation-duration: 200ms; animation-timing-function: cubic-bezier(.3, 0, .2, 1); animation-delay: calc(var(--da, 0ms) + 420ms); }
+.hero__desk.is-slap .hero__spark > .hs__in { animation: hs-pop 520ms cubic-bezier(.3, 1.6, .5, 1) var(--d, 0ms) both; }
+
+/* the hanging tag: it drops in under its tape and swings, a damped pendulum about the tape (top centre) */
+@keyframes hs-swing {
+  0%   { opacity: 0; transform: translateY(-.14em) rotate(-30deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  10%  { opacity: 1; }
+  27%  { transform: translateY(0) rotate(14deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  45%  { transform: translateY(0) rotate(-7deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  61%  { transform: translateY(0) rotate(3.4deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  75%  { transform: translateY(0) rotate(-1.6deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  88%  { transform: translateY(0) rotate(.6deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes hs-slap {
+  0%   { opacity: 0; transform: translateY(-.1em) scale(1.25); filter: var(--sh-0); animation-timing-function: cubic-bezier(.55, 0, .9, .45); }
+  56%  { opacity: 1; transform: none; scale: 1.08 .9; filter: var(--sh); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  80%  { scale: .985 1.025; }
+  100% { opacity: 1; transform: none; scale: 1; filter: var(--sh); }
+}
+@keyframes hs-slap-soft {
+  0%   { opacity: 0; transform: translateY(-.05em) scale(1.12); filter: var(--sh-0); animation-timing-function: cubic-bezier(.5, 0, .85, .5); }
+  60%  { opacity: 1; transform: none; scale: 1.03 .97; filter: var(--sh); }
+  100% { opacity: 1; transform: none; scale: 1; filter: var(--sh); }
+}
+@keyframes hs-sa { 0%, 30% { --stk-sa: 0; } 56%, 100% { --stk-sa: 1; } }
+@keyframes hs-drop {
+  0%   { opacity: 0; transform: translateY(-1.2em) scale(1.3); filter: var(--sh-0); animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
+  38%  { opacity: 1; transform: none; scale: 1.24 .74; filter: var(--sh); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  58%  { transform: translateY(-.22em); scale: .92 1.08; animation-timing-function: cubic-bezier(.55, 0, .8, .4); }
+  76%  { transform: none; scale: 1.08 .94; }
+  100% { opacity: 1; transform: none; scale: 1; filter: var(--sh); }
+}
+@keyframes hs-tape {
+  0%   { opacity: 0; transform: scaleX(0); transform-origin: 0 50%; }
+  30%  { opacity: 1; }
+  100% { opacity: 1; transform: none; transform-origin: 0 50%; }
+}
+@keyframes hs-burst {
+  0%   { opacity: 0; transform: scale(1.7) rotate(-40deg); animation-timing-function: cubic-bezier(.55, 0, .9, .45); }
+  55%  { opacity: 1; transform: scale(.9, .86) rotate(4deg); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  80%  { transform: scale(1.04) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hs-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hs-pop {
+  0%   { opacity: 0; transform: scale(0) rotate(-90deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hs-reveal { 1%, 100% { opacity: 1; } }
+
+/* idle: now and then one sticker lifts a corner off the paper and presses back down (never continuous) */
+.hs.is-lift > .hs__in { transform-origin: var(--lo, 0 0); animation: hs-lift 1500ms cubic-bezier(.35, .1, .3, 1) both; }
+.hero__prize.is-lift > .hs__in { animation-name: hs-lift-box; }
+@keyframes hs-lift {
+  0%   { transform: none; filter: var(--sh); }
+  32%  { transform: perspective(3em) rotate3d(var(--lx, 1), var(--ly, -1), 0, var(--la, 14deg)); filter: var(--sh-lift); }
+  58%  { transform: perspective(3em) rotate3d(var(--lx, 1), var(--ly, -1), 0, calc(var(--la, 14deg) * .8)); filter: var(--sh-lift); }
+  100% { transform: none; filter: var(--sh); }
+}
+@keyframes hs-lift-box {
+  0%, 100% { transform: none; }
+  32%  { transform: perspective(3em) rotate3d(var(--lx, 1), var(--ly, -1), 0, var(--la, 14deg)); }
+  58%  { transform: perspective(3em) rotate3d(var(--lx, 1), var(--ly, -1), 0, calc(var(--la, 14deg) * .8)); }
+}
+
+/* scroll: as the hero leaves, the name's stickers lift off their scraps and drift apart a little. hero.js writes
+   `transform` on the outer .hs (smoothed, reversible; translate/rotate/scale stay free for the toss) and these
+   classes; the lifted shadow is one transition, not a per-frame filter. */
+.hero__desk.is-drift :is(.hl, .hl-dot) { will-change: transform; }
+.hero__desk.is-afloat :is(.hl, .hl-dot):not(.is-dragging) > .hs__in { filter: var(--sh-lift); }
+
+/* hover (fine pointers, motion allowed, after the slap-in): a name sticker lifts (soft bigger shadow, straightens a
+   little, 1.03) and its neighbours lean away a hair; the note wiggles once; the prize tag sways on its tape; a
+   sparkle twinkles; a tool sticker lifts. Matte: only shadow and position change, never a shine. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hs > .hs__in {
+    transition: filter 280ms ease-out, scale 260ms var(--ease-out), rotate 260ms var(--ease-out), translate 260ms var(--ease-out);
+  }
+  html:not(.is-stk-dragging) .hero__desk.is-in :is(.hl, .hl-dot):hover:not(.is-dragging):not(.is-lift) > .hs__in {
+    scale: 1.03;
+    rotate: calc(var(--r, 0deg) * .4);
+    filter: var(--sh-lift);
+  }
+}
+/* (owner round 5, "minimize the animations": the neighbour lean, the note wiggle, the tag sway and the sparkle
+   twinkle on hover are gone; a name sticker only lifts a little under the pointer, as a hint that it can be grabbed) */
+@keyframes hs-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(-4deg); }
+  48% { transform: rotate(3deg); }
+  72% { transform: rotate(-1.4deg); }
+}
+@keyframes hs-sway {
+  0%   { transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  24%  { transform: rotate(3.6deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  50%  { transform: rotate(-2.2deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  74%  { transform: rotate(.9deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes hs-twinkle {
+  0%, 100% { transform: none; }
+  38% { transform: scale(1.38) rotate(16deg); }
+  70% { transform: scale(.9) rotate(-4deg); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .hero *, .hero *::before, .hero *::after { animation: none !important; }
-  .hero__canvas { display: none; }
-  .hero__tool img { transition: none; }
+  .hero *, .hero *::before, .hero *::after { animation: none !important; transition: none !important; }
+  .tool-cursor__box { transition: none; }
 }

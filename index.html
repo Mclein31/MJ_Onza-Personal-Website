@@ -350,68 +350,150 @@
 
   <main id="main" data-menu-inert>
 
+    <!-- HERO (v7 "Sticker"): a desk of matte die-cut stickers. The name is a real h1 (ALL CAPS, orange only on its
+         dots); every letter, dot, scrap, the note, the arrow, the two tool stickers, the sparkles and the AdvanCare prize can be grabbed and tossed
+         (scripts/design/hero.js on the shared makeTossable: a gentle release drops exactly where it was let go, only a
+         real flick throws). No status dots, no gloss. Styles: styles/hero.css on top of styles/stickers.css. -->
     <section class="hero" id="top" aria-label="Introduction" data-hero data-intro-hold>
-      <div class="hero__hold">
-        <div class="hero__stage">
-          <div class="hero__cols container" aria-hidden="true" data-hero-cols><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="hero__inner">
+      <div class="hero__sheet" data-hero-sheet>
+        <div class="hero__top container">
+          <p class="hero__status stk stk--sky stk--sm stk--label" style="--r:1.6deg">Open to data engineering internships</p>
+        </div>
 
-            <div class="hero__plot" data-plot aria-hidden="true">
-              <div class="hero__poster"><i class="hero__poster-grey"></i><i class="hero__poster-orange"></i></div>
-              <canvas class="hero__canvas" data-field></canvas>
-              <ol class="hero__axis label">
-                <li style="--l12: 2; --l4: 1">Extract</li>
-                <li style="--l12: 6; --l4: 2">Transform</li>
-                <li style="--l12: 10; --l4: 3">Load</li>
-              </ol>
+        <div class="hero__desk" data-hero-desk>
+          <div class="hero__wrap">
+            <h1 class="hero__name" id="hero-title" aria-label="MCLEIN JEI ONZA.">
+              <span class="hero__line" aria-hidden="true">
+                <span class="hero__word hero__word--1">
+                  <span class="hs hs--scrap hs--scrap-grid" data-hero-toss><span class="hs__in"></span></span>
+                  <span class="hs hl" style="--r:-3.4deg;--dy:.015em" data-hero-toss data-lift><span class="hs__in tx-ink mat-paper mat-cobalt" data-ch="M" style="--tx-x:0.3em;--tx-y:-0.6em">M</span></span><span class="hs hl hl--navy" style="--r:2.6deg;--dy:-.022em" data-hero-toss data-lift><span class="hs__in tx-ink mat-torn mat-navy" data-ch="C" style="--tx-x:-1.1em;--tx-y:0.4em">C</span></span><span class="hs hl" style="--r:-2.1deg;--dy:.02em" data-hero-toss data-lift><span class="hs__in tx-ink mat-scuffed mat-cobalt" data-ch="L" style="--tx-x:0.8em;--tx-y:1.3em">L</span><i class="tape tape--cobalt hero__tape hero__tape--a"></i></span><span class="hs hl" style="--r:3.2deg;--dy:-.012em" data-hero-toss data-lift><span class="hs__in tx-ink mat-patch mat-navy" data-ch="E" style="--tx-x:-2em;--tx-y:-1.2em">E</span></span><span class="hs hl" style="--r:-4deg;--dy:.018em" data-hero-toss data-lift><span class="hs__in tx-ink mat-grunge mat-cobalt" data-ch="I" style="--tx-x:1.6em;--tx-y:0.9em">I</span></span><span class="hs hl" style="--r:2.2deg;--dy:-.016em" data-hero-toss data-lift><span class="hs__in tx-ink mat-fold mat-navy tx-peel" data-ch="N" style="--tx-x:-0.4em;--tx-y:2.1em">N</span></span>
+                </span>
+                <span class="hero__word hero__word--2">
+                  <span class="hs hs--scrap hs--scrap-ruled" data-hero-toss><span class="hs__in"></span></span>
+                  <span class="hs hl-dot hl-dot--sep" style="--r:8deg" data-hero-toss><span class="hs__in"></span></span><span class="hs hl" style="--r:-2.8deg;--dy:.014em" data-hero-toss data-lift><span class="hs__in tx-ink mat-patch mat-cobalt" data-ch="J" style="--tx-x:0.5em;--tx-y:-1.5em">J</span></span><span class="hs hl hl--navy" style="--r:3.4deg;--dy:-.018em" data-hero-toss data-lift><span class="hs__in tx-ink mat-torn mat-navy" data-ch="E" style="--tx-x:-1.7em;--tx-y:0.2em">E</span></span><span class="hs hl" style="--r:-2.4deg;--dy:.016em" data-hero-toss data-lift><span class="hs__in tx-ink mat-paper mat-cobalt" data-ch="I" style="--tx-x:1.2em;--tx-y:0.7em">I</span><i class="tape hero__tape hero__tape--b"></i></span><span class="hs hl-dot hl-dot--sep hl-dot--sep2" style="--r:-7deg" data-hero-toss><span class="hs__in"></span></span>
+                </span>
+              </span>
+              <span class="hero__word hero__word--3" aria-hidden="true">
+                <span class="hs hs--scrap hs--scrap-navy" data-hero-toss><span class="hs__in"></span></span>
+                <span class="hs hl" style="--r:2.8deg;--dy:-.014em" data-hero-toss data-lift><span class="hs__in tx-ink mat-grunge mat-navy" data-ch="O" style="--tx-x:-0.9em;--tx-y:1.6em">O</span></span><span class="hs hl" style="--r:-3.2deg;--dy:.02em" data-hero-toss data-lift><span class="hs__in tx-ink mat-fold mat-cobalt tx-peel" data-ch="N" style="--tx-x:0.2em;--tx-y:-0.3em">N</span><i class="tape hero__tape hero__tape--c"></i></span><span class="hs hl" style="--r:3.8deg;--dy:-.016em" data-hero-toss data-lift><span class="hs__in tx-ink mat-scuffed mat-cobalt" data-ch="Z" style="--tx-x:1.4em;--tx-y:-1.1em">Z</span></span><span class="hs hl hl--navy" style="--r:-2.6deg;--dy:.014em" data-hero-toss data-lift><span class="hs__in tx-ink mat-torn mat-navy" data-ch="A" style="--tx-x:-0.6em;--tx-y:0.9em">A</span></span><span class="hs hl-dot hl-dot--period" style="--r:-6deg" data-hero-toss><span class="hs__in">.</span></span>
+              </span>
+            </h1>
+
+            <!-- hand-lettered note (its ink writes itself in) and a doodle arrow pointing at the name -->
+            <span class="hs hero__note" style="--r:-7deg" data-hero-toss data-lift aria-hidden="true">
+              <span class="hs__in">
+                <svg viewBox="0 0 90 50" aria-hidden="true" focusable="false">
+                  <g class="hero__ink">
+                    <path pathLength="1" style="--k:0" d="M10 6C9.6 16 9.2 28 9.1 41"/>
+                    <path pathLength="1" style="--k:1" d="M9.2 30C11 24.4 14.8 21.6 18.4 23c2.5 1 2.6 4.4 2.4 9.6l-.2 8.4"/>
+                    <path pathLength="1" style="--k:2" d="M28.6 25c-.2 5.4-.3 10.4-.1 16"/>
+                    <path pathLength="1" style="--k:3" d="M28.9 15.6l.5.7"/>
+                    <path pathLength="1" style="--k:4" d="M34.8 39.4c.4 2.6-.4 5-2 7"/>
+                    <path pathLength="1" style="--k:5" d="M40.6 9.6c3-.6 6.4-.8 9.4-.4M45.2 9.2l.3 31.8M40.7 41.2c3-.4 6.4-.5 9.6-.2"/>
+                    <path pathLength="1" style="--k:6" d="M56.8 8.4c0 2.6-.5 5-1.6 7.2"/>
+                    <path pathLength="1" style="--k:7" d="M62.2 25l.2 16M62.3 29.4c1.6-4 4.4-5.6 6.6-4.8 2 .8 2.4 3.8 2.3 7.8L71.3 41M71.3 29.8c1.7-4.3 4.5-6 6.7-5.2 2 .8 2.4 4 2.3 7.8L80.2 41"/>
+                  </g>
+                </svg>
+              </span>
+            </span>
+            <span class="hs hero__arrow" data-hero-toss aria-hidden="true">
+              <span class="hs__in">
+                <svg viewBox="0 0 110 86" aria-hidden="true" focusable="false">
+                  <path class="hero__arrow-cut" pathLength="1" d="M8 12C38 2 72 10 86 40c3.6 7.8 4.8 16.4 4 26"/>
+                  <path class="hero__arrow-cut hero__arrow-head" pathLength="1" d="M78 56l12.6 15L101 54"/>
+                  <path class="hero__arrow-ink" pathLength="1" d="M8 12C38 2 72 10 86 40c3.6 7.8 4.8 16.4 4 26"/>
+                  <path class="hero__arrow-ink hero__arrow-head" pathLength="1" d="M78 56l12.6 15L101 54"/>
+                </svg>
+              </span>
+            </span>
+
+            <!-- DECO SLOTS (empty on purpose): three spots kept free of the note, the name and the prize, where a later pass
+                 drops new decorative stickers (not tool logos). Each slot is an absolutely placed, zero-content anchor sized in
+                 em of the name (styles/hero.css .hero__slot--a/b/c, per layout); put a `.hs` sticker inside (add
+                 data-hero-toss / data-lift to make it tossable, and give it a --d beat in hero.js choreograph()). -->
+            <span class="hero__slot hero__slot--a" data-deco-slot="a" aria-hidden="true"></span>
+            <span class="hero__slot hero__slot--b" data-deco-slot="b" aria-hidden="true"></span>
+            <span class="hero__slot hero__slot--c" data-deco-slot="c" aria-hidden="true"></span>
+
+            <!-- the only project sticker outside Work: AdvanCare, 2nd place at Cagayan Innovation Hack 2026 (Recognition 01),
+                 a tag hanging from one strip of tape (the tape sits outside .hs__in so the card swings under it) -->
+            <span class="hs hero__prize" style="--r:5deg" data-hero-toss data-lift role="img" aria-label="AdvanCare, 2nd place at Cagayan Innovation Hack 2026">
+              <span class="hs__in">
+                <span class="hero__card stk stk--label stk--peel">
+                  <img src="/assets/images/projects/intro-advancare.webp" alt="" width="520" height="293" draggable="false" decoding="async">
+                  <span class="hero__cap"><b>ADVANCARE</b><span>Cagayan Innovation Hack 2026</span></span>
+                </span>
+                <span class="hero__burst stk stk--burst stk--cobalt" style="--r:12deg"><b>2ND</b><span>PLACE</span></span>
+              </span>
+              <i class="tape tape--cobalt hero__tape hero__tape--prize"></i>
+            </span>
+
+            <!-- wide screens (hero.css, min-width 1100px + 3:2): the right column above and below the prize. The foot keeps
+                 its own copies for every other layout; only one pair is ever displayed (display: none hides the other). -->
+            <p class="hero__intro hero__intro--aside">I build <span class="cut cut--cobalt" style="--r:-1.8deg"><span class="cut__body"><span class="cut__txt tx-worn" style="--tx-x:.3em;--tx-y:-.4em">full-stack</span></span></span> apps and train in <span class="cut-keep"><span class="cut cut--navy" style="--r:1.4deg"><span class="cut__body"><span class="cut__txt tx-worn" style="--tx-x:-.6em;--tx-y:.2em">data engineering</span></span></span>.</span></p>
+            <div class="hero__cta hero__cta--aside">
+              <a class="btn btn--primary hero__btn" href="#work">See the work<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <button type="button" class="btn btn--secondary hero__btn" data-message-open>Send a message</button>
             </div>
-
-            <p class="hero__status container"><i class="hero__dot" aria-hidden="true"></i><span>Open to data engineering internships</span></p>
-
-            <div class="hero__foot container">
-              <h1 class="hero__name" id="hero-title" aria-label="McLein Jei Onza">
-                <span class="line"><span>McLein Jei</span></span>
-                <span class="line"><span>Onza</span></span>
-              </h1>
-              <div class="hero__aside">
-                <p class="hero__intro">I build full-stack apps and train in data engineering.</p>
-                <div class="hero__cta">
-                  <a class="btn btn--primary" href="#work"><span class="btn__mark" aria-hidden="true"></span>See the work</a>
-                  <button type="button" class="btn btn--secondary" data-message-open>Send a message</button>
-                </div>
-              </div>
-            </div>
+            <span class="hs hero__spark" style="--r:-8deg" data-hero-toss aria-hidden="true">
+              <span class="hs__in">
+                <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 3c1.4 10.6 5.6 15.2 16 17-10.4 1.8-14.6 6.4-16 17-1.4-10.6-5.6-15.2-16-17 10.4-1.8 14.6-6.4 16-17z"/></svg>
+              </span>
+            </span>
+            <span class="hs hero__spark hero__spark--2" style="--r:14deg" data-hero-toss aria-hidden="true">
+              <span class="hs__in">
+                <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 3c1.4 10.6 5.6 15.2 16 17-10.4 1.8-14.6 6.4-16 17-1.4-10.6-5.6-15.2-16-17 10.4-1.8 14.6-6.4 16-17z"/></svg>
+              </span>
+            </span>
           </div>
         </div>
+
+        <div class="hero__foot container">
+          <div class="hero__copy">
+            <p class="hero__intro hero__intro--foot">I build <span class="cut cut--cobalt" style="--r:-1.8deg"><span class="cut__body"><span class="cut__txt tx-worn" style="--tx-x:.3em;--tx-y:-.4em">full-stack</span></span></span> apps and train in <span class="cut-keep"><span class="cut cut--navy" style="--r:1.4deg"><span class="cut__body"><span class="cut__txt tx-worn" style="--tx-x:-.6em;--tx-y:.2em">data engineering</span></span></span>.</span></p>
+            <p class="hero__hint">
+              <span class="hero__hint--fine">Grab &amp; toss any sticker · double-click or press <kbd>R</kbd> to tidy</span>
+              <span class="hero__hint--coarse">Drag &amp; toss any sticker · double-tap to tidy</span>
+              <button type="button" class="hero__tidy stk stk--paper stk--sm is-off" style="--r:1.5deg" data-hero-tidy>Tidy up</button>
+            </p>
+          </div>
+          <div class="hero__cta hero__cta--foot">
+            <a class="btn btn--primary hero__btn" href="#work">See the work<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button type="button" class="btn btn--secondary hero__btn" data-message-open>Send a message</button>
+          </div>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" data-hero-live></p>
       </div>
 
+      <!-- the 24-tool row as round paper stickers (work.js reads .hero__tool-list .hero__tool img[alt] for the ribbon's
+           punched strips: keep the alt names and their order) -->
       <div class="hero__tools container">
         <p class="label hero__tools-label" data-reveal="fade">Toolchain <span class="hero__tools-n">24</span></p>
-        <ul class="hero__tool-list" aria-label="Tools and technologies" data-reveal-stagger="fade">
-          <li class="hero__tool"><img src="/assets/icons/python-icon.webp" alt="Python" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/postgres-icon.webp" alt="PostgreSQL" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/sqlite.svg" alt="SQLite" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/neon.svg" alt="Neon" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/supabase.svg" alt="Supabase" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/drizzle.svg" alt="Drizzle" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/typescript-icon.webp" alt="TypeScript" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/javascript-icon.webp" alt="JavaScript" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/react.svg" alt="React" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/angular.svg" alt="Angular" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/ionic.svg" alt="Ionic" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/capacitor.svg" alt="Capacitor" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/expo.svg" alt="Expo" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/nodejs.svg" alt="Node.js" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/hono.svg" alt="Hono" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/cloudflare.svg" alt="Cloudflare" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/vercel.svg" alt="Vercel" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/git-icon.webp" alt="Git" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/github-icon.webp" alt="GitHub" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/vscode-icon.webp" alt="VS Code" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/cursor.webp" alt="Cursor" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/claude-ai-icon.svg" alt="Claude" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/gemini.svg" alt="Gemini" width="48" height="48" loading="lazy" decoding="async"></li>
-          <li class="hero__tool"><img src="/assets/icons/ollama.svg" alt="Ollama" width="48" height="48" loading="lazy" decoding="async"></li>
+        <ul class="hero__tool-list" aria-label="Tools and technologies">
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/python.svg" alt="Python" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/postgresql.svg" alt="PostgreSQL" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/sqlite.svg" alt="SQLite" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/neon.svg" alt="Neon" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/supabase.svg" alt="Supabase" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/drizzle.svg" alt="Drizzle" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/typescript.svg" alt="TypeScript" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/javascript.svg" alt="JavaScript" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/react.svg" alt="React" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/angular.svg" alt="Angular" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/ionic.svg" alt="Ionic" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/capacitor.svg" alt="Capacitor" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/expo.svg" alt="Expo" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/nodejs.svg" alt="Node.js" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/hono.svg" alt="Hono" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/cloudflare.svg" alt="Cloudflare" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/vercel.svg" alt="Vercel" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/git.svg" alt="Git" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/github.svg" alt="GitHub" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/vscode.webp" alt="VS Code" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/cursor.svg" alt="Cursor" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/claude.svg" alt="Claude" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/gemini.svg" alt="Gemini" width="24" height="24" loading="lazy" decoding="async"></li>
+          <li class="hero__tool stk stk--round stk--paper stk--sm" data-stk-slap><img src="/assets/stickers/tools/ollama.svg" alt="Ollama" width="24" height="24" loading="lazy" decoding="async"></li>
         </ul>
       </div>
     </section>
