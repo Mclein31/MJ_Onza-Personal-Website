@@ -1,8 +1,23 @@
-/* training: one program, two photos. Nothing here animates on scroll, so the section never shifts or pops in. */
+/* training: Sticker redesign v7.
+   One program, two taped proof prints with calm burst sticker; slaps in once and stays still. */
 
 .training {
-  padding-top: var(--section-gap);
-  padding-bottom: 0;   /* QA-C: the next section's own top gap is the only gap */
+  padding-top: var(--sec-pad);
+  padding-bottom: 0;
+  overflow-x: clip;
+}
+
+/* Pre-JS hidden state (one block per print) under html.has-reveal, with 4s failsafe if proof.js never boots */
+html.has-reveal .training [data-proof-print]:not(.is-proof-in) {
+  opacity: 0;
+}
+
+html.has-reveal:not(.proof-live) .training [data-proof-print]:not(.is-proof-in) {
+  animation: proof-training-failsafe 1ms linear 4s forwards;
+}
+
+@keyframes proof-training-failsafe {
+  1%, 100% { opacity: 1; }
 }
 
 .training__body {
@@ -13,6 +28,7 @@
 .training__rule {
   grid-column: 1 / -1;
   margin-bottom: calc(clamp(8px, 1vw, 16px) - clamp(28px, 3vw, 40px));
+  box-shadow: 0 1px 0 var(--emboss-hi);
 }
 
 .training__intro {
@@ -25,11 +41,12 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 12px;
-  color: var(--ink-3);
+  color: var(--muted);
 }
 
 .training__meta .num {
-  color: var(--ink);
+  color: var(--cobalt, #2448D8);
+  font-weight: 500;
 }
 
 .training__title {
@@ -37,8 +54,8 @@
   font-size: clamp(1.375rem, 2.2vw, 2rem);
   font-weight: 600;
   line-height: 1.14;
-  letter-spacing: -0.028em;
-  color: var(--ink);
+  letter-spacing: var(--track-display);
+  color: var(--navy, #0E1A4F);
   text-wrap: balance;
 }
 
@@ -47,7 +64,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--navy, #0E1A4F);
 }
 
 .training__copy {
@@ -71,17 +88,91 @@
   margin: 0;
 }
 
+/* Taped print: white matte photo border, subtle tilt, soft physical shadow */
+.plate.training__plate {
+  position: relative;
+  padding: clamp(10px, 1.2vw, 16px) clamp(10px, 1.2vw, 16px) clamp(18px, 2vw, 28px);
+  background: #FFFFFF;
+  border: 1px solid rgba(14, 26, 79, 0.14);
+  border-radius: 6px;
+  box-shadow:
+    0 2px 6px rgba(14, 26, 79, 0.08),
+    0 12px 26px -12px rgba(14, 26, 79, 0.30);
+  rotate: var(--r, 0deg);
+  transition:
+    translate 220ms var(--ease-out),
+    rotate 220ms var(--ease-out);
+}
+
+.plate.training__plate::before {
+  content: none;
+}
+
+
+.training__print .tape {
+  z-index: 4;
+}
+
+.training__print .tape--tl {
+  top: -9px;
+  left: 14px;
+  rotate: -11deg;
+}
+
+.training__print .tape--tr {
+  top: -9px;
+  right: 14px;
+  rotate: 11deg;
+}
+
+.training__print:has(> .training__burst) .tape--tr {
+  right: clamp(82px, 8.8vw, 112px);
+  rotate: 7deg;
+}
+
+.training__burst {
+  position: absolute;
+  top: -18px;
+  right: 10px;
+  z-index: 5;
+  width: clamp(88px, 9.2vw, 108px);
+  height: clamp(88px, 9.2vw, 108px);
+  padding: 14px;
+  font-family: var(--sans);
+  font-size: clamp(0.625rem, 0.75vw, 0.6875rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.training__burst small {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.92;
+}
+
 .training__trigger {
+  position: relative;
+  z-index: 2;
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: 1px;
+  border-radius: 3px;
+  border: 1px solid rgba(14, 26, 79, 0.10);
   cursor: zoom-in;
   -webkit-tap-highlight-color: transparent;
 }
 
 .training__trigger:focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--cobalt, #2448D8);
   outline-offset: 4px;
 }
 
@@ -92,18 +183,29 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center;
-  background: var(--bg-2);
-  transition: transform 280ms var(--ease-out);
+  background: var(--bg-3);
+  border-radius: 0;
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .plate.training__plate:has(.training__trigger:hover),
+  .plate.training__plate:hover {
+    rotate: calc(var(--r, 0deg) * 0.4);
+    translate: 0 -3px;
+    box-shadow:
+      0 4px 10px rgba(14, 26, 79, 0.12),
+      0 18px 36px -14px rgba(14, 26, 79, 0.34);
+  }
+
   .training__trigger:hover img {
-    transform: scale(1.02);
+    transform: scale(1.012);
   }
 }
 
 .training__caption {
-  margin-top: 12px;
+  margin-top: 14px;
+  color: var(--muted);
 }
 
 @media (max-width: 860px) {
@@ -117,14 +219,41 @@
   }
 }
 
-@media (max-width: 560px) {
+/* 4-column container starts at <=720px: stack figures full-width so span 6 never overflows */
+@media (max-width: 720px) {
   .training__figure {
     grid-column: 1 / -1;
   }
 }
 
+@media (max-width: 480px) {
+  .training__burst {
+    width: 84px;
+    height: 84px;
+    padding: 12px;
+    font-size: 0.5625rem;
+    right: 8px;
+    top: -14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .plate.training__plate,
   .plate.training__plate img {
     transition: none;
+  }
+
+  .plate.training__plate:has(.training__trigger:hover),
+  .plate.training__plate:hover {
+    rotate: var(--r, 0deg);
+    translate: none;
+  }
+
+  .training__trigger:hover img {
+    transform: none;
+  }
+
+  .training :is([data-proof-print], [data-proof-print] > .tape, [data-proof-burst]) {
+    opacity: 1 !important;
   }
 }
