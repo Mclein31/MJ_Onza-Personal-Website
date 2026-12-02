@@ -161,7 +161,7 @@ export function initIntro({ maxMs = 6000, minPlayMs = 400 } = {}) {
  *
  * The letters are the header wordmark itself (.brandmark__l, same wear and die-cut edge, scaled up by loader.css).
  * Timeline (ms): letters M C L E I N slap at 80 + 150*i (300 ms each, CSS; settled by ~1130). At INVITE (1450) the
- * sheet becomes a giant sticker backing: a corner curls up (bottom-right; top-left too on phones) with a "peel me" tag
+ * sheet becomes a giant sticker backing: the bottom-right corner curls up with a "peel me" tag
  * and an idle wiggle, and waits indefinitely (it never peels by itself) until the visitor peels it away:
  *   - drag the corner (mouse or touch): the sheet peels back across the screen; release past COMMIT (35% of the
  *     diagonal, or a fast flick) and it finishes and flies off, earlier and it springs back and keeps waiting;
@@ -242,10 +242,10 @@ export async function playIntro() {
       S = clamp(Math.min(W, H) * 0.085, 46, 76);
     };
     measure();
-    const phone = (() => { try { return matchMedia('(max-width: 720px)').matches; } catch { return false; } })();
 
     const mk = (cls) => { const d = document.createElement('div'); d.className = cls; d.setAttribute('aria-hidden', 'true'); return d; };
-    const corners = [{ id: 'br', sx: 1, sy: 1 }, ...(phone ? [{ id: 'tl', sx: -1, sy: -1 }] : [])].map((c) => {
+    const corners = [{ id: 'br', sx: 1, sy: 1 }].map(   // one corner on every screen (owner: bottom right only)
+      (c) => {
       c.fold = mk('intro__fold');
       c.wrap = mk('intro__flapwrap');
       c.flap = mk('intro__flap');
@@ -299,7 +299,7 @@ export async function playIntro() {
     // ---- animation loop ------------------------------------------------------------------------------------------
     let tween = null;              // { c, fromX, fromY, toX, toY, t0, dur, ease, cb }
     let drag = null;               // { c, id, x0, y0, offX, offY, moved, hist }
-    let active = null;             // the corner being peeled; the other one (phones) eases away meanwhile
+    let active = null;             // the corner being peeled
     let t0 = performance.now();
     let prev = 0;
     function frame(now) {

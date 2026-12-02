@@ -228,7 +228,6 @@ html.intro-fade .intro {
   -webkit-tap-highlight-color: transparent;
 }
 .intro__grab--br { right: 0; bottom: 0; }
-.intro__grab--tl { left: 0; top: 0; }
 .intro.is-dragging .intro__grab { cursor: grabbing; }
 
 /* ---- the timeline (starts when intro.js adds .is-play; --i = order 0..5). Transform and opacity only. ---- */
