@@ -1,109 +1,252 @@
-/* loader: Instrument redesign v5. Owner: W1 foundation. */
-/* The intro overlay: a 000-100 counter and an orange scan bar that draws the column hairlines (the same ones the
-   hero uses, so the loader hands over without a seam). Only rendered while html.is-intro is set (intro.js). */
+/* loader: Redesign v7 "Sticker". Owner: Preloader role. */
+/* Sticker preloader: on the paper ground, the header's MCLEIN wordmark, scaled up, slaps down letter by letter (squash and
+   a tiny paper shake). The letters ARE the header's: .brandmark / .brandmark__l from styles/nav.css with the same per-letter
+   wear (styles/distress.css), colours and die-cut white edge; this file only sizes the stage (--wm-h) and moves the
+   .intro__stk wrappers, so the two can never drift apart (owner round 3). No name label, no dot, no tape: only MCLEIN.
+   Then the whole sheet becomes a giant sticker backing: a corner curls up with a "peel me" tag and waits for the
+   visitor to peel it away (drag, tap, or Enter / Space / Escape / Skip peel it off at once; never by itself). The peel is
+   geometry: playIntro() in intro.js folds the sheet along the perpendicular bisector of the drag, clips the front sheet
+   (.intro__front) with a polygon and lays the back of the cut-off piece (.intro__flap) reflected over it, so it reads as
+   real paper with the page visible underneath. Matte vinyl and paper only: flat fills, white die-cut border, soft shadow, no
+   sheen. Visible while html.is-intro is set (scripts/core/intro.js), plus html.intro-peel from the moment the gate opens
+   until the sheet is gone, plus html.intro-fade for the 300 ms reduced-motion fade (no peel). The slap timeline is CSS
+   (class .is-play, per-letter --i; transform and opacity only); a 6 s startup-only CSS failsafe lives in the page <head>
+   (cleared by html.intro-armed). */
+
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/anton-v27-latin.woff2') format('woff2');
+}
 
 .intro { display: none; }
-html.is-intro { overflow: hidden; }
-html.is-intro .intro {
+html.is-intro,
+html.intro-peel { overflow: hidden; }
+html.is-intro .intro,
+html.intro-peel .intro,
+html.intro-fade .intro {
   display: block;
   position: fixed;
   inset: 0;
   z-index: 400;
-  background: var(--bg);
-  color: var(--ink);
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  color: var(--navy, #0E1A4F);
 }
 
-/* Column hairlines at gutter centres, identical to .hero__cols */
-.intro__cols { position: absolute; inset: 0; height: 100%; }
-.intro__cols i { position: relative; }
-.intro__cols i::before,
-.intro__cols i:last-child::after {
+/* the front of the sheet: everything printed on it (clipped to the not-yet-peeled polygon while peeling) */
+.intro__front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* the paper sheet: ground colour + grain */
+.intro__sheet {
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper, #EEF0F4);
+}
+.intro__sheet::before {
   content: '';
   position: absolute;
-  top: 0; bottom: 0;
-  left: calc(var(--g) / -2);
-  width: 1px;
-  background: var(--rule-2);
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  transition: transform 480ms var(--ease-out);
-}
-.intro__cols i:last-child::after { left: auto; right: calc(var(--g) / -2); }
-.intro__cols i.on::before,
-.intro__cols.done i:last-child::after { transform: scaleY(1); }
-
-.intro__scan {
-  position: absolute;
-  top: 0; bottom: 0; left: 0;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--orange);
-  will-change: transform;
+  inset: 0;
+  background: url('/assets/texture/grain.png') 0 0 / 256px 256px;
+  mix-blend-mode: multiply;
+  opacity: 0.07;
 }
 
-.intro__top {
+.intro__stage {
+  /* the header wordmark's letter height, scaled up: MCLEIN is about 3.3em wide, so it keeps a margin on every screen */
+  --wm-h: clamp(54px, min(22vw, 29vh), 270px);
   position: absolute;
-  left: var(--m); right: var(--m);
-  top: max(18px, env(safe-area-inset-top));
-  display: flex;
-  justify-content: space-between;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+}
+@media (min-width: 721px) {
+  .intro__stage { --wm-h: clamp(54px, min(17vw, 29vh), 270px); }
 }
 
-.intro__bottom {
+/* one letter's slap wrapper: the look is .brandmark__l inside it (tilt --r, wear, die-cut edge), the wrapper only moves */
+.intro__stk {
+  display: grid;
+  opacity: 0;
+  backface-visibility: hidden;
+  --tw: -8deg;                                  /* the twist it lands with */
+}
+.intro__stk:nth-child(even) { --tw: 7deg; }
+
+/* counter: small Geist Mono, no status dot */
+.intro__count {
   position: absolute;
-  left: var(--m); right: var(--m);
-  bottom: max(clamp(16px, 3vh, 36px), env(safe-area-inset-bottom));
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
+  font-family: var(--mono, 'Geist Mono', ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy, #0E1A4F);
+  opacity: 0.7;
+  margin: 0;
 }
 .intro__count {
-  overflow: clip;
-  font-size: clamp(6rem, 21vw, 19rem);
-  font-weight: 600;
-  line-height: 0.78;
-  letter-spacing: -0.055em;
-  font-variant-numeric: tabular-nums;
-  padding-top: 0.04em;
-  margin-left: -0.05em;
+  left: var(--m, 16px);
+  bottom: max(18px, env(safe-area-inset-bottom));
 }
-.intro__count span { display: block; transition: transform 360ms var(--ease-in-out); }
 
-.intro__status { display: grid; gap: 4px; min-width: 132px; padding-bottom: 0.4em; }
-.intro__status li { display: flex; justify-content: space-between; gap: 24px; }
-.intro__status b { font-weight: 500; color: var(--ink-3); }
-.intro__status li.ok b { color: var(--ink); }
-
-/* Skip: a quiet ghost button, top centre between the two labels */
+/* Skip: a quiet ghost button, bottom centre (the bottom-right corner is the peel corner) */
 .intro__skip {
   position: absolute;
-  top: max(6px, calc(env(safe-area-inset-top) - 12px));
   left: 50%;
-  translate: -50% 0;
+  transform: translateX(-50%);
+  bottom: max(6px, calc(env(safe-area-inset-bottom) - 8px));
   min-height: 44px;
   min-width: 44px;
   padding: 0 12px;
-  color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: var(--t-mono);
+  color: var(--navy, #0E1A4F);
+  font-family: var(--mono, 'Geist Mono', ui-monospace, monospace);
+  font-size: var(--t-mono, 0.75rem);
   letter-spacing: 0.02em;
 }
-.intro__skip::before, .intro__skip::after { left: 12px; right: 12px; }
-.intro__skip:active { transform: scale(0.98); }
+.intro__skip:active { transform: translateX(-50%) scale(0.98); }
+.intro__skip:focus-visible { outline: 2px solid var(--cobalt, #2448D8); outline-offset: 2px; border-radius: 6px; }
+.intro__count, .intro__skip { transition: opacity 240ms ease-out; }
+.intro.is-peeling :is(.intro__count, .intro__skip) { opacity: 0; }
 
-/* Exit: the counter lifts out of its mask, labels and scan fade */
-.intro.is-out .intro__count span { transform: translateY(-104%); }
-.intro__top, .intro__status, .intro__scan, .intro__skip { transition: opacity 240ms ease-out; }
-.intro.is-out :is(.intro__top, .intro__status, .intro__scan, .intro__skip) { opacity: 0; }
+/* "peel me": a small white paper tag, lettered in Anton, with a hand-drawn arrow to the curling corner */
+.intro__tag {
+  position: absolute;
+  right: 112px;
+  bottom: 112px;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 100% 100%;
+}
+.intro__tag-text {
+  display: block;
+  padding: 0.32em 0.62em 0.26em;
+  background: #fff;
+  color: var(--navy, #0E1A4F);
+  font-family: 'Anton', 'Geist', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 5px;
+  box-shadow: 0 2px 7px rgba(14, 26, 79, 0.22);
+  transform: rotate(-6deg);
+}
+.intro__tag svg {
+  position: absolute;
+  right: -46px;
+  bottom: -46px;
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--navy, #0E1A4F);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.intro.is-invite .intro__tag { animation: intro-tag-in 420ms cubic-bezier(0.3, 0.7, 0.3, 1) 120ms both, intro-tag-bob 1400ms ease-in-out 540ms infinite; }
+.intro.is-peeling .intro__tag { animation: none; opacity: 0; transition: opacity 160ms ease-out; }
+@keyframes intro-tag-in {
+  from { opacity: 0; translate: -14px -10px; scale: 0.8; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes intro-tag-bob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 4px 4px; }
+}
 
-@media (max-width: 720px) {
-  .intro__status { min-width: 104px; }
+/* ---- the peel (geometry written by playIntro() in intro.js) ---- */
+/* the shadow the lifted paper throws on the page: a soft strip along the fold, on the revealed side */
+.intro__fold {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  height: 44px;
+  background: linear-gradient(to bottom, rgba(14, 26, 79, 0), rgba(14, 26, 79, 0.1) 55%, rgba(14, 26, 79, 0.3));
+  transform-origin: 0 0;
+  pointer-events: none;
+  visibility: hidden;
 }
-@media (max-width: 380px) {
-  .intro__skip { top: max(44px, calc(env(safe-area-inset-top) + 26px)); }
+/* the flap: the back of the sheet folded over, reflected across the fold line (matrix + clip-path set per frame) */
+.intro__flapwrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 5px rgba(14, 26, 79, 0.32));
 }
+.intro__flap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  visibility: hidden;
+  background-color: #F7F8FB;
+  background-image: repeating-linear-gradient(135deg, rgba(36, 72, 216, 0.06) 0 1px, transparent 1px 13px);
+}
+.intro__flap::after {                           /* paper grain, same as the front */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/texture/grain.png') 0 0 / 256px 256px;
+  mix-blend-mode: multiply;
+  opacity: 0.07;
+}
+.intro__flap::before {                          /* matte curl shading: darkest right at the fold, fading over the paper */
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 70px;
+  background: linear-gradient(to bottom, rgba(14, 26, 79, 0), rgba(14, 26, 79, 0.08) 50%, rgba(14, 26, 79, 0.27));
+  transform-origin: 0 0;
+  transform: var(--shade, none);
+  width: var(--shade-w, 0);
+}
+.intro__grab {                                  /* invisible hit area on the curling corner (mouse and touch) */
+  position: absolute;
+  z-index: 4;
+  width: 124px;
+  height: 124px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.intro__grab--br { right: 0; bottom: 0; }
+.intro__grab--tl { left: 0; top: 0; }
+.intro.is-dragging .intro__grab { cursor: grabbing; }
+
+/* ---- the timeline (starts when intro.js adds .is-play; --i = order 0..5). Transform and opacity only. ---- */
+.intro.is-play .intro__stk {
+  animation: intro-slap 300ms cubic-bezier(0.3, 0.7, 0.3, 1) calc(80ms + var(--i) * 150ms) both;
+}
+@keyframes intro-slap {
+  0%   { opacity: 0; transform: translateY(-0.16em) rotate(var(--tw)) scale(1.6); }
+  55%  { opacity: 1; transform: translateY(0) rotate(0deg) scale(1.1, 0.88); }
+  78%  { opacity: 1; transform: translateY(0) rotate(0deg) scale(0.97, 1.04); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Reduced motion: no stickers, a plain 300 ms fade of the paper */
+html.intro-fade .intro { pointer-events: none; animation: intro-fade 300ms ease-out forwards; }
+html.intro-fade .intro :is(.intro__stage, .intro__count, .intro__skip, .intro__tag) { display: none; }
+@keyframes intro-fade { to { opacity: 0; visibility: hidden; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro { display: none !important; }
+  html.is-intro .intro { display: none !important; }
 }

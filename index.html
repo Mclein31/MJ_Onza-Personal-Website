@@ -273,81 +273,41 @@
   <!-- Intro loader (W1): once per session. A 000-100 counter and an orange scan bar draw the same column hairlines
        the hero uses, then the hero enters. Driven by the inline script below from first paint; scripts/core/intro.js
        owns the gate (is-intro / is-ready, Skip, Escape, 2.5s failsafe). -->
-  <div class="intro" data-intro data-intro-duration="2400">
-    <div class="intro__cols container" aria-hidden="true" data-intro-cols><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <span class="intro__scan" aria-hidden="true" data-intro-scan></span>
-    <div class="intro__top" aria-hidden="true">
-      <span class="label">McLein Jei Onza</span>
-      <span class="label">Portfolio</span>
+  <div class="intro" data-intro>
+    <div class="intro__front" data-intro-front>
+    <div class="intro__sheet" aria-hidden="true"></div>
+    <div class="intro__stage brandmark" aria-hidden="true" data-intro-stage>
+      <span class="intro__stk" data-intro-stk style="--i:0"><span class="brandmark__l brandmark__l--m tx-ink mat-paper mat-cobalt" data-ch="M" style="--r:-7deg">M</span></span>
+      <span class="intro__stk" data-intro-stk style="--i:1"><span class="brandmark__l brandmark__l--c tx-ink mat-torn mat-navy" data-ch="C" style="--r:5deg">C</span></span>
+      <span class="intro__stk" data-intro-stk style="--i:2"><span class="brandmark__l brandmark__l--l tx-ink mat-scuffed mat-cobalt" data-ch="L" style="--r:-4deg">L</span></span>
+      <span class="intro__stk" data-intro-stk style="--i:3"><span class="brandmark__l brandmark__l--e tx-ink mat-patch mat-navy" data-ch="E" style="--r:6deg">E</span></span>
+      <span class="intro__stk" data-intro-stk style="--i:4"><span class="brandmark__l brandmark__l--i tx-ink mat-grunge mat-cobalt" data-ch="I" style="--r:-3deg">I</span></span>
+      <span class="intro__stk" data-intro-stk style="--i:5"><span class="brandmark__l brandmark__l--n tx-ink tx-peel mat-fold mat-navy" data-ch="N" style="--r:4deg">N</span></span>
     </div>
-    <div class="intro__bottom" aria-hidden="true">
-      <p class="intro__count"><span data-intro-count>000</span></p>
-      <ul class="intro__status label">
-        <li data-intro-status="type"><span>Type</span><b>…</b></li>
-        <li data-intro-status="field"><span>Field</span><b>…</b></li>
-        <li data-intro-status="grid"><span>Grid</span><b>…</b></li>
-      </ul>
-    </div>
+    <span class="intro__tag" aria-hidden="true"><span class="intro__tag-text">Peel me</span><svg viewBox="0 0 52 52"><path d="M3 4C16 3 31 12 40 36"/><path d="M29 31L41 39L45 25"/></svg></span>
+    <span class="intro__count" aria-hidden="true" data-intro-count>000</span>
     <p class="sr-only" role="status">Loading</p>
     <button type="button" class="btn btn--ghost intro__skip" data-intro-skip>Skip intro</button>
+    </div>
   </div>
   <script>
-  /* Loader driver (W1). Runs during parse so the scan starts with the first paint, not when the modules arrive.
-     Ends by resolving window.__introLoader; the inline module below then calls completeIntro(). */
+  /* Gate promise (classic script, runs during parse): window.__introLoader resolves when the sheet starts to peel
+     (the hero may enter underneath); the inline module below then calls completeIntro(). */
   (function () {
     var d = document.documentElement;
-    var done;
-    window.__introLoader = new Promise(function (r) { done = r; });
-    if (!d.classList.contains('is-intro')) { done(); return; }
+    window.__introLoader = new Promise(function (r) { window.__introLoaderDone = r; });
+    if (!d.classList.contains('is-intro')) {
+      window.__introLoaderDone();
+      try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('intro-fade'); setTimeout(function () { d.classList.remove('intro-fade'); }, 400); } } catch (e) {}
+      return;
+    }
     d.classList.add('intro-played');
-    var el = document.querySelector('[data-intro]');
-    var grid = el.querySelector('[data-intro-cols]');
-    var cols = [].slice.call(grid.children);
-    var scan = el.querySelector('[data-intro-scan]');
-    var count = el.querySelector('[data-intro-count]');
-    var status = function (k, t) { var li = el.querySelector('[data-intro-status="' + k + '"]'); if (li) { li.lastChild.textContent = t; li.className = 'ok'; } };
-    var fontsOk = !document.fonts;
-    if (document.fonts) document.fonts.ready.then(function () { fontsOk = true; status('type', 'ok'); });
-    var gl = false;
-    try { gl = !!window.WebGLRenderingContext && !(navigator.connection && navigator.connection.saveData); } catch (e) {}
-    var t0 = performance.now();
-    var D = Math.max(700, Math.min(1300, 1600 - t0));   /* budget from navigation start: a slow parse shortens the scan */
-    var HARD = D + 350;
-    var xs = null, vw = 0, lit = 0, last = -1;
-    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-    function measure() {
-      vw = d.clientWidth;
-      var g = parseFloat(getComputedStyle(grid).columnGap) || 0;
-      xs = cols.map(function (c) { return c.getBoundingClientRect().left - g / 2; });
-    }
-    setTimeout(function () { status('field', gl ? 'ok' : 'static'); }, D * 0.55);
-    function frame(now) {
-      if (!d.classList.contains('is-intro')) { done(); return; }   /* skipped, or the failsafe fired */
-      if (!xs) measure();
-      var e = now - t0;
-      var raw = Math.min(1, e / D);
-      if (!fontsOk && e < HARD) raw = Math.min(raw, 0.94);
-      var p = ease(raw);
-      var n = Math.round(p * 100);
-      if (n !== last) { count.textContent = (n < 10 ? '00' : n < 100 ? '0' : '') + n; last = n; }
-      var x = p * vw;
-      scan.style.transform = 'translate3d(' + x + 'px,0,0)';
-      while (lit < xs.length && xs[lit] <= x) { cols[lit].className = 'on'; lit++; }
-      if (raw >= 1 && (fontsOk || e >= HARD)) {
-        cols.forEach(function (c) { c.className = 'on'; });
-        grid.classList.add('done');
-        status('grid', 'ok');
-        setTimeout(function () { el.classList.add('is-out'); setTimeout(done, 360); }, 90);
-        return;
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
   })();
   </script>
   <script type="module">
-    import { completeIntro } from '/scripts/core/intro.js';
+    import { completeIntro, playIntro } from '/scripts/core/intro.js';
     (window.__introLoader || Promise.resolve()).then(() => completeIntro());
+    playIntro();
   </script>
 
   <header class="site-header" data-header>
