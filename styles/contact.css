@@ -1,434 +1,1366 @@
-/* contact: Instrument redesign v5. Owner: W7 contact+footer+dialogs; CF2 query readout + channel scan. */
+/* contact: Sticker redesign v7, owner round 4 — the cutting-mat desk.
+   One composition on one surface: a pale self-healing cutting mat (grid + ruler ticks) holds everything.
+   Desktop (>1080px) reads left to right in three columns that fit one screen:
+     talk  — label + collage heading + lede, then the kraft envelope ("Send a message", the primary action) beside
+             the looking-for labels
+     side  — the floating ID card on its lanyard, hung from a pin at the mat's top edge (spring physics on transform
+             only, scripts/design/contact.js), with the visits/likes label-maker tapes stuck under it
+     post  — four channel postcards in a 2x2 cluster, each franked with the service's real logo as a perforated
+             postage stamp, and the cream paper admission ticket (the page's one copy action) pinned beside the card
+   Tablet: talk | side, then the post row. Phones: one column.
+   Matte paper and vinyl only: flat fills, white die-cut edges, one soft shadow. No gloss, no status dots;
+   orange only on the dot of the name. */
 
 .contact {
-  padding-block: var(--section-gap) clamp(56px, 7vw, 112px);
+  position: relative;
+  padding-block: var(--sec-pad) clamp(36px, 4.2vw, 64px);
+  overflow-x: clip;
 }
 
-.contact__body {
-  row-gap: 32px;
-  align-items: start;
-}
-
-.contact__aside {
-  grid-column: 1 / 4;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-
-.contact__person {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.contact__avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r);
-  object-fit: cover;
-  border: 1px solid var(--rule);
-  flex: none;
-}
-
-.contact__id {
-  min-width: 0;
-}
-
-.contact__name {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.contact__role {
-  margin-top: 2px;
-}
-
-/* Visits & likes readout */
-.contact__stats {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.contact__stats .rule {
-  margin-bottom: 4px;
-}
-
-.contact__visits {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--ink-3);
-}
-
-.contact__visits b {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.contact__like {
-  align-self: flex-start;
-  font-family: var(--mono);
-  font-size: var(--t-mono);
-  letter-spacing: 0.02em;
-  color: var(--ink-2);
-}
-
-.contact__like b {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.contact__like-word {
-  color: var(--ink-3);
-}
-
-.contact__heart {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  fill: transparent;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  transition:
-    fill 180ms ease-out,
-    stroke 180ms ease-out,
-    transform 180ms var(--ease-out);
-}
-
-.contact__like.is-liked .contact__heart {
-  fill: var(--orange);
-  stroke: var(--orange);
-}
-
-.contact__like.is-just-liked .contact__heart {
-  animation: contact-like-pop 280ms var(--ease-out) both;
-}
-
-@keyframes contact-like-pop {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.28); }
-  100% { transform: scale(1); }
-}
-
-/* Main action, single email copier, hairline channel spec list */
-.contact__main {
-  grid-column: 4 / 13;
-  min-width: 0;
-}
-
-/* What I'm looking for: three plain facts above the action */
-.contact__facts {
+/* ---- The mat ------------------------------------------------------------------------------------------------ */
+.contact__stage { position: relative; }
+.contact__board {
+  --bp: clamp(18px, 2.2vw, 36px);      /* mat padding */
+  --ruler: 12px;                        /* the ruler band on the top and left edges */
+  --bgap: clamp(20px, 2.4vw, 44px);
+  position: relative;
+  isolation: isolate;
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--g);
-  margin-bottom: clamp(28px, 3vw, 40px);
-  border-block: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 4.7fr) minmax(0, 2.8fr) minmax(0, 4.5fr);
+  column-gap: var(--bgap);
+  align-items: start;
+  padding: calc(var(--bp) + var(--ruler)) var(--bp) var(--bp) calc(var(--bp) + var(--ruler));
+}
+.contact__mat {
+  --mat: #E2E8F6;
+  --mat-minor: rgb(36 72 216 / .055);
+  --mat-major: rgb(36 72 216 / .11);
+  --tick: rgb(14 26 79 / .3);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 20px;
+  background-color: var(--mat);
+  background-image:
+    /* ruler ticks: majors every 48px, minors every 8px, along the top and left edges */
+    linear-gradient(90deg, var(--tick) 0 1px, transparent 1px),
+    linear-gradient(90deg, rgb(14 26 79 / .18) 0 1px, transparent 1px),
+    linear-gradient(var(--tick) 0 1px, transparent 1px),
+    linear-gradient(rgb(14 26 79 / .18) 0 1px, transparent 1px),
+    /* the grid: majors every 120px, minors every 24px */
+    linear-gradient(var(--mat-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-major) 1px, transparent 1px),
+    linear-gradient(var(--mat-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-minor) 1px, transparent 1px);
+  background-size:
+    48px 10px, 8px 5px, 10px 48px, 5px 8px,
+    120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position:
+    24px 0, 24px 0, 0 24px, 0 24px,
+    24px 24px, 24px 24px, 24px 24px, 24px 24px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y, repeat, repeat, repeat, repeat;
+  box-shadow:
+    inset 0 0 0 1px rgb(14 26 79 / .07),
+    inset 0 1px 0 rgb(255 255 255 / .7),
+    0 2px 4px rgb(14 26 79 / .05),
+    0 34px 54px -40px rgb(14 26 79 / .55);
 }
 
-.contact__facts > div {
+/* ---- Columns -------------------------------------------------------------------------------------------------- */
+.contact__talk {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding-block: 16px;
+}
+.contact__side {
+  position: relative;
+  z-index: 4;                 /* the card hangs in front of everything when it swings */
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.contact__post {
+  position: relative;
+  z-index: 3;
+  grid-column: 3;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-.contact__facts dd {
-  margin: 6px 0 0;
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
+/* Empty hooks for a later decorative pass (no visuals of their own) */
+.contact__deco-slot {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+}
+.contact__deco-slot--head { top: -6px; right: 2%; }
+.contact__deco-slot--desk { right: calc(-1 * var(--bp) - 12px); bottom: calc(-1 * var(--bp) - 20px); }
+
+/* ---- Head: label eyebrow, the collage heading with one cut-out sticker word, lede ------------------------------ */
+.contact__head { position: relative; min-width: 0; }
+.contact__eyebrow.section-head__eyebrow { margin: 0 0 clamp(12px, 1.4vw, 22px); }
+.contact__title {
+  font-family: var(--sans);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  color: var(--navy);
+}
+.contact__cut {
+  position: relative;
+  display: inline-block;
+  margin: 0.04em 0 0 0.02em;
+  vertical-align: baseline;
+  rotate: var(--r, -2deg);
+  filter: drop-shadow(0 1px 0 rgb(14 26 79 / .1)) drop-shadow(0 7px 12px rgb(14 26 79 / .24));
+}
+.contact__cut-body {
+  display: inline-block;
+  padding: 5px;
+  border-radius: 5px;
+  background: #FFFFFF;
+}
+.contact__cut-txt {
+  display: inline-block;
+  padding: 0.07em 0.3em 0.05em;
+  border-radius: 3px;
+  background-color: var(--cobalt);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--cobalt) 93%, transparent), color-mix(in srgb, var(--cobalt) 93%, transparent)),
+    var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  color: #FFFFFF;
+  font-family: var(--display);
+  font-size: 1.02em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.contact__lede {
+  max-width: 34ch;
+  margin-top: clamp(12px, 1.3vw, 20px);
+  color: var(--ink-2);
+  font-size: var(--t-lede);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.4;
   letter-spacing: -0.012em;
-  color: var(--ink);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
-@media (max-width: 720px) {
-  .contact__facts {
-    grid-template-columns: 1fr;
-  }
-
-  .contact__facts > div {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    column-gap: 12px;
-    align-items: baseline;
-    padding-block: 12px;
-  }
-
-  .contact__facts > div + div {
-    border-top: 1px solid var(--rule);
-  }
-
-  .contact__facts dd {
-    margin-top: 0;
-  }
+/* ---- Desk row: the envelope (primary) beside the looking-for labels ----------------------------------------- */
+.contact__desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  column-gap: clamp(16px, 1.8vw, 32px);
+  align-items: end;
+  margin-top: auto;                     /* sits on the mat's bottom line, level with the stats and the ticket */
+  padding-top: clamp(18px, 2.2vw, 36px);
 }
-
 .contact__cta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
 }
 
-.contact__direct {
+/* Looking for: a big cobalt label, the "also open to" paper label overlapping its corner */
+.contact__wants {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin-top: 24px;
-  padding: 12px 16px;
-  background: var(--bg-2);
-  border: 1px solid var(--rule);
-  border-radius: var(--r);
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding-bottom: clamp(10px, 1.6vw, 30px);
+}
+.contact__want.stk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35em;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.contact__want dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.contact__want dd { margin: 0; }
+.contact__want--main.stk {
+  --stk-cut: 6px;
+  z-index: 1;
+  padding: 0.85em 1em 0.95em;
+}
+.contact__want--main dt { color: var(--sky); }
+.contact__want--main dd {
+  max-width: 12ch;
+  color: #FFFFFF;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 1.55vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.contact__want--alt.stk {
+  --stk-cut: 5px;
+  --peel: 14px;
+  z-index: 2;
+  margin: -12px 0 0 clamp(18px, 2.4vw, 44px);
+  padding: 0.62em 0.9em 0.7em;
+}
+.contact__want--alt dt { color: var(--muted); }
+.contact__want--alt dd {
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
-.contact__email {
-  font-family: var(--mono);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-  margin-right: auto;
-}
-
-.contact__copy-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: var(--rule);
-  flex: none;
-  transition: background-color 160ms ease-out;
-}
-
-.contact__copy[data-state='copied'] .contact__copy-dot {
-  background: var(--orange);
-}
-
-.contact__rule {
-  margin-top: clamp(32px, 4vw, 52px);
-}
-
-/* One column grid for all rows (each row is a subgrid), so every handle starts on the same line even though the
-   action buttons differ in width ("Chat on WhatsApp" used to push its handle ~25px left). */
-.contact__channels {
-  display: grid;
-  grid-template-columns: minmax(110px, 2.2fr) minmax(0, 4.8fr) auto;
-  column-gap: var(--g);
-}
-
-.channel {
+/* ---- Message envelope (primary CTA): kraft envelope sticker, the flap opens and the letter rises on hover/focus */
+.contact__envelope.stk {
+  --env-h: clamp(128px, 11.2vw, 196px);
+  --stk-cut: 6px;
+  --stk-radius: 9px;
+  --stk-fill: #D6BA8D;
   position: relative;
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: var(--env-h);
+  margin-top: calc(var(--env-h) * .2);   /* headroom for the opening flap and the rising letter */
+  padding: 0;
+  border: var(--stk-cut) solid #FFFFFF;
+  border-radius: var(--stk-radius);
+  background: #C7A879;
+  color: var(--navy);
+  overflow: visible;
+  perspective: 820px;
+  text-align: center;
+  cursor: pointer;
+  white-space: normal;
+  transition:
+    rotate 260ms var(--ease-out),
+    translate 260ms var(--ease-out),
+    --stk-lift 260ms var(--ease-out);
+}
+.contact__envelope.stk:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 7px;
+}
+/* inner kraft wall */
+.envelope__back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 3px;
+  background-color: #C4A474;
+  background-image: linear-gradient(rgb(196 164 116 / .9), rgb(196 164 116 / .9)), var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  box-shadow: inset 0 8px 16px -8px rgb(14 26 79 / .28);
+  pointer-events: none;
+}
+/* the white letter tucked inside */
+.envelope__letter {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: calc(var(--env-h) * .68);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  column-gap: var(--g);
-  row-gap: 8px;
-  padding: 16px 8px;
-  border-bottom: 1px solid var(--rule);
+  justify-content: flex-start;
+  gap: 7px;
+  padding: calc(var(--env-h) * .14) 12px 12px;
+  border: 1px solid rgb(14 26 79 / .16);
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  background-image: linear-gradient(rgb(255 255 255 / .96), rgb(255 255 255 / .96)), var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  box-shadow: 0 4px 12px -4px rgb(14 26 79 / .24);
+  transition:
+    transform 440ms cubic-bezier(0.22, 1.24, 0.36, 1),
+    box-shadow 320ms var(--ease-out);
+}
+.envelope__airmail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 3px 3px 0 0;
+  background: repeating-linear-gradient(-45deg, var(--cobalt) 0 9px, #FFFFFF 9px 15px, var(--navy) 15px 24px, #FFFFFF 24px 30px);
+  pointer-events: none;
+}
+.envelope__label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: var(--cobalt);
+  color: #FFFFFF;
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 1.05vw, 1.125rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgb(14 26 79 / .25);
+  transition: background-color 220ms var(--ease-out);
+}
+.envelope__lines {
+  display: block;
+  width: 58%;
+  height: 12px;
+  background: linear-gradient(var(--rule) 0 2px, transparent 2px 7px, var(--rule-2) 7px 9px, transparent 9px);
+  opacity: 0.72;
+  pointer-events: none;
+}
+/* front pocket: side wings and a low V-dip that keeps the letter label visible */
+.envelope__pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.envelope__pocket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #D8BE93;
+  background-image: linear-gradient(rgb(216 190 147 / .92), rgb(216 190 147 / .92)), var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  clip-path: polygon(0 44%, 24% 76%, 76% 76%, 100% 44%, 100% 100%, 0 100%);
+}
+.envelope__pocket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #E3CCA6;
+  background-image: linear-gradient(rgb(227 204 166 / .93), rgb(227 204 166 / .93)), var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  clip-path: polygon(0 100%, 30% 72%, 70% 72%, 100% 100%);
+  filter: drop-shadow(0 -2px 3px rgb(14 26 79 / .14));
+}
+/* the hinged flap with a cobalt seal */
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--env-h) * .38);
+  z-index: 4;
+  transform-origin: 50% 0%;
+  transform: rotateX(0deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transition:
+    transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    z-index 0s linear 130ms;
+}
+.envelope__flap-face {
+  position: absolute;
+  inset: 0;
+  background-color: #DFC69B;
+  background-image: linear-gradient(rgb(223 198 155 / .92), rgb(223 198 155 / .92)), var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  clip-path: polygon(0 0, 100% 0, 100% 24%, 50% 100%, 0 24%);
+  filter: drop-shadow(0 3px 4px rgb(14 26 79 / .2));
+}
+.envelope__seal {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid #FFFFFF;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: #FFFFFF;
+  box-shadow: 0 3px 8px -2px rgb(14 26 79 / .34);
+  backface-visibility: hidden;
+}
+/* open: hover, keyboard focus, or the JS arrival peek / open dialog */
+.contact__envelope.is-open,
+.contact__envelope:focus-visible { rotate: 0deg; --stk-lift: 0.65; }
+.contact__envelope.is-open .envelope__flap,
+.contact__envelope:focus-visible .envelope__flap { transform: rotateX(165deg); z-index: 1; }
+.contact__envelope.is-open .envelope__letter,
+.contact__envelope:focus-visible .envelope__letter {
+  transform: translateY(calc(var(--env-h) * -.3)) rotate(-0.8deg);
+  box-shadow: 0 14px 26px -10px rgb(14 26 79 / .32);
+}
+.contact__envelope.is-open .envelope__label,
+.contact__envelope:focus-visible .envelope__label { background: var(--navy); }
+@media (hover: hover) and (pointer: fine) {
+  .contact__envelope:hover { rotate: 0deg; --stk-lift: 0.65; }
+  .contact__envelope:hover .envelope__flap { transform: rotateX(165deg); z-index: 1; }
+  .contact__envelope:hover .envelope__letter {
+    transform: translateY(calc(var(--env-h) * -.3)) rotate(-0.8deg);
+    box-shadow: 0 14px 26px -10px rgb(14 26 79 / .32);
+  }
+  .contact__envelope:hover .envelope__label { background: var(--navy); }
 }
 
-/* Hover / keyboard focus: a thin orange scan line passes along the row's hairline (draws in from the left, leaves to
-   the right), the action's underline grows and its arrow nudges 2px. One pass per entry, no loop. */
-.channel::after {
+.contact__cta-secondary.btn--ghost {
+  --stk-cut: 4px;
+  --stk-radius: 5px;
+  height: auto;
+  min-height: var(--btn-h);
+  padding: 9px 16px;
+  background-color: var(--paper-2);
+  color: var(--navy);
+  font-weight: 600;
+  rotate: var(--r, 0.8deg);
+}
+.contact__cta-secondary.btn--ghost::before,
+.contact__cta-secondary.btn--ghost::after { content: none; display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .contact__cta-secondary.btn--ghost:hover { background-color: var(--sky); color: var(--navy); rotate: 0deg; }
+}
+/* magnetic hover uses the individual translate property so :active scale stays independent */
+[data-magnetic] { translate: var(--mag-x, 0px) var(--mag-y, 0px); }
+
+/* ---- Lanyard + floating ID card ------------------------------------------------------------------------------
+   The nail is the pivot (top centre of .contact__lanyard), pinned near the mat's top edge. .lanyard__swing carries
+   the JS spring (transform), .lanyard__idle a slow compositor sway that only runs while the section is on screen
+   (.is-inview), and the card gets its own small secondary wobble about its slot. Sized in em off --card-w. */
+.contact__lanyard {
+  --card-w: clamp(220px, 16.6vw, 292px);
+  --strap-len: clamp(78px, 6.6vw, 124px);
+  position: relative;
+  width: var(--card-w);
+  margin-top: calc(16px - var(--bp) - var(--ruler));
+  font-size: calc(var(--card-w) * 0.0593);
+}
+.lanyard__nail {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 4;
+  width: 1.15em;
+  height: 1.15em;
+  translate: -50% -50%;
+  border: 3px solid #FFFFFF;
+  border-radius: 50%;
+  background: var(--cobalt);
+  box-shadow: 0 0 0 1px rgb(14 26 79 / .08), 0 4px 7px -3px rgb(14 26 79 / .45);
+}
+.lanyard__swing,
+.lanyard__idle {
+  position: relative;
+  transform-origin: 50% 0;
+}
+.lanyard__swing { will-change: transform; }
+.lanyard__idle { animation: lanyard-idle 6.4s var(--ease-in-out) infinite; animation-play-state: paused; }
+.contact__lanyard.is-inview:not(.is-held) .lanyard__idle { animation-play-state: running; }
+@keyframes lanyard-idle {
+  0%, 100% { transform: rotate(-0.9deg); }
+  50% { transform: rotate(0.9deg); }
+}
+/* woven strap: two strands over the nail (a loop on top), converging into the crimp */
+.lanyard__strap {
+  position: relative;
+  display: block;
+  width: 2.6em;
+  height: var(--strap-len);
+  margin: -0.8em auto 0;
+  filter: drop-shadow(0 3px 3px rgb(14 26 79 / .22));
+}
+.lanyard__strap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5em;
+  box-sizing: border-box;
+  border: 0.95em solid #16225E;
+  border-bottom: 0;
+  border-radius: 1.3em 1.3em 0 0;
+}
+.lanyard__strap::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: var(--orange);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  pointer-events: none;
+  bottom: 0;
+  height: 2em;
+  background: var(--navy);
+  clip-path: polygon(0 0, 100% 0, 68% 100%, 32% 100%);
 }
-
-@keyframes channel-scan {
-  0% { transform: scaleX(0); transform-origin: 0 50%; }
-  48% { transform: scaleX(1); transform-origin: 0 50%; }
-  52% { transform: scaleX(1); transform-origin: 100% 50%; }
-  100% { transform: scaleX(0); transform-origin: 100% 50%; }
+.lanyard__strand {
+  position: absolute;
+  top: 1.45em;
+  bottom: 1.95em;
+  width: 0.95em;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(90deg, rgb(0 0 0 / .26), transparent 22%, transparent 78%, rgb(0 0 0 / .26)),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / .07) 0 1px, transparent 1px 3px);
 }
-
-@media (hover: hover) and (pointer: fine) {
-  .channel:hover::after {
-    animation: channel-scan 620ms var(--ease-in-out) both;
-  }
-
-  .channel:hover .channel__action::after {
-    transform: scaleX(1);
-  }
-
-  .channel:hover .channel__action .btn__arrow--ext {
-    transform: translate(2px, -2px);
-  }
+.lanyard__strand--back { left: 0; background-color: #0A1340; }
+.lanyard__strand--front { right: 0; }
+.lanyard__print {
+  padding-top: 0.6em;
+  writing-mode: vertical-rl;
+  color: rgb(221 229 255 / .82);
+  font-family: var(--display);
+  font-size: 0.5em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
 }
-
-.channel:has(:focus-visible)::after {
-  animation: channel-scan 620ms var(--ease-in-out) both;
+.lanyard__strand--back .lanyard__print { color: rgb(221 229 255 / .42); padding-top: 3.4em; }
+.lanyard__clip {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 2.5em;
+  height: 3.875em;
+  margin: -0.1em auto 0;
+  filter: drop-shadow(0 2px 2px rgb(14 26 79 / .3));
 }
-
-.channel:has(:focus-visible) .channel__action .btn__arrow--ext {
-  transform: translate(2px, -2px);
+/* the card: a white die-cut edge, a cobalt side band, photo, name, program and a decorative barcode */
+.idcard {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  width: 100%;
+  margin-top: -1.15em;
+  box-sizing: border-box;
+  border: 0.44em solid #FFFFFF;
+  border-radius: 1em;
+  background-color: #FCFCFD;
+  background-image: linear-gradient(rgb(252 252 253 / .95), rgb(252 252 253 / .95)), var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  box-shadow:
+    0 0 0 1px rgb(14 26 79 / .07),
+    0 2px 3px rgb(14 26 79 / .08),
+    0 26px 40px -18px rgb(14 26 79 / .42);
+  color: var(--navy);
+  transform-origin: 50% 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
 }
-
-.channel__title {
-  font-size: 1.0625rem;
+.idcard img { -webkit-user-drag: none; }
+.idcard__slot {
+  position: absolute;
+  top: 0.55em;
+  left: 50%;
+  z-index: 2;
+  width: 2.9em;
+  height: 0.62em;
+  translate: -50% 0;
+  border-radius: 1em;
+  background: var(--paper-3);
+  box-shadow: inset 0 1px 2px rgb(14 26 79 / .35), 0 1px 0 rgb(255 255 255 / .9);
+}
+.idcard__band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.6em 0 0 0.6em;
+  background-color: var(--cobalt);
+  background-image:
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / .06) 0 2px, transparent 2px 7px),
+    linear-gradient(color-mix(in srgb, var(--cobalt) 92%, transparent), color-mix(in srgb, var(--cobalt) 92%, transparent)),
+    var(--grain);
+  background-size: auto, auto, var(--grain-size) var(--grain-size);
+}
+.idcard__band-txt {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  color: #FFFFFF;
+  font-family: var(--display);
+  font-size: 1.7em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.idcard__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.75em 0.95em 0.9em 1em;
+}
+.idcard__school {
+  color: var(--navy);
+  font-size: 0.6em;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.idcard__photo {
+  display: block;
+  margin-top: 0.65em;
+  padding: 0.18em;
+  border-radius: 0.45em;
+  background: var(--sky);
+  box-shadow: inset 0 0 0 1px rgb(36 72 216 / .22);
+}
+.idcard__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 0.96;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 0.3em;
+  background: #FFFFFF;
+}
+.idcard__name {
+  margin-top: 0.42em;
+  color: var(--navy);
+  font-family: var(--display);
+  font-size: 1.78em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.idcard__dot { color: var(--orange); }
+.idcard__role {
+  margin-top: 0.4em;
+  color: var(--cobalt);
+  font-size: 0.8em;
   font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--ink);
+  line-height: 1.3;
 }
+.idcard__sep { color: var(--navy); opacity: .5; }
+.idcard__fields {
+  display: flex;
+  margin-top: 0.7em;
+  padding-top: 0.6em;
+  border-top: 1px dashed rgb(14 26 79 / .22);
+}
+.idcard__field {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+.idcard__field dt {
+  color: var(--muted);
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.idcard__field dd {
+  margin: 0;
+  color: var(--navy);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.idcard__val { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.idcard__code {
+  display: block;
+  height: 1.75em;
+  margin-top: 0.7em;
+  opacity: .85;
+  background:
+    linear-gradient(90deg,
+      var(--navy) 0 2px, transparent 2px 4px, var(--navy) 4px 5px, transparent 5px 8px, var(--navy) 8px 11px,
+      transparent 11px 12px, var(--navy) 12px 13px, transparent 13px 16px, var(--navy) 16px 17px, transparent 17px 18px,
+      var(--navy) 18px 21px, transparent 21px 23px, var(--navy) 23px 24px, transparent 24px 27px, var(--navy) 27px 29px,
+      transparent 29px 30px, var(--navy) 30px 31px, transparent 31px 34px, var(--navy) 34px 37px, transparent 37px 38px,
+      var(--navy) 38px 39px, transparent 39px 41px, var(--navy) 41px 42px, transparent 42px 45px, var(--navy) 45px 47px,
+      transparent 47px 48px) 0 0 / 48px 100% repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, #000 0 78%, transparent 78%);
+  mask-image: linear-gradient(90deg, #000 0 78%, transparent 78%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .idcard { cursor: grab; }
+  .contact__lanyard.is-held .idcard { cursor: grabbing; }
+}
+html.is-lanyard-dragging, html.is-lanyard-dragging * { cursor: grabbing !important; user-select: none; }
 
-.channel__meta {
+/* ---- Site stats: two strips of label-maker tape stuck under the card ----------------------------------------- */
+.contact__stats {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 8px 14px;
+  gap: 10px 12px;
+  margin-top: clamp(16px, 1.8vw, 28px);
+}
+.contact__tape {
+  --tape-c: var(--navy);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0;
+  padding: 0.36em 0.85em 0.36em 0.78em;
+  border: 0;
+  background: none;
+  color: #FFFFFF;
+  font: inherit;
+  line-height: 1;
+  text-align: left;
+  rotate: var(--r, 0deg);
+  filter: drop-shadow(0 1px 0 rgb(14 26 79 / .16)) drop-shadow(0 6px 8px rgb(14 26 79 / .26));
+}
+.contact__tape::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--tape-c);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .045) 0 1px, transparent 1px 4px),
+    linear-gradient(rgb(0 0 0 / .14), transparent 14%, transparent 86%, rgb(0 0 0 / .18));
+  clip-path: polygon(0 7%, 1.6% 0, 98.8% 3%, 100% 90%, 98.4% 100%, 0.8% 95%);
+}
+.contact__tape--cobalt { --tape-c: var(--cobalt); }
+.contact__tape-num {
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 1.9vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1.5px 0 rgb(0 0 0 / .32), 0 -1px 0 rgb(255 255 255 / .16);
+  transition: opacity var(--dur-1) var(--ease-out);
+}
+.contact__tape-num.is-loading { opacity: .55; }
+.contact__tape-word {
+  align-self: flex-end;
+  padding-bottom: 0.3em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgb(0 0 0 / .3);
+}
+.contact__like {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: translate 220ms var(--ease-out), scale 160ms var(--ease-out);
+}
+.contact__like:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6px; border-radius: 4px; }
+.contact__like:active { scale: 0.96; }
+.contact__like.is-busy { opacity: .9; }
+.contact__heart {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+  fill: transparent;
+  stroke: #FFFFFF;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / .3));
+  transition: fill 200ms var(--ease-out);
+}
+.contact__like.is-liked .contact__heart { fill: #FFFFFF; }
+.contact__like.is-just-liked .contact__heart { animation: contact-like-pop 520ms var(--ease-spring); }
+@keyframes contact-like-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.38); }
+  100% { transform: scale(1); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact__like:hover { translate: 0 -2px; }
+}
+
+/* ---- Channel postcards: each one franked with the service's real logo as a perforated postage stamp, the
+   service name top left, the address (handle) written along the bottom ------------------------------------------ */
+.contact__channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.2vw, 18px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.channel {
+  --stamp-w: clamp(58px, 5.1vw, 94px);
+  --brand: var(--navy);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "title  stamp"
+    ".      stamp"
+    "meta   meta"
+    "action action";
+  column-gap: 8px;
+  row-gap: 6px;
+  min-width: 0;
+  min-height: clamp(118px, 10.4vw, 200px);   /* postcard proportions; grows when the text needs more room */
+  padding: clamp(11px, 1vw, 16px) clamp(11px, 1vw, 16px) clamp(11px, 1vw, 16px) clamp(13px, 1.1vw, 18px);
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  background-image: linear-gradient(rgb(255 255 255 / .95), rgb(255 255 255 / .95)), var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  background-position: 0 0, var(--gx, 31px) var(--gy, 17px);
+  box-shadow:
+    0 0 0 1px rgb(14 26 79 / .07),
+    0 1px 0 1px rgb(14 26 79 / .04),
+    0 9px 16px -9px rgb(14 26 79 / .4);
+  color: var(--navy);
+  rotate: var(--r, 0deg);
+  transition: rotate var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out);
+}
+.channel--github   { --brand: #181717; --gx: 0px;   --gy: 0px; }
+.channel--linkedin { --brand: #0A66C2; --gx: 83px;  --gy: 41px; }
+.channel--whatsapp { --brand: #25D366; --gx: 140px; --gy: 9px; }
+.channel--email    { --brand: #EA4335; --gx: 57px;  --gy: 120px; }
+/* washi tape across two of the cards */
+.channel--github::after,
+.channel--whatsapp::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 30%;
+  z-index: 3;
+  width: 62px;
+  height: 18px;
+  background-color: var(--tape-fill);
+  background-image: var(--tape-lines);
+  clip-path: var(--tape-clip);
+  rotate: -5deg;
+  pointer-events: none;
+}
+.channel--whatsapp::after { left: 22%; rotate: 6deg; background-color: rgb(36 72 216 / .2); }
+
+.channel__title {
+  grid-area: title;
+  align-self: start;
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.35vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.channel__meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
   min-width: 0;
 }
-
 .channel__handle {
-  overflow-wrap: anywhere;
+  max-width: 100%;
+  padding-bottom: 3px;
+  border-bottom: 1px dotted rgb(14 26 79 / .3);   /* the address line */
   color: var(--ink-2);
+  font-size: clamp(0.74rem, 0.7vw, 0.9rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
 }
-
+.channel__note {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
 .channel__action {
-  justify-self: end;
+  grid-area: action;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  color: var(--navy);
+  font-size: clamp(0.82rem, 0.75vw, 0.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: underline;
+  text-decoration-color: rgb(14 26 79 / .3);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 200ms var(--ease-out), text-decoration-color 200ms var(--ease-out);
+}
+/* the whole postcard is the link's hit area; the link itself stays the only focus stop */
+.channel__action::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 4px;
+}
+.channel__action:focus-visible { outline: none; }
+.channel:has(.channel__action:focus-visible) { outline: 2px solid var(--cobalt); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .channel:hover { rotate: 0deg; translate: 0 -3px; z-index: 2; }
+  .channel:hover .channel__action { color: var(--cobalt); text-decoration-color: currentColor; }
 }
 
-/* Mini GitHub grid inside the GitHub row */
+/* The postage stamp: white perforated paper (scalloped edge), a printed plate in the brand colour, the real logo */
+.postage {
+  grid-area: stamp;
+  position: relative;
+  align-self: start;
+  width: var(--stamp-w);
+  aspect-ratio: 5 / 6;
+  margin: -3px -3px 0 0;
+  padding: 5px;
+  rotate: var(--pr, 0deg);
+  filter: drop-shadow(0 1px 0 rgb(14 26 79 / .16)) drop-shadow(0 3px 4px rgb(14 26 79 / .2));
+}
+.postage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  -webkit-mask-image:
+    radial-gradient(circle at 3.5px 0, transparent 2.2px, #000 2.6px),
+    radial-gradient(circle at 3.5px 100%, transparent 2.2px, #000 2.6px),
+    radial-gradient(circle at 0 3.5px, transparent 2.2px, #000 2.6px),
+    radial-gradient(circle at 100% 3.5px, transparent 2.2px, #000 2.6px);
+  -webkit-mask-position: 0 0, 0 100%, 0 0, 100% 0;
+  -webkit-mask-size: 7px 100%, 7px 100%, 100% 7px, 100% 7px;
+  -webkit-mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle at 3.5px 0, transparent 2.2px, #000 2.6px),
+    radial-gradient(circle at 3.5px 100%, transparent 2.2px, #000 2.6px),
+    radial-gradient(circle at 0 3.5px, transparent 2.2px, #000 2.6px),
+    radial-gradient(circle at 100% 3.5px, transparent 2.2px, #000 2.6px);
+  mask-position: 0 0, 0 100%, 0 0, 100% 0;
+  mask-size: 7px 100%, 7px 100%, 100% 7px, 100% 7px;
+  mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  mask-composite: intersect;
+}
+.postage__plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid var(--brand);
+  background-color: color-mix(in srgb, var(--brand) 7%, #FFFFFF);
+  box-shadow: inset 0 0 0 2px #FFFFFF;
+}
+.postage__logo {
+  display: block;
+  width: 56%;
+  height: auto;
+  -webkit-user-drag: none;
+}
+.postage__denom {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  color: var(--brand);
+  font-family: var(--sans);
+  font-size: 0.55rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+/* the cancellation mark that thumps on when the section arrives (over the stamp, mostly inside it) */
+.postage__cancel {
+  position: absolute;
+  left: -24%;
+  bottom: -4%;
+  z-index: 2;
+  width: 128%;
+  color: rgb(14 26 79 / .5);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform-origin: 30% 50%;
+  rotate: var(--cancel-r, -12deg);
+}
+.postage__cancel svg { display: block; width: 100%; height: auto; }
+.postage__cancel--a { --cancel-r: -13deg; color: rgb(36 72 216 / .6); }
+.postage__cancel--b { --cancel-r: 9deg;   color: rgb(14 26 79 / .5); }
+.postage__cancel--c { --cancel-r: -8deg;  color: rgb(36 72 216 / .55); }
+.postage__cancel--d { --cancel-r: 11deg;  color: rgb(14 26 79 / .52); }
+
+/* 16-week GitHub mini grid: keep the empty grid laid out (a 1px box) so activity.js's observer still fires */
+.channel__grid:empty {
+  min-height: 1px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
 .channel__grid {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(7, 4px);
   grid-auto-columns: 4px;
   gap: 2px;
+  max-width: 100%;
+  padding: 5px 6px;
+  overflow: hidden;
+  border: 1px solid rgb(14 26 79 / .12);
+  border-radius: 3px;
+  background: var(--paper);
+}
+.channel__grid [data-day] { width: 4px; height: 4px; border-radius: 1px; background: #D7DCE7; }
+.channel__grid [data-day][data-level='1'] { background: #C2D0FF; }
+.channel__grid [data-day][data-level='2'] { background: #839EFF; }
+.channel__grid [data-day][data-level='3'] { background: var(--cobalt); }
+.channel__grid [data-day][data-level='4'] { background: var(--navy); }
+
+/* ---- The admission ticket (the page's one copy action) -------------------------------------------------------
+   One material: cream paper printed in navy and cobalt, a double-rule border on both halves, a serial number on
+   both halves, a perforated line of punched holes with semicircle notches top and bottom, notched outer corners.
+   A real <button>: activating it tears the stub off along the perforation (WAAPI transform/opacity, contact.js),
+   the copy itself and the toast stay with page.js, a "Copied" ink stamp shows where the stub was, and the stub
+   comes back after a moment. Reduced motion: no tear, the stub just reads "Copied". */
+.contact__ticket-dock {
+  position: relative;
+  margin-top: auto;
+  padding-top: clamp(18px, 2vw, 30px);
+}
+.ticket {
+  --tk-paper: #FBF6E9;
+  --tk-print: rgb(36 72 216 / .62);
+  --stub-w: clamp(74px, 5.8vw, 92px);
+  --notch: 8px;
+  --corner: 6px;
+  --hole: 2px;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 460px);
+  min-height: clamp(84px, 6.4vw, 100px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  rotate: var(--r, 0deg);
+  -webkit-tap-highlight-color: transparent;
+}
+.ticket:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 7px; border-radius: 8px; }
+/* the paper of each half (drawn on ::before so its masks never clip the text), the printed frame on ::after */
+.ticket__main,
+.ticket__stub {
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 1px 0 rgb(14 26 79 / .1)) drop-shadow(0 7px 9px rgb(14 26 79 / .2));
+}
+.ticket__main::before,
+.ticket__stub::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--tk-paper);
+  background-image: linear-gradient(rgb(251 246 233 / .9), rgb(251 246 233 / .9)), var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+}
+.ticket__main::after,
+.ticket__stub::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border: 1.5px solid var(--tk-print);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px var(--tk-paper), inset 0 0 0 3px rgb(36 72 216 / .28);
+  pointer-events: none;
+}
+.ticket__main {
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 13px 18px 12px 22px;
+}
+.ticket__main::before {
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--corner), #000 calc(var(--corner) + .5px)),
+    radial-gradient(circle at 0 100%, transparent var(--corner), #000 calc(var(--corner) + .5px)),
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + .5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)),
+    radial-gradient(circle at 100% 50%, transparent var(--hole), #000 calc(var(--hole) + .5px));
+  -webkit-mask-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 7px;
+  -webkit-mask-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-y;
+  -webkit-mask-position: 0 0, 0 0, 0 0, 0 0, 0 3px;
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--corner), #000 calc(var(--corner) + .5px)),
+    radial-gradient(circle at 0 100%, transparent var(--corner), #000 calc(var(--corner) + .5px)),
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + .5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)),
+    radial-gradient(circle at 100% 50%, transparent var(--hole), #000 calc(var(--hole) + .5px));
+  mask-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 7px;
+  mask-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-y;
+  mask-position: 0 0, 0 0, 0 0, 0 0, 0 3px;
+  mask-composite: intersect;
+}
+.ticket__main::after { inset: 7px 10px 7px 8px; }
+.ticket__kicker {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  color: var(--navy);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.ticket__admit {
+  color: var(--cobalt);
+  font-family: var(--display);
+  font-size: 1.55em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.ticket__email {
+  color: var(--navy);
+  font-size: clamp(0.95rem, 1.12vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.ticket__serial {
+  color: rgb(36 72 216 / .8);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+.ticket__stub,
+.ticket__under {
+  flex: 0 0 var(--stub-w);
+  width: var(--stub-w);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  flex: none;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+.ticket__stub {
+  z-index: 2;
+  padding: 10px 8px 10px 10px;
+  color: var(--navy);
+  transform-origin: 0 100%;          /* it tears from the top of the perforation down */
+  transition: rotate 260ms var(--ease-out);
+}
+.ticket__stub::before {
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + .5px)),
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)),
+    radial-gradient(circle at 100% 0, transparent var(--corner), #000 calc(var(--corner) + .5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--corner), #000 calc(var(--corner) + .5px)),
+    radial-gradient(circle at 0 50%, transparent var(--hole), #000 calc(var(--hole) + .5px));
+  -webkit-mask-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 7px;
+  -webkit-mask-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-y;
+  -webkit-mask-position: 0 0, 0 0, 0 0, 0 0, 0 3px;
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + .5px)),
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)),
+    radial-gradient(circle at 100% 0, transparent var(--corner), #000 calc(var(--corner) + .5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--corner), #000 calc(var(--corner) + .5px)),
+    radial-gradient(circle at 0 50%, transparent var(--hole), #000 calc(var(--hole) + .5px));
+  mask-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 7px;
+  mask-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-y;
+  mask-position: 0 0, 0 0, 0 0, 0 0, 0 3px;
+  mask-composite: intersect;
+}
+.ticket__stub::after { inset: 7px 8px 7px 9px; }
+.ticket__scissors { width: 16px; height: 16px; color: var(--cobalt); }
+.ticket__stub-txt {
+  max-width: 7ch;
+  color: var(--navy);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ticket__serial--stub { font-size: 0.52rem; letter-spacing: 0.1em; }
+/* where the stub was: a "Copied" ink stamp on the mat */
+.ticket__under {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 10px 6px;
+  color: var(--cobalt);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+.ticket__under > * { rotate: -8deg; }
+.ticket__under span {
+  padding: 3px 6px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+.ticket.is-torn .ticket__under { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .ticket:hover .ticket__stub { rotate: 3.5deg; }   /* the top starts to lift off the perforation */
+  .ticket.is-torn:hover .ticket__stub { rotate: 0deg; }
 }
 
-.channel__grid [data-day] {
-  width: 4px;
-  height: 4px;
-  border-radius: 1px;
-  background: var(--rule-2);
+/* ---- Tablet: talk | side, then the post row ------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .contact__board {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head side"
+      "desk side"
+      "post post";
+    row-gap: clamp(22px, 3vw, 32px);
+  }
+  .contact__talk { display: contents; }
+  .contact__head { grid-area: head; }
+  .contact__desk { grid-area: desk; margin-top: 0; }
+  .contact__side { grid-area: side; }
+  .contact__post { grid-area: post; }
+  .contact__title { font-size: var(--t-h2); }
+  .contact__lanyard { --card-w: clamp(196px, 25vw, 252px); --strap-len: clamp(64px, 8vw, 96px); }
+  .contact__envelope.stk { --env-h: clamp(124px, 15vw, 156px); }
+  .contact__ticket-dock { margin-top: 0; }
+}
+@media (max-width: 1080px) and (min-width: 840px) {
+  .contact__channels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 839px) {
+  .contact__desk { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .contact__wants { padding-top: 0; }
 }
 
-.channel__grid [data-day][data-level='1'] { background: var(--rule); }
-.channel__grid [data-day][data-level='2'] { background: var(--field); }
-.channel__grid [data-day][data-level='3'] { background: var(--ink-2); }
-.channel__grid [data-day][data-level='4'] { background: var(--orange); }
-
-@media (max-width: 960px) {
-  .contact__aside {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 16px 24px;
+/* ---- Phones: one column ---------------------------------------------------------------------------------------- */
+@media (max-width: 599px) {
+  .contact__board {
+    --bp: 14px;
+    --ruler: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "desk" "side" "post";
+    row-gap: 26px;
   }
-
-  .contact__person { grid-column: 1; }
-  .contact__stats {
-    grid-column: 2;
-    grid-row: 1;
-    margin-top: 0;
-  }
-
-  /* the query follows the heading directly; the person card and stats close the section */
-  .contact__main {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-
-  .contact__aside {
-    margin-top: clamp(16px, 4vw, 32px);
-  }
+  .contact__mat { border-radius: 14px; background-size: 48px 8px, 8px 4px, 8px 48px, 4px 8px, 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+  .contact__title { font-size: var(--t-h2); }
+  .contact__desk { padding-top: 0; }
+  .contact__lanyard { --card-w: min(236px, 64vw); --strap-len: 72px; }
+  .contact__desk { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); column-gap: 12px; }
+  .contact__envelope.stk { --env-h: 118px; }
+  .contact__want--main dd { font-size: 1.3rem; }
+  .contact__want--alt.stk { margin-left: 10px; }
+  .contact__deco-slot--head { width: 52px; height: 52px; right: 0; }
+  .contact__deco-slot--desk { width: 52px; height: 52px; right: -10px; bottom: -34px; }
+  .channel { min-height: 0; }
+  .ticket { --stub-w: 72px; width: 100%; }
+  .ticket__main { padding: 12px 12px 11px 18px; }
+  .ticket__main::after { inset: 6px 9px 6px 7px; }
 }
-
-@media (max-width: 720px) {
-  .contact__aside {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .contact__person,
-  .contact__stats {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .contact__visits {
-    justify-content: flex-start;
-    gap: 10px;
-  }
-
+@media (max-width: 440px) {
+  .contact__desk { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  .contact__wants { padding-bottom: 0; }
+  .contact__want--alt.stk { margin: -10px 0 0 clamp(40px, 22vw, 96px); }
+  .contact__channels { grid-template-columns: minmax(0, 1fr); }
+  /* one wide postcard per row: the address sits beside the stamp */
   .channel {
-    grid-template-columns: minmax(0, 1fr) auto;
-    padding: 14px 4px;
+    --stamp-w: 58px;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "title  stamp"
+      "meta   stamp"
+      "action action";
   }
-
-  .channel__title {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .channel__action {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .channel__meta {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
+  .ticket__email { font-size: 0.94rem; }
 }
 
-@media (max-width: 520px) {
-  .contact__direct {
-    gap: 4px 12px;
-  }
-
-  .contact__direct > .label {
-    flex-basis: 100%;
-  }
-}
-
-@media (max-width: 359px) {
-  .channel {
-    grid-template-columns: 1fr;
-    row-gap: 6px;
-  }
-
-  .channel__title { grid-column: 1; grid-row: 1; }
-  .channel__meta { grid-column: 1; grid-row: 2; }
-  .channel__action {
-    grid-column: 1;
-    grid-row: 3;
-    justify-self: start;
-  }
-}
-
+/* ---- Reduced motion: everything in place, no sway, no swings, no tears -------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .contact__like.is-just-liked .contact__heart {
-    animation: none;
-  }
-
+  .lanyard__idle { animation: none; }
+  .lanyard__swing { will-change: auto; }
+  .idcard { cursor: default; touch-action: auto; }
+  .contact__like.is-just-liked .contact__heart { animation: none; }
   .contact__heart,
-  .contact__copy-dot {
+  .contact__like,
+  .contact__tape-num,
+  .ticket__stub,
+  .ticket__under,
+  .contact__envelope.stk,
+  .envelope__flap,
+  .envelope__letter,
+  .envelope__label,
+  .channel {
     transition: none;
   }
-
-  /* no travel: the scan line simply shows while the row is hovered or focused */
-  .channel:hover::after,
-  .channel:has(:focus-visible)::after {
-    animation: none;
-    transform: scaleX(1);
+  .contact__like:hover,
+  .channel:hover,
+  .contact__cta-secondary.btn--ghost:hover {
+    rotate: var(--r, 0deg);
+    translate: none;
   }
+  .ticket:hover .ticket__stub { rotate: 0deg; }
+  .contact__envelope.stk:hover,
+  .contact__envelope.stk:focus-visible,
+  .contact__envelope.is-open { rotate: var(--r, -1.3deg); }
+  .contact__envelope:hover .envelope__flap,
+  .contact__envelope:focus-visible .envelope__flap,
+  .contact__envelope.is-open .envelope__flap { transform: rotateX(162deg); z-index: 1; }
+  .contact__envelope:hover .envelope__letter,
+  .contact__envelope:focus-visible .envelope__letter,
+  .contact__envelope.is-open .envelope__letter { transform: translateY(calc(var(--env-h) * -.16)); }
+  [data-magnetic] { translate: none !important; }
 }
