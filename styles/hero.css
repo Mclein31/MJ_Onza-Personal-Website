@@ -514,7 +514,14 @@ html.is-intro [data-hero] { opacity: 0; }
       --fs: max(44px, min(calc(100cqw / 7.3), calc((100cqw - 350px) / 4.8), calc(100cqh / 2.95), 360px));
       /* lift by a third of the spare height, so it sits a little above centre on every
          screen instead of a fixed amount: none when it already fills the desk, at most 64px */
-      top: calc(-1 * clamp(0px, (100cqh - max(2.85em, 1.6em + 175px)) * .34, 64px));   /* box: the name (~2.85em) or, on short screens, the column */
+      /* + .16em: the name sits higher than centre (owner, round 5 screenshot: "move my name up a little"); the note rises
+         into the empty left half of the status row, the intro stays under the label */
+      top: calc(-1 * clamp(0px, (100cqh - max(2.85em, 1.6em + 175px)) * .34 + .16em, 60px));   /* box: the name (~2.85em) or, on short screens, the column */
+    }
+  }
+  @media (max-height: 600px) {          /* short screens (landscape phones): no extra lift, the intro must stay under the label */
+    @supports (height: 1cqh) {
+      .hero__wrap { top: calc(-1 * clamp(0px, (100cqh - max(2.85em, 1.6em + 175px)) * .34, 64px)); }
     }
   }
   .hero__name { grid-row: 1 / -1; align-self: center; margin-top: var(--pt); }
