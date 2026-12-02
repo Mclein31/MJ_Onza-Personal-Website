@@ -9,34 +9,38 @@ tags:
   - web
   - showcase
   - serverless
-last_updated: 2026-11-24
+last_updated: 2026-12-01
 ---
 
 # 🌐 Personal Website — Project Context
 
 ## 📌 Overview & Purpose
 **Personal Website** is the developer portfolio of **McLein Jei Onza** (BSCS, Cagayan State University,
-Class of 2028; aiming for data engineering). It is a single animated page with a companion `404.html`: a
-column-scan intro loader, a spec-sheet Hero with a raw WebGL Extract → Transform → Load particle field
-(and static SVG fallback) plus a 24-tool row, Work with an index table and one-viewport-per-project spec
-sheets (prev/next/tick/swipe/key screenshot galleries and promo video dialogs), a rising dark ink About
-field with a "What I do" `<details>` accordion, a vertical-spine Journey log, live GitHub Activity calendar,
-interactive Stack schema tables, compact Recognition and Training sections with two proof photos each and a
-lightbox, Contact with a looking-for list, direct email copy, inline visits/likes stats, 4 channel cards (including a 16-week
-GitHub mini grid) and message dialog, and a footer. The current design (since 2026-11-23) is the **"Instrument"**
-redesign (v5 Direction A): cool light-grey/dark grounds (`#E9EAEC` / `#0F1012`), 2px hairline corners, Geist
-(weights ≥400) and Geist Mono, international orange (`#FF4F00` / `#FF5A1A`) used sparingly for markers/scans,
-and rare cobalt (`#2448D8` / `#7088FF`) focus/probe accents. Retained owner rules (no thin fonts, no
-page-spanning scroll line, no location/clock, one copy action, no "With High Honors", iPhone Duo support)
-live in [DECISIONS.md](DECISIONS.md).
+Class of 2028; aiming for data engineering). It is a single animated page with a companion `404.html`: an
+`MCLEIN` sticker-slap intro loader, an interactive sticker-desk Hero featuring **MCLEIN JEI ONZA** in all-caps
+display stickers, an AdvanCare prize sticker, and tossable tool-logo stickers (replacing the earlier WebGL
+Extract → Transform → Load field), Work as a 3D curved ribbon of taped label cards that open full spec-sheet
+dialogs (prev/next/tick/swipe/key screenshot galleries and promo video dialogs), About on taped paper scraps
+with a "What I do" `<details>` accordion, a vertical-spine Journey log of taped notes, live GitHub Activity
+calendar, interactive Stack schema tables with tool-logo stickers, calm taped-print Recognition and Training
+sections with two proof photos each and a lightbox, Contact with a looking-for list, direct email copy, inline
+visits/likes stats, 4 label-sticker channel cards (including a 16-week GitHub mini grid) and message dialog,
+and a footer with a peelable `MCLEIN` wordmark. The current design (since 2026-12-01, uncommitted in the
+working tree) is the **"Sticker"** redesign (v7): a single light-paper palette (`#EEF0F4` / `#F7F8FA`), cobalt
+(`#2448D8`) main colour and navy (`#0E1A4F`) ink, matte die-cut stickers with white borders and soft shadows
+(no glossy/holographic sheen, no live/status dots), orange (`#FF4F00`) reserved for the dots of the name (and
+tiny highlights), Anton display lettering, Geist (weights ≥400), and Geist Mono for real data values.
+Retained and v7 owner rules (no thin fonts, no page-spanning scroll line, no location/clock, one copy action,
+no "With High Honors", iPhone Duo support) live in [DECISIONS.md](DECISIONS.md).
 
 ---
 
-## 🎯 Status (verified 2026-11-23)
+## 🎯 Status (verified 2026-12-01)
 - **Live (pre-v5)**: [mcleinjeionza.vercel.app](https://mcleinjeionza.vercel.app/) (Vercel project `onzamj`; the old
   `onzamj.vercel.app` still redirects with a temporary 307).
-- **Instrument redesign (v5)** is implemented in the working tree (uncommitted, not yet deployed); `assets/images/og-image.jpg`
-  was regenerated from the current hero on 2026-11-28 (alt text unchanged and still accurate).
+- **Sticker redesign (v7)** is implemented in the working tree (uncommitted, not yet deployed);
+  `assets/images/og-image.jpg` and its alt text still reflect the earlier v5 hero (last regenerated
+  2026-11-28) and need regenerating from the v7 sticker hero before deploy.
 - Google Search Console verified, sitemap submitted, indexing requested (2026-11-03); indexing/ranking still
   unconfirmed. See [SEO_SETUP.md](SEO_SETUP.md).
 - Open work is in [TODO.md](TODO.md). Owner design rules live in [DECISIONS.md](DECISIONS.md).

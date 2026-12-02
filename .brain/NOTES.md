@@ -26,6 +26,18 @@ status-bar inset so the Dynamic Island never covers app headers.
 
 Promo buttons all read "Watch the product video" plus the running time as a mono timecode (`.project__promo-time`, `aria-hidden`; a `.sr-only` ", N seconds" follows for screen readers). When a film is re-cut, update the timecode, the sr-only seconds and the slide's aria-label.
 
+## 🕳️ Work ribbon punched strips (v6 M3, 2026-12-01)
+- `scripts/design/work.js` builds each ribbon card's 24-position strip from the hero's tool row (`.hero__tool img[alt]`,
+  in order) and that card's own `.rcard__chips` (worded like the sheet's `.project__stack`). A hole is open when a chip
+  names the tool; aliases: "Postgres" → PostgreSQL, "Workers" → Cloudflare, "JS" → JavaScript (`ALIAS` in work.js).
+- Counts: AdvanCare 8, MedCore 6, SERVIO 7, MedRec 5, Mulat Media 3 (the same as the preloader cards' `data-tools`).
+- Chips outside the 24 (no hole, still listed as chips): SERVIO "Durable Objects" and MedRec "R2 storage" (Cloudflare
+  services; Cloudflare is already open through Workers); Mulat Media "HTML / CSS / JS" (only JS has a hole), "Auth + RLS"
+  and "Storage" (Supabase features; Supabase is open). A new tool or chip changes the strips with no other edit.
+- Gotcha: `motion.js` refreshes ScrollTrigger on every late `<img>` load, and each refresh re-wraps the pinned ribbon,
+  which drops keyboard focus. work.js therefore preloads sheet screenshots with detached `new Image()` objects, loads the
+  five covers eagerly, and puts focus back after a refresh.
+
 ## 🔁 Regenerating Slides
 Current recipe is "Gallery refresh (2026-11-04)" below; the 2026-10-31 notes in this section remain for history and for MedRec.
 

@@ -5,12 +5,17 @@ project: Personal Website
 tags:
   - todo
   - backlog
-last_updated: 2026-11-28
+last_updated: 2026-12-01
 ---
 
 # 📋 Personal Website — TODO & Task Tracker
 
 ## 🔴 Open
+- [ ] Real-device iPhone Duo check for v7 "Sticker" across all three postures (folded `466×678`, unfolded portrait `626×890`, unfolded landscape `890×626`): verify sticker slap-in, drag/drop physics, Work ribbon/wheel, and layout.
+- [ ] Update the Playwright tests (`tests/`) for v7 (single light theme with no dark-mode toggle, sticker hero replacing the WebGL ETL field, updated selectors and motion checks) and run the suite.
+- [ ] Regenerate `assets/images/og-image.jpg` from the new v7 sticker hero and update `og:image:alt` and `twitter:image:alt` in `index.html`.
+- [ ] Decide whether to delete the unused `scripts/core/gl.js` and `assets/images/hero-field-*.svg` files (and whether `prototypes/v6-hero/` stays in the repo or `.vercelignore`).
+- [ ] Commit and deploy v7 "Sticker" to Vercel once tests, OG preview, and real-device checks pass.
 - [ ] Confirm FormSubmit delivers to the new contact address `mcleinjeionza06@gmail.com` (changed 2026-11-14 in
   `d36e90f`; FormSubmit requires a one-time activation per address before AJAX submissions arrive).
 - [ ] Confirm SERVIO and MedRecord (`MedRec`) project years with the owner (Work index and spec sheets currently show `2026` for all five projects based on the Journey; noted in `W2.md`).

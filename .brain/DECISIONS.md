@@ -6,12 +6,59 @@ tags:
   - decisions
   - portfolio
   - web
-last_updated: 2026-11-25
+last_updated: 2026-12-02
 ---
 
 # ⚖️ Personal Website — Technical Decisions
 
 Newest first. Superseded decisions are kept and marked; the newer, code-verified decision wins.
+
+## 2026-12-02 · Owner round 5c: one peel, one hero composition family
+- **The N peels the same everywhere** through `scripts/core/peel.js` (preloader, hero, footer). Any new peelable letter uses it; don't write another peel.
+- **Sticker letters take the pointer on a glyph-sized `::after`, not their box** (boxes overlap by design: tight tracking, negative line gaps, peel bleed).
+- **Calm, not still**: with `CALM`, decorative entrances are off but section pieces still fade in once on scroll (`reveal.js initCalmFades`). New sections add their pieces to `CALM_SELECTOR`.
+- **The phone hero is the desktop hero rearranged**: the same name block and the same order (name, intro, tag, actions), two columns when landscape and 640px+, one centred column otherwise.
+
+## 2026-12-02 · Owner round 5b: minimal motion, minimal arrows, 100vh footer
+> **Supersedes** the "one motion moment per section" part of the v7 decision below.
+
+- **Motion is minimal** (owner: "minimize the animations, it's too much"): only the intro, the hero's one entrance, small heading/block fades and visitor-driven interactions animate. Decorative entrances, idle and ambient motion stay off behind `CALM` in `scripts/core/motion.js`; new decorative motion must check `calmMotion()`.
+- **Angled arrow `↗`** only where a link leaves the site and the label does not already say where (Work "More on GitHub", the project's live-site link). Not on channel cards or footer links.
+- **Footer is one screen tall**, the wordmark wall filling the space under the link rows.
+
+## 2026-12-02 · Owner round 5: hero two-column layout, equal section rhythm, centred nav landings
+> **Refines** the v7 hero composition below (the wide "one row: note band / name / tag" arrangement).
+
+- **Wide hero (>=1280px, 3:2+)** follows the owner's screenshot: name on the left (`MCLEIN  JEI` / indented `ONZA.`, no separator dot on this layout), right column = intro line, AdvanCare tag, actions. It must never overflow the window at any wide size (owner: "overflowing and too big"): the column has a 350px floor and `minmax(0, …)`, the name is sized by `min(100cqw / 7.3, (100cqw - 350px) / 4.8, 100cqh / 2.95, 270px)`.
+- **"full-stack" and "data engineering"** in the intro are highlighted with the same cut-word stickers as the section headings.
+- **One heading size** for every section (`--t-h2`, max 42px); no section-specific title sizes.
+- **Equal section rhythm**: every section after Work uses `--sec-pad` above its heading and `--head-gap` under it; do not add per-section top margins or padding again.
+- **Nav landings**: sections that fit one screen are centred under the header, taller ones put their heading a fixed small gap under it, Work lands on its pin start (`nav.js` `targetY`).
+
+## 2026-12-01 · Redesign v7 "Sticker"
+> **Supersedes** the v5 "Instrument" visual system and v6 "Grain" cool-grey drafts, including the 2026-11-24 / v6 rule that the WebGL Extract → Transform → Load field is the hero's subject, the 2026-11-23 dark-mode theme toggle, and the hero status square.
+
+### Decision
+- **Sticker collage direction**: after several rejected hero and visual rounds (`prototypes/v6-hero/` and `.brain/research/redesign-v6/concepts/`), the owner picked the **sticker collage** direction (`prototypes/v6-hero/stickers/`, brief in `.brain/research/redesign-v6/BRIEF-STICKER.md`) and extended it across the whole site (`styles/stickers.css`, `scripts/design/stickers.js`) on one light-paper theme (`--paper: #EEF0F4`, `--paper-2: #F7F8FA`, `--paper-3: #E3E6EE`; no dark mode or `[data-theme]` toggle), with one motion moment per section (sticker-slap preloader, tossable hero desk, 3D curved Work ribbon of taped label cards, taped paper-scrap About, taped Journey wall, live Activity calendar, tool-logo Stack sticker sheet, calm taped-print Recognition/Training, sticker channel cards, and a peelable footer `MCLEIN` wordmark).
+- **No WebGL field in the hero**: the hero no longer renders the WebGL Extract → Transform → Load particle field or its static `hero-field-*.svg` fallbacks; the interactive sticker desk is the hero's subject (`scripts/core/gl.js` and `assets/images/hero-field-*.svg` remain in the repo unused for now).
+- **Owner rules (do not break)**:
+  - **Name in ALL CAPS**: **MCLEIN JEI ONZA** (Anton condensed display face for sticker letters, Geist for body/UI, Geist Mono for real data values only).
+  - **Cobalt main colour; orange only on the name's dots**: `--cobalt: #2448D8` (paired with `--navy: #0E1A4F` and `--sky: #DDE5FF`) is the main colour; `--orange: #FF4F00` is used **only on the dots of the name** (and sparingly on tiny highlights such as the Work ribbon read head).
+  - **No live/status dots anywhere**: no pulsing or static dot before "Open to data engineering internships", no "available" dots, and no dot before the header logo (asked many times by the owner because it looks AI-made).
+  - **No holographic or glossy sheen on stickers**: stickers are matte vinyl or paper — flat colour, white die-cut border, soft shadow (`--stk-shadow-soft`), optional peeled corner or paper grain; no pointer-following shine or iridescence.
+  - **No project stickers outside Work**, except the **AdvanCare** prize sticker in the hero (reflecting its real award in Recognition).
+  - **Tool logos used as stickers**: official tool marks self-hosted in `assets/stickers/tools/` (real brand colours on white die-cut borders, only for tools already listed on the site) form the Stack sticker sheet and sparse laptop-style stickers in Hero and Work.
+  - **Header wordmark**: **MCLEIN** (not `MJO`) as six overlapping die-cut letter stickers placed close together (distinct die-cut shapes, final `N` peeling, no status dot).
+  - **Drag-release physics (`makeTossable`)**: a gentle release drops the sticker **exactly where the pointer let go** (no drift, no slide, no settle offset); only a real flick (`> 1000 px/s` over the last ~60 ms) throws it with momentum and friction, and landing never shifts it sideways (only a `1.03 → 1` press-down scale).
+- **Retained rules**: minimum font weight 400, no interactive games, not "too much going on", no code-as-copy, no location or clock, one copy action, no "With High Honors", native desktop scroll, Recognition/Training stay calm (slap-in once at most), and all three iPhone Duo postures (`466×678`, `626×890`, `890×626`) remain required.
+
+### Why
+- Across multiple hero iterations, the sticker collage felt personal and tactile ("like stickers on a developer's laptop") while staying grounded in real portfolio data (tool marks, project cards, awards) instead of generic template clichés or AI-style status indicators.
+- Replacing the WebGL field with a DOM sticker desk simplifies phone rendering and puts direct tactile interaction on the hero, while exact drop-where-released physics keeps sticker placement predictable.
+
+### Trade-offs
+- Committing to a single light-paper theme drops dark-mode switching; leaving `scripts/core/gl.js` and `assets/images/hero-field-*.svg` unused in the repo requires a follow-up cleanup decision.
+- Adding the self-hosted `Anton` font (`assets/fonts/anton-v27-latin.woff2`) and self-hosted tool logo stickers (`assets/stickers/tools/`) increases asset count; existing Playwright specs (written for v5/v6 dark-mode toggle and WebGL hero) and `assets/images/og-image.jpg` + its alt text are now stale and must be updated before deploy.
 
 ## 2026-11-25 — Native scroll everywhere; hero intro right-aligned; channel rows share one grid
 - **No Lenis smooth-wheel** (owner: scrolling on desktop/laptop felt like it "slows down my consistent scroll"). Measured frames were clean (p95 ~17ms), so the cause was the Lenis lerp (`0.1`) re-easing every wheel/trackpad tick on top of OS momentum. `SMOOTH_WHEEL = false` in `scripts/core/motion.js` makes `wantSmooth()` false, so every pointer gets native scroll and lock.js uses inline `overflow: hidden`. The Lenis code stays behind the flag for a one-line revert; since 2026-11-28 `vendor/lenis/lenis.js` is lazy-imported only when the flag is on (its stylesheet is still linked). Supersedes the "active only on fine pointers" note in the v5 vendored-libraries list.

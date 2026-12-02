@@ -5,12 +5,46 @@ project: Personal Website
 tags:
   - changelog
   - history
-last_updated: 2026-11-28
+last_updated: 2026-12-02
 ---
 
 # 📜 Personal Website — Changelog
 
 Newest first. Entries dated 2026-10-31 and older (including the versioned 1.0.0–3.0.0 releases) are archived verbatim in [archive/CHANGELOG_ARCHIVE.md](archive/CHANGELOG_ARCHIVE.md).
+
+## 2026-12-02 — v7 owner round 5c: one N peel, letter hitboxes, scroll fades, phone/tablet hero
+Uncommitted in working tree; not deployed.
+- **N peel everywhere** (`scripts/core/peel.js`, new, dependency-free): the preloader N, both hero Ns and the footer N share one drag-to-peel (hover lifts the corner, drag folds it open with the tip under the pointer, release springs back with one wobble). Footer.js's own GSAP peel and its CSS hover jump are gone. In the hero only the folded corner peels (capture listener on the sticker); the rest of the letter still tosses. Mouse/pen only.
+- **Letter hitboxes**: `.hl` boxes no longer take the pointer; each letter takes it on a cap-height `::after` (Anton caps sit .088em to .955em down the 1.06 line). Before, the peeled N's .2em bleed and the overlapping line boxes stole clicks (MCLEIN's I owned 10% of itself, ONZA's O 56%); now every letter owns 99-100%.
+- **Scroll fades kept with CALM** (owner: "do not fully remove the fade-in"): `reveal.js initCalmFades()` gives the pieces whose entrances CALM turned off (About desk, Stack board, Activity calendar, Contact desk, footer wordmark) one soft fade + 14px rise on scroll entry (class `.cf-wait`, additive translate, 6s CSS failsafe; elements jumped past are released). `[data-stk-slap]` stickers fade instead of slapping.
+- **Hero compositions**: WIDE (two columns) now from 640px wide at landscape wider than 6:5 (was 1280px and 3:2), so laptops, landscape tablets and landscape phones match desktop. Everything else is STACKED: the same name block (MCLEIN JEI over an indented ONZA., no separator dots) with the intro, the AdvanCare tag and the two actions centred under it in the desktop's order. The old three-row phone layout is gone. The wide layout's lift now accounts for a column taller than the name.
+- **Verified in Brave** (Playwright driving the installed Brave): hero at 360x780, 375x667, 390x844, 430x932, 700x900, 768x1024, 820x1180, 1024x1366, 959x1000, 667x375, 844x390, 932x430, 700x560, 960x780, 1000x640, 1024x768, 1100x900, 1180x820, 1200x700, 1366x768, 1512x860: no overflow, no clash with the status label; every section at 390x844, 820x1180 and 1024x768 with no sideways scroll; WebKit desktop sweep 0 overflows.
+
+## 2026-12-02 — v7 owner round 5b: calmer motion, fewer arrows, 100vh footer
+Uncommitted in working tree; not deployed.
+- **Angled arrows**: `↗` kept only on "More on GitHub" (Work) and "Open live site" (project sheet); removed from the 4 Contact channel cards, 4 footer links and the 2 Activity GitHub links (plus their CSS).
+- **Calm motion** (`scripts/core/motion.js` `CALM = true`, `calmMotion()`): decorative motion off, elements simply appear: `[data-stk-slap]` scroll slap-ins and `slapIn()` (stickers.js), About entrance choreography, Activity sticker sweep and count-ups, Stack pin-on entry, Contact arrival (lanyard swing, postcards/postmarks, envelope peek), magnetic hover and visit/like count-ups, footer wordmark slap-in, Work per-card tape snap / tool slap / count tick and pointer tilt, hero idle corner lifts and scroll drift, hero hover lean/wiggle/sway/twinkle; the hero prize swing is now a short slap. Still animated: intro, the hero entrance, reveal.js / journey.js / proof.js fades, and visitor-driven interactions (toss, Work ribbon, lanyard drag, peels, dialogs, accordion). `CALM = false` brings it all back.
+- **Hero scaling**: on the wide layout everything scales with the name size (`--fs`): the intro (`.112em`), the two buttons (height, padding, type via `calc(var(--fs) * k)`), the column gaps; the name cap is 360px (was 270) so large screens fill; the collage lifts by a third of the spare desk height (max 64px) instead of a fixed amount. From 1700px wide the status label, hint, foot intro and tool row grow a little too.
+- **Footer**: one screen tall (`min-height: 100svh`); the wall and copyright line moved into their own `.site-footer__base` block and the wall fills the remaining height with the wordmark centred.
+- **Verified** (Chromium 1512×860, 390×844; WebKit sweep 1100–2560 wide): no script errors, nothing left invisible, footer height = viewport, no hero overflow or header collision.
+
+## 2026-12-02 — v7 owner round 5: hero layout, wider Work ribbon, one heading size, equal sections
+Uncommitted in working tree; not deployed.
+- **Hero (wide, `>=1280px` and 3:2+)**: `MCLEIN  JEI` (no orange dot between them) over an indented `ONZA.`, the hi-I'm note above the M; a right column with the intro line, the AdvanCare tag and the two actions (`styles/hero.css`, new `.hero__intro--aside` / `.hero__cta--aside` in `index.html`; the foot keeps its own copies for every other layout, only one pair is displayed). Column floor 350px, `minmax(0, …)` so it narrows instead of overflowing; the note band is the name's top margin so the column can use it. Narrower and taller screens keep the stacked layouts.
+- **Intro highlight**: "full-stack" and "data engineering" are cut-word stickers (`styles/cutwords.css` recipe), in both copies of the intro.
+- **Work ribbon wider**: `H = { theta: 30, radius: 2.2 }` in `scripts/design/work.js` (was 38 / 1.52) and the matching first-frame pose in `styles/work.css`; edge fade narrowed to `clamp(16px, 3.5vw, 72px)`.
+- **Heading sizes**: `--t-h2` is `clamp(1.75rem, 2.7vw, 2.625rem)` (was 2–3.5rem) and About, Stack (×1.15, all-caps Anton) and Contact titles now use it.
+- **Equal sections**: new tokens `--sec-pad` (space above every section's heading) and `--head-gap` (heading to content) used by About, Journey, Activity, Stack, Recognition, Training and Contact; About's extra top hairline hidden; Stack's extra `margin-top` removed.
+- **Nav jumps** (`scripts/core/nav.js` `targetY`): a section whose content fits the screen is centred under the header; a taller one puts its heading the same small gap under the header; the pinned Work ribbon lands on its pin start.
+- **Verified**: WebKit sweep of 57 wide sizes (1100–2560 × 620–1300) with no hero overflow; Chromium/WebKit screenshots at 1920×1080, 1512×860, 1440×900, 1366×768, 1280×720, 1200×780, 1180×820, 1024×1366, 890×626, 626×890, 466×678, 390×844; nav landings measured at 1440×900 and 1512×860. Playwright suites not re-run (still stale from v5/v6).
+
+## 2026-12-01 — Redesign v7 "Sticker"
+Uncommitted in working tree; not deployed.
+- **Direction & palette**: switched from the v5/v6 cool-grey/dark system to the single light-paper **"Sticker"** design (`#EEF0F4` / `#F7F8FA`, cobalt `#2448D8` main colour, navy `#0E1A4F` ink, orange `#FF4F00` only on name dots and tiny accents; no dark mode, no status dots, no glossy/holographic sheen).
+- **Sticker system & assets**: added `styles/stickers.css`, `scripts/design/stickers.js` (`slapIn`, `peelOut`/`peelIn`, `makeTossable` drop-where-released physics, `tidy`), `assets/fonts/anton-v27-latin.woff2`, and self-hosted tool logo stickers in `assets/stickers/tools/`.
+- **Header & Hero**: `MCLEIN` overlapping sticker wordmark in the header; interactive sticker-desk Hero (`MCLEIN JEI ONZA` in all caps, AdvanCare prize sticker, tool stickers) replacing the WebGL Extract → Transform → Load field (`scripts/core/gl.js` and `assets/images/hero-field-*.svg` kept in the repo unused).
+- **Sections**: updated `index.html`, `404.html`, `styles/*.css`, `scripts/core/intro.js`, and `scripts/design/*.js` across the sticker-slap preloader, 3D Work taped-card ribbon, About, Journey, Activity, Stack sticker sheet, calm Recognition/Training prints, Contact, and peelable footer wordmark.
+- **Pending**: Playwright v7 test updates, `og-image.jpg` + alt-text refresh, real iPhone Duo check, and cleanup decision for unused `gl.js` / `hero-field-*.svg` (see [TODO.md](TODO.md)).
 
 ## 2026-11-28 — Social preview refresh, lighter JS, internal files kept off the site
 Not deployed.
