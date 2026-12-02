@@ -12,6 +12,16 @@ last_updated: 2026-12-02
 
 Newest first. Entries dated 2026-10-31 and older (including the versioned 1.0.0–3.0.0 releases) are archived verbatim in [archive/CHANGELOG_ARCHIVE.md](archive/CHANGELOG_ARCHIVE.md).
 
+## 2026-12-02 — Scroll performance, one preloader peel, paper-plane back to top
+- **Scroll jank (phones/tablets)**, measured with Playwright + CDP traces (synthesized touch scroll over the whole page, 4x CPU throttle):
+  - `material.js` stepped `--grain-level` on `:root` per section; an inherited custom property there restyled all ~2,100 elements (64–96 ms forced recalcs inside `nav.js` / `work.js` scroll handlers) exactly when each section's fades began. It is now an `@property` (`inherits: false`) set on `<body>` and read by `body::after` via `inherit`. Max style recalc 74 → 10 ms (phone), 96 → 10 ms (tablet); long frames > 50 ms 9 → 2–3 (phone), tablet p90 33 → 17 ms, long animation frames 6 → 0.
+  - Calm scroll fades (`reveal.js fadeIn`) used a `composite: 'add'` translate (main thread in Chrome); now plain transform + opacity keyframes (compositor). Elements with their own `transform` only fade.
+  - Layer priming: `reveal.js` marks waiting reveal / calm-fade elements `.rv-prime` (will-change) half a screen before they enter, so the layer is built and painted before the fade's first frame.
+  - Touch screens (`pointer: coarse`): no header `backdrop-filter` (near-solid paper bar) and the hero slap keyframes no longer animate `filter` (shadow held still; `hs-slap-t` / `hs-slap-soft-t` / `hs-drop-t`).
+- **Preloader**: phones no longer get a second (top-left) peel corner; only the bottom-right corner curls on every screen (`intro.js`, `.intro__grab--tl` removed).
+- **Paper plane**: a tossable paper-plane sticker sits just right of ONZA's navy scrap (anchored to `.hero__word--3`, so it holds its spot on every layout; `[data-hero-plane]`). The footer's Back to top now folds into a plane (clip-path rectangle → dart, 380 ms), takes off, cruises while the page jumps to just under the hero and glides home, then swoops down and lands on the sticker wherever it is (new `scripts/design/plane.js`, `.plane-flyer` in `footer.css`). The jump avoids the 15k px smooth scroll and the Work ribbon's snap catching it. Reduced motion keeps the plain jump.
+- **Verified**: flight in Chromium 1440×900 / 390×844 and WebKit 390×844 / 820×1180 (lands, flyer removed, button restored, `#top`, no errors); plane clear of every letter at 1920×1080 → 360×780 and 844×390 / 667×375; phone preloader has one grab corner. Playwright suites not re-run (still stale from v5/v6).
+
 ## 2026-12-02 — v7 owner round 5d: name sits higher
 - Wide hero: the collage lifts an extra .16em (total capped at 60px) so the name sits above centre with room under ONZA. (owner screenshot); the note rises into the empty left of the status row. Short screens (max-height 600px) keep the old lift so the intro stays under the label. Checked 1280x720 to 2560x1300 and landscape phones: note 29-57px under the header, intro 12-59px under the label, sweep 0 overflows.
 

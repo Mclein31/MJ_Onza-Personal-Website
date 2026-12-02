@@ -7,7 +7,7 @@ tags:
   - portfolio
   - web
   - serverless
-last_updated: 2026-11-28
+last_updated: 2026-12-02
 ---
 
 # 🏛️ Personal Website — Architecture
@@ -130,6 +130,8 @@ The old `js/` directory was removed. `scripts/main.js` is the single module entr
 - `stack.js` (W5) — interactive schema join highlighter on `[data-schema]` `tr[data-join]`: hover (`mouse`), focus, click/tap lock, `Enter`/`Space`, `ArrowUp`/`ArrowDown` within a table, and `Escape` clear, updating `.is-source`, `.is-joined`, `.has-join`, and `[data-schema-status]`.
 - `contact.js` (W7 / CF2) — drives origin-anchored scale+fade open/close transitions for viewer, video, and message dialogs (`setViewerTransition`, `setVideoTransition`, `message:open`), `viewer:change` slide nudge, Copy button `Copied` state sync, and inline validation/submit label updates (`Send` / `Sending…`).
 - `footer.js` (CF2) — draws the centred dot-matrix wordmark (`[data-wordmark]` / `[data-wordmark-canvas]`) on a 2D canvas (not WebGL) using `--field` grey + 3.5% `--orange` dots, positioned from painted pixels because WebKit's tracked `measureText` is off by a few px; streams points in from a left pipe on desktop entry (`[data-wordmark-status]` `Loading` → `Load complete`) and pushes points within `92px` of the cursor (`24px` max push, lerp back, rAF idle when still/offscreen/hidden); draws static dots on touch/reduced motion and leaves the CSS dotted-mask fallback if canvas/JS is unavailable.
+- `material.js` (v7) — the page noise dial: steps `--grain-level` (an `@property`, `inherits: false`) on `<body>` once per section via ScrollTrigger toggles; `body::after` reads it with `inherit`, so a step restyles only the grain layer.
+- `plane.js` (2026-12-02) — `foldAndFly(btn, { scrollHome })`, called by `footer.js` for `[data-top-fly]`: folds the button into a dart (clip-path), hands off to a fixed `.plane-flyer` (WAAPI transform/opacity along sampled cubic Béziers), cruises while the page returns home, lands on `[data-hero-plane]` (the hero's paper-plane sticker, anchored to `.hero__word--3`) matching its tilt and size.
 - `scrollbar.js` (S2) — mounts `[data-scrollbar]` (`.sbar`) on `(pointer: fine)` viewports and unmounts on coarse pointers; draws proportional section ticks (`top`–`contact`) synced to `nav:change`, handles click-to-jump and pointer-captured thumb dragging via Lenis or native scroll, and updates `--theme` / `#about` state.
 
 ---
