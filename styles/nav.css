@@ -1,21 +1,39 @@
-/* nav: Instrument redesign v5. Owner: W1 foundation. */
-/* A plain instrument bar on the 12-column grid: name, section links with an orange square on the current one,
-   a mono progress readout, a compact theme icon button and "Let's talk" (primary, small). Under 1180px the links and
-   actions move into a full-height panel opened by the icon button (scripts/core/nav.js drives the states). */
+/* nav: redesign v7 "Sticker". Owner: sticker system + theme + header. */
+/* A light paper bar: the MCLEIN sticker wordmark (six die-cut letter stickers, overlapping, worn, the N's corner
+   peeling; .brandmark below is shared with the preloader and the footer), the section links centred in the bar (the
+   current one is a sky label sticker that slaps on when it changes) and "Let's talk" (a cobalt sticker). No status
+   dots, no marker squares, no orange anywhere here.
+   Under 1180px the links move into a full-screen paper sheet opened by the round menu sticker; each link carries its
+   number on a small round sticker. scripts/core/nav.js drives the states (is-hidden, is-open, aria-current). */
 
 .site-header {
   position: fixed;
   top: 0; left: 0; right: 0;
-  z-index: 100;
-  background: var(--bg);
-  transition: transform 320ms var(--ease-out), background-color 200ms ease-out;
+  z-index: var(--z-header);
+  transition: transform 320ms var(--ease-out);
 }
+/* the paper: a translucent ground + backdrop blur, on a pseudo-element so the header itself never becomes the
+   containing block of the fixed menu panel */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  pointer-events: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header::before { background: color-mix(in srgb, var(--paper) 96%, transparent); }
+}
+/* the bottom edge: a faint navy hairline */
 .site-header::after {
   content: '';
   position: absolute;
   left: 0; right: 0; bottom: 0;
   height: 1px;
-  background: var(--rule);
+  background: rgb(14 26 79 / .09);
   transform-origin: 0 50%;
 }
 .site-header.is-hidden:not(:focus-within) { transform: translateY(-101%); }
@@ -27,126 +45,195 @@ html.is-menu-open .site-header { transform: none; }
   padding-top: env(safe-area-inset-top);
 }
 .site-header__bar > *, .site-header__menu > * { grid-row: 1; }
-.site-header__brand-rest { white-space: pre; }
 
+/* ---- the MCLEIN sticker wordmark (header) ---------------------------------------------------------------------
+   --wm-h is a letter sticker's height (26px, 24 on phones, 22 on the narrowest): crisp, readable, never below 20. */
 .site-header__brand {
+  --wm-h: 26px;
   grid-column: 1 / 3;
   justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  padding: 0 4px 0 2px;
+  margin-left: -2px;
+  border-radius: 8px;
   text-decoration: none;
-  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
 }
 .site-header__brand:focus-visible { outline-offset: 2px; }
 
+/* ---- .brandmark: THE shared MCLEIN wordmark (owner round 3) --------------------------------------------------------
+   The header wordmark is the reference; the preloader (.intro__stage) and the footer wall (.wordmark__track) use these
+   same classes, only with a bigger --wm-h, so the letters, colours, wear and die-cut edge are identical at every size.
+   Everything is in em of the letter: scale --wm-h and the whole sticker scales with it.
+     <span class="brandmark">  <span class="brandmark__l brandmark__l--m tx-ink tx-worn" data-ch="M" style="--r:-7deg">M</span> ...
+   Owner (2026-12-01): each letter is cut along its OWN outline (no square, round or oval sticker shapes). The die-cut
+   white edge is 48 offset copies of the glyph in a .1em circle (round, follows the letter; 48 so the edge stays smooth
+   at poster size, where 16 copies show steps; painted once, never animated; matte, no sheen) plus one soft shadow.
+   The ink is the .tx-ink layer of styles/distress.css (the element is the white vinyl, ::after the worn ink on it), so
+   the letter wear (tx-fade / tx-scratch / tx-chip / tx-worn / tx-peel, set per letter in the markup) shows the white
+   vinyl underneath. --bleed pads the box so the ring and shadow stay inside the masks; the negative margin cancels it. */
+.brandmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .07em;                    /* owner: letters close, the white edges touch and overlap a little */
+  font-family: var(--display);
+  font-size: calc(var(--wm-h, 26px) * 1.02);
+  font-weight: 400;
+  line-height: 1;
+}
+.brandmark__l {
+  --cut: #FFFFFF;
+  --ring: .1em 0 0 var(--cut), .0991em .0131em 0 var(--cut), .0966em .0259em 0 var(--cut), .0924em .0383em 0 var(--cut), .0866em .05em 0 var(--cut), .0793em .0609em 0 var(--cut), .0707em .0707em 0 var(--cut), .0609em .0793em 0 var(--cut), .05em .0866em 0 var(--cut), .0383em .0924em 0 var(--cut), .0259em .0966em 0 var(--cut), .0131em .0991em 0 var(--cut), 0 .1em 0 var(--cut), -.0131em .0991em 0 var(--cut), -.0259em .0966em 0 var(--cut), -.0383em .0924em 0 var(--cut), -.05em .0866em 0 var(--cut), -.0609em .0793em 0 var(--cut), -.0707em .0707em 0 var(--cut), -.0793em .0609em 0 var(--cut), -.0866em .05em 0 var(--cut), -.0924em .0383em 0 var(--cut), -.0966em .0259em 0 var(--cut), -.0991em .0131em 0 var(--cut), -.1em 0 0 var(--cut), -.0991em -.0131em 0 var(--cut), -.0966em -.0259em 0 var(--cut), -.0924em -.0383em 0 var(--cut), -.0866em -.05em 0 var(--cut), -.0793em -.0609em 0 var(--cut), -.0707em -.0707em 0 var(--cut), -.0609em -.0793em 0 var(--cut), -.05em -.0866em 0 var(--cut), -.0383em -.0924em 0 var(--cut), -.0259em -.0966em 0 var(--cut), -.0131em -.0991em 0 var(--cut), 0 -.1em 0 var(--cut), .0131em -.0991em 0 var(--cut), .0259em -.0966em 0 var(--cut), .0383em -.0924em 0 var(--cut), .05em -.0866em 0 var(--cut), .0609em -.0793em 0 var(--cut), .0707em -.0707em 0 var(--cut), .0793em -.0609em 0 var(--cut), .0866em -.05em 0 var(--cut), .0924em -.0383em 0 var(--cut), .0966em -.0259em 0 var(--cut), .0991em -.0131em 0 var(--cut);
+  --bleed: .26em;
+  --tx-die: var(--cut);
+  --tx-ink-color: var(--navy);
+  /* the peel folds the corner of the white edge: Anton caps sit .066em under the line box and .038em in from the sides,
+     the edge reaches .1em past the glyph */
+  --tx-peel-ox: calc(var(--bleed) - .062em);
+  --tx-peel-oy: calc(var(--bleed) - .034em);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: content-box;
+  padding: var(--bleed);
+  margin: calc(-1 * var(--bleed));
+  font: inherit;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-shadow: var(--ring);
+  rotate: var(--r, 0deg);
+  translate: 0 var(--y, 0em);
+  /* the vinyl's edge, then the one soft shadow (capped so the big copies lie flat on the paper too) */
+  filter: drop-shadow(0 min(.038em, 2.5px) 0 rgb(112 124 158 / .45)) drop-shadow(0 min(.075em, 6px) min(.094em, 10px) rgb(14 26 79 / .26));
+  -webkit-user-select: none;
+  user-select: none;
+}
+.brandmark__l:not(.tx-ink) { color: var(--tx-ink-color); }   /* without the ink layer the letter is plain ink */
+.brandmark__l:nth-child(even) { z-index: 1; }
+.brandmark__l--i { z-index: 2; }
+.brandmark__l--m, .brandmark__l--l, .brandmark__l--i { --tx-ink-color: var(--cobalt); }
+.brandmark__l--c, .brandmark__l--e, .brandmark__l--n { --tx-ink-color: var(--navy); }
+/* a little vertical jitter, and each letter's own place in the wear pattern */
+.brandmark__l--m { --y: 0em;     --tx-x: .3em;  --tx-y: -.6em; }
+.brandmark__l--c { --y: -.038em; --tx-x: -1.1em; --tx-y: .4em; }
+.brandmark__l--l { --y: .038em;  --tx-x: .8em;  --tx-y: 1.3em; }
+.brandmark__l--e { --y: -.038em; --tx-x: -2em;  --tx-y: -1.2em; }
+.brandmark__l--i { --y: 0em;     --tx-x: 1.6em; --tx-y: .9em; }
+.brandmark__l--n { --y: .038em;  --tx-x: -.4em; --tx-y: 2.1em; }
+
+/* hover (header only): the letters lift one after another and the N's corner lifts a little further */
+.site-header__brand .brandmark__l { transition: translate 300ms var(--ease-spring); }
+@media (hover: hover) and (pointer: fine) {
+  .site-header__brand:hover .brandmark__l { translate: 0 calc(var(--y) - .075em); }
+  .site-header__brand:hover .brandmark__l--n { --tx-peel: .28; }
+  .site-header__brand .brandmark__l--c { transition-delay: 25ms; } .site-header__brand .brandmark__l--l { transition-delay: 50ms; }
+  .site-header__brand .brandmark__l--e { transition-delay: 75ms; } .site-header__brand .brandmark__l--i { transition-delay: 100ms; }
+  .site-header__brand .brandmark__l--n { transition-delay: 125ms; }
+}
+.site-header__brand:active .brandmark__l { translate: 0 var(--y); transition-duration: 90ms; transition-delay: 0ms; }
+
 /* ---- desktop (>= 1180px): links inline, actions on the right ---- */
 .site-header__menu { display: contents; }
-.site-header__nav { grid-column: 3 / 9; min-width: 0; }
-.site-header__nav ul { display: flex; align-items: center; gap: clamp(14px, 1.5vw, 26px); }
+/* owner round 3: the tabs sit in the middle of the bar (the wordmark and "Let's talk" share the row at the ends) */
+.site-header__nav { grid-column: 1 / -1; justify-self: center; min-width: 0; }
+.site-header__nav ul {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
 .site-header__nav a {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 6px;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-2);
   text-decoration: none;
   white-space: nowrap;
-  transition: color 160ms ease-out;
+  transition: color var(--dur-1) ease-out, background-color var(--dur-1) ease-out;
 }
-.site-header__nav a::before {           /* the current-section marker: a small orange square */
-  content: '';
-  position: absolute;
-  left: -10px; top: 50%;
-  width: 5px; height: 5px;
-  margin-top: -2.5px;
-  background: var(--orange);
-  border-radius: 1px;
-  opacity: 0;
-  transform: scale(0.4);
-  transition: opacity 160ms ease-out, transform 220ms var(--ease-out);
+.site-header__nav li:nth-child(odd) a { --r: -2deg; }
+.site-header__nav li:nth-child(even) a { --r: 1.5deg; }
+.site-header__nav li:nth-child(3n) a { --r: -1deg; }
+/* the current section: a sky label sticker with a white die-cut edge, slapped on each time it changes */
+.site-header__nav a[aria-current] {
+  color: var(--navy);
+  background: var(--sky);
+  box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 0 3.5px rgb(14 26 79 / .07), 0 5px 12px -6px rgb(14 26 79 / .42);
+  rotate: var(--r);
+  animation: nav-slap 380ms var(--ease-out);
 }
-.site-header__nav a[aria-current] { color: var(--ink); }
-.site-header__nav a[aria-current]::before { opacity: 1; transform: none; }
+@keyframes nav-slap {
+  0%   { scale: 1.16; opacity: .3; }
+  55%  { scale: .97 1.02; opacity: 1; }
+  100% { scale: 1; }
+}
 .site-header__idx { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .site-header__nav a:hover { color: var(--ink); }
+  .site-header__nav a:not([aria-current]):hover { color: var(--navy); background: rgb(255 255 255 / .6); }
 }
-
-/* Two columns wide and right-aligned, so the longest name ("Recognition 076%") never runs into "Let's talk" */
-.site-header__readout {
-  grid-column: 9 / 11;
-  justify-self: end;
-  margin-right: 14px;
-  text-align: right;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.site-header__readout [data-readout-name] { color: var(--ink-2); }
 
 .site-header__actions {
   grid-column: 11 / 13;
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
-
-.site-header__theme svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
-.site-header__theme .ti-moon path { fill: currentColor; stroke: none; }
-/* one icon at a time: the one you would switch to */
-.site-header__theme .ti-sun { display: none; }
-:root[data-theme='dark'] .site-header__theme .ti-sun { display: inline; }
-:root[data-theme='dark'] .site-header__theme .ti-moon { display: none; }
+.site-header__cta { rotate: -1.5deg; }
 
 .site-header__toggle { display: none; }
 .site-header__toggle svg { overflow: visible; }
 .site-header__toggle path {
   stroke: currentColor;
-  stroke-width: 1.4;
+  stroke-width: 1.6;
+  stroke-linecap: round;
   fill: none;
   transform-origin: 50% 50%;
   transition: transform 220ms var(--ease-out);
 }
+.site-header__toggle.is-open { --btn-fill: var(--navy); color: var(--paper-2); }
 .site-header__toggle.is-open .t1 { transform: translateY(2.5px) rotate(45deg); }
 .site-header__toggle.is-open .t2 { transform: translateY(-2.5px) rotate(-45deg); }
 
-/* Mid desktop: the readout gives way first, the links tighten */
-@media (max-width: 1439px) {
-  .site-header__readout { display: none; }
-  .site-header__nav { grid-column: 3 / 11; }
-  .site-header__actions { grid-column: 11 / 13; }
-}
+/* Mid desktop: the links tighten */
 @media (max-width: 1320px) and (min-width: 1180px) {
-  .site-header__nav { grid-column: 3 / 10; justify-self: center; }
-  .site-header__nav ul { gap: 16px; }
-  .site-header__actions { grid-column: 10 / 13; }
+  .site-header__nav a { padding: 0 9px; }
 }
 
-/* ---- panel (< 1180px): the links and actions live in a full-height sheet ---- */
+/* ---- panel (< 1180px): the links live in a full-screen paper sheet under the bar ---- */
 @media (max-width: 1179px) {
   .site-header__bar { display: flex; align-items: center; gap: 10px; }
   .site-header__brand { margin-right: auto; }
-  .site-header__readout { display: block; margin-right: 6px; }
-  .site-header__actions { gap: 8px; }
+  .site-header__actions { gap: 12px; }
   .site-header__toggle { display: inline-flex; }
 
   .site-header__menu {
     position: fixed;
-    left: 0; right: 0;
-    top: calc(var(--nav-h) + env(safe-area-inset-top));
-    bottom: 0;
+    inset: 0;
     z-index: -1;
     display: flex;
     flex-direction: column;
     gap: 28px;
-    padding: clamp(20px, 4vh, 40px) var(--m) max(24px, env(safe-area-inset-bottom));
-    background: var(--bg);
+    padding:
+      calc(var(--nav-h) + env(safe-area-inset-top) + clamp(20px, 4vh, 40px))
+      max(var(--m), env(safe-area-inset-right))
+      max(24px, env(safe-area-inset-bottom))
+      max(var(--m), env(safe-area-inset-left));
+    /* the same paper as the page (base.css body), so the sheet is the page, not a dark overlay */
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(60% 40% at 85% 10%, rgb(255 255 255 / .36), transparent),
+      radial-gradient(55% 45% at 10% 90%, rgb(14 26 79 / .03), transparent);
+    overflow-x: clip;
     overflow-y: auto;
     overscroll-behavior: contain;
     visibility: hidden;
@@ -161,70 +248,116 @@ html.is-menu-open .site-header { transform: none; }
     visibility: visible;
     opacity: 1;
     clip-path: inset(0 0 0 0);
-    transition: clip-path 480ms var(--ease-out), opacity 120ms ease-out, visibility 0s;
+    transition: clip-path 520ms var(--ease-out), opacity 120ms ease-out, visibility 0s;
   }
   .site-header__nav { flex: 1 0 auto; }
-  .site-header__nav ul { display: block; border-top: 1px solid var(--rule); }
-  .site-header__nav li { border-bottom: 1px solid var(--rule); }
-  .site-header__nav a {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    min-height: 0;
-    padding: 12px 0 11px;
-    font-size: clamp(1.75rem, 6.4vw, 2.5rem);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-    color: var(--ink);
+  .site-header__nav ul {
+    display: block;
+    border-top: 1px solid var(--rule);
   }
-  .site-header__nav a::before { left: auto; right: 2px; top: 50%; width: 8px; height: 8px; margin-top: -4px; }
-  .site-header__idx { display: inline-block; min-width: 2ch; transform: translateY(-0.2em); }
+  .site-header__nav li { border-bottom: 1px solid var(--rule); }
+  .site-header__nav a,
+  .site-header__nav a[aria-current] {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: auto;
+    padding: 12px 0 11px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    rotate: none;
+    animation: none;
+    font-size: clamp(1.875rem, 7.4vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: var(--track-display);
+    line-height: 1.02;
+    color: var(--navy);
+  }
+  /* the section number on a small round sticker; the current section's turns cobalt */
+  .site-header__idx {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 2.5px solid #FFFFFF;
+    border-radius: 50%;
+    background: var(--sky);
+    color: var(--navy);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1;
+    box-shadow: 0 0 0 1px rgb(14 26 79 / .07), 0 5px 12px -6px rgb(14 26 79 / .4);
+    rotate: var(--r);
+    scale: 1.12;
+    transition: background-color var(--dur-1) ease-out, color var(--dur-1) ease-out, scale 460ms var(--ease-spring);
+  }
+  .site-header__nav a[aria-current] .site-header__idx { background: var(--cobalt); color: #FFFFFF; }
+  .site-header__nav a[aria-current] { color: var(--cobalt); }
 
-  /* links rise in, 40ms apart */
-  .site-header__nav li { opacity: 0; translate: 0 14px; transition: opacity 200ms ease-out, translate 420ms var(--ease-out); }
-  .site-header__menu.is-open .site-header__nav li { opacity: 1; translate: none; transition-delay: calc(var(--i, 0) * 40ms + 80ms); }
+  /* links slap onto the sheet, 40ms apart (transform/opacity only; keep li unscaled so full-width rows stay inside the viewport) */
+  .site-header__nav li {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition: opacity 160ms ease-out, transform 460ms var(--ease-spring);
+  }
+  .site-header__menu.is-open .site-header__nav li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 40ms + 90ms);
+  }
+  .site-header__menu.is-open .site-header__idx {
+    scale: 1;
+    transition-delay: 0ms, 0ms, calc(var(--i, 0) * 40ms + 90ms);
+  }
   .site-header__nav li:nth-child(2) { --i: 1; } .site-header__nav li:nth-child(3) { --i: 2; }
   .site-header__nav li:nth-child(4) { --i: 3; } .site-header__nav li:nth-child(5) { --i: 4; }
   .site-header__nav li:nth-child(6) { --i: 5; } .site-header__nav li:nth-child(7) { --i: 6; }
   .site-header__nav li:nth-child(8) { --i: 7; }
-
 }
 
-/* In the burger panel the theme toggle sits at the foot as a labelled row, a full 44px target */
-.site-header__menu-theme { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 4px; }
-.site-header__menu-theme::before { content: 'Theme'; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
-.site-header__menu-theme .site-header__theme { width: 44px; height: 44px; }
-.site-header__menu-theme .site-header__theme svg { width: 16px; height: 16px; }
-
-/* Short landscape (foldable 890x626 and phones on their side): tighter list so it all fits */
+/* Short landscape (foldable 890x626 and phones on their side): two columns so it all fits */
 @media (max-width: 1179px) and (max-height: 700px) and (orientation: landscape) {
-  .site-header__menu { gap: 18px; padding-top: 16px; }
-  .site-header__nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); border-top: 0; }
-  .site-header__nav li:nth-child(-n + 2) { border-top: 1px solid var(--rule); }
-  .site-header__nav a { font-size: clamp(1.25rem, 4.4vh, 1.75rem); padding: 9px 0 8px; }
+  .site-header__menu { gap: 18px; padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 14px); }
+  .site-header__nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); }
+  .site-header__nav a, .site-header__nav a[aria-current] { font-size: clamp(1.25rem, 4.6vh, 1.875rem); padding: 8px 0 7px; gap: 12px; }
+  .site-header__idx { width: 28px; height: 28px; font-size: 0.625rem; }
 }
 
-/* Phones: the bar is the name, "Let's talk" and the menu button; the readout gives way */
+/* Phones: the bar is the wordmark, "Let's talk" and the menu button */
 @media (max-width: 720px) {
-  .site-header__readout { display: none; }
+  .site-header__brand { --wm-h: 24px; }
   .site-header__cta { padding: 0 14px; }
 }
-@media (max-width: 439px) {
-  .site-header__brand-rest { display: none; }
-}
-@media (max-width: 340px) {
-  .site-header__cta .btn__mark { display: none; }
-  .site-header__actions { gap: 6px; }
+@media (max-width: 359px) {
+  .site-header__brand { --wm-h: 22px; }
+  .site-header__actions { gap: 10px; }
+  .site-header__cta { padding: 0 11px; }
 }
 
-/* ---- entrance: the bar drops in and its rule draws (first paint on repeat visits, after the loader otherwise) ---- */
+/* ---- entrance: the bar drops in, its rule draws and the wordmark letters slap on one by one (first paint on repeat
+   visits, right after the loader otherwise) ---- */
 html.has-reveal.is-ready .site-header { animation: nav-drop 420ms var(--ease-out) 0ms backwards; }
-html.has-reveal.is-ready .site-header::after { animation: rule-draw 560ms var(--ease-draw) 0ms backwards; }
+html.has-reveal.is-ready .site-header::after { animation: rule-draw 560ms var(--ease-in-out) 0ms backwards; }
+html.has-reveal.is-ready .site-header .brandmark__l { animation: bm-slap 420ms var(--ease-out) calc(160ms + var(--wi, 0) * 55ms) backwards; }
+.brandmark__l--c { --wi: 1; } .brandmark__l--l { --wi: 2; } .brandmark__l--e { --wi: 3; }
+.brandmark__l--i { --wi: 4; } .brandmark__l--n { --wi: 5; }
 @keyframes nav-drop { from { translate: 0 -100%; } }
 @keyframes rule-draw { from { transform: scaleX(0); } }
+@keyframes bm-slap {
+  0%   { opacity: 0; scale: 1.3; }
+  50%  { opacity: 1; scale: 1.05 .94; }
+  75%  { scale: .99 1.01; }
+  100% { scale: 1; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header, .site-header__menu, .site-header__menu.is-open, .site-header__nav li, .site-header__toggle path { transition: none !important; }
-  .site-header, .site-header::after { animation: none !important; }
+  .site-header, .site-header__menu, .site-header__menu.is-open, .site-header__nav li, .site-header__nav a,
+  .site-header__toggle path, .site-header .brandmark__l, .site-header__idx { transition: none !important; }
+  .site-header__nav li { transform: none !important; }
+  .site-header__idx { scale: 1 !important; }
+  .site-header, .site-header::after, .site-header .brandmark__l, .site-header__nav a[aria-current] { animation: none !important; }
 }

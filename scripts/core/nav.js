@@ -261,6 +261,25 @@ export function initNav({ initialHash = true } = {}) {
     /* A jump can end short: lazy images load while it runs, motion.js refreshes ScrollTrigger and that cancels a
        native smooth scroll (or the layout above the target grows under it). Once the scroll has been still for a
        moment, aim again, up to 4 times, unless the visitor took over the scroll themselves. */
+    /* Where a section lands (owner round 5: "open at the middle of the page", every section the same). The section's
+       content (its box less its own top and bottom padding) is centred in the space under the header when it fits;
+       a taller section puts its heading the same small gap under the header. The pinned Work ribbon is a one-screen
+       frame that already allows for the header, so it lands on its own top (the pin start). */
+    function targetY(el) {
+      if (!el) return 0;
+      const hh = headerHeight();
+      const r = el.getBoundingClientRect();
+      const top = r.top + window.scrollY;
+      if (el.classList.contains('is-ribbon') && !el.classList.contains('is-list')) return top;
+      const cs = getComputedStyle(el);
+      const cTop = top + (parseFloat(cs.paddingTop) || 0);
+      const ch = Math.max(0, r.height - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0));
+      const avail = innerHeight - hh;
+      const gap = Math.round(Math.min(40, Math.max(20, innerHeight * 0.035)));
+      const y = ch <= avail - 2 * gap ? cTop - hh - (avail - ch) / 2 : cTop - hh - gap;
+      return Math.round(Math.min(Math.max(0, y), Math.max(0, root.scrollHeight - innerHeight)));
+    }
+
     let landToken = 0;
     function land(el) {
       const token = ++landToken;
@@ -279,15 +298,15 @@ export function initNav({ initialHash = true } = {}) {
       const step = () => {
         if (token !== landToken || !mine || performance.now() - t0 > 6000) { finish(); return; }
         const y = window.scrollY;
-        if (el && Math.abs(el.getBoundingClientRect().top - headerHeight()) <= 6) { finish(); return; }   // arrived
+        if (el && Math.abs(targetY(el) - y) <= 6) { finish(); return; }   // arrived
         still = Math.abs(y - lastY) < 1 ? still + 1 : 0;
         lastY = y;
         if (still >= 3 && !isScrollLocked()) {
-          const off = el ? el.getBoundingClientRect().top - headerHeight() : -y;
+          const off = el ? targetY(el) - y : -y;
           const max = Math.max(0, root.scrollHeight - innerHeight);
           if (Math.abs(off) > 6 && !(y >= max - 2 && off > 0) && !(!el && y <= 1)) {
             if (++tries > 4) { finish(); return; }
-            scrollTo(el || 0, { immediate: tries > 1 });
+            scrollTo(targetY(el), { immediate: tries > 1 });
             still = 0;
           } else { finish(); return; }
         }
@@ -299,7 +318,7 @@ export function initNav({ initialHash = true } = {}) {
     function goTo(id, { immediate = false, focus = true, push = true } = {}) {
       const el = id ? document.getElementById(id) : null;
       if (id && !el) return false;
-      const ok = scrollTo(el || 0, { immediate });
+      const ok = scrollTo(targetY(el), { immediate });
       if (!ok) return false;
       if (push) { try { const hash = id ? `#${encodeURIComponent(id)}` : location.pathname + location.search; if (id ? location.hash !== hash : location.hash) history.pushState(null, '', hash); } catch {} }
       land(el);

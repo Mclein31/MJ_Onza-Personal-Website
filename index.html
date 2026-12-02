@@ -312,7 +312,19 @@
 
   <header class="site-header" data-header>
     <div class="site-header__bar container">
-      <a class="site-header__brand" href="#top" aria-label="McLein Jei Onza, back to top">McLein<span class="site-header__brand-rest"> Jei Onza</span></a>
+      <!-- MCLEIN sticker brandmark (v7, the REFERENCE wordmark): six die-cut letter stickers cut along their own outline,
+           overlapping, each worn differently (styles/distress.css .tx-*), the N's corner peeling. The intro loader and the
+           footer wall repeat this exact markup at a bigger size. Styles: styles/nav.css (.brandmark). No dot before or after it. -->
+      <a class="site-header__brand" href="#top" aria-label="MCLEIN JEI ONZA, back to top">
+        <span class="brandmark" aria-hidden="true">
+          <span class="brandmark__l brandmark__l--m tx-ink mat-paper mat-cobalt" data-ch="M" style="--r:-7deg">M</span>
+          <span class="brandmark__l brandmark__l--c tx-ink mat-torn mat-navy" data-ch="C" style="--r:5deg">C</span>
+          <span class="brandmark__l brandmark__l--l tx-ink mat-scuffed mat-cobalt" data-ch="L" style="--r:-4deg">L</span>
+          <span class="brandmark__l brandmark__l--e tx-ink mat-patch mat-navy" data-ch="E" style="--r:6deg">E</span>
+          <span class="brandmark__l brandmark__l--i tx-ink mat-grunge mat-cobalt" data-ch="I" style="--r:-3deg">I</span>
+          <span class="brandmark__l brandmark__l--n tx-ink tx-peel mat-fold mat-navy" data-ch="N" style="--r:4deg">N</span>
+        </span>
+      </a>
       <div class="site-header__menu" id="site-menu" data-menu data-lenis-prevent>
         <nav class="site-header__nav" aria-label="Primary">
           <ul>
@@ -327,29 +339,14 @@
           </ul>
         </nav>
       </div>
-      <p class="site-header__readout label" aria-hidden="true"><span data-readout-name>Index</span> <span data-readout-pct>000</span>%</p>
       <div class="site-header__actions">
-        <button type="button" class="btn btn--icon btn--sm site-header__theme" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg class="ti-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3Z" /></svg><svg class="ti-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" /><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" /></svg></button>
-        <button type="button" class="btn btn--primary btn--sm site-header__cta" data-message-open><span class="btn__mark" aria-hidden="true"></span>Let’s talk</button>
+        <button type="button" class="btn btn--primary btn--sm site-header__cta" data-message-open>Let’s talk</button>
         <button type="button" class="btn btn--icon site-header__toggle" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Menu">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path class="t1" d="M2 5.5h12" /><path class="t2" d="M2 10.5h12" /></svg>
         </button>
       </div>
     </div>
   </header>
-  <script>
-    /* With the burger (< 1180px) the one theme toggle lives in the menu panel instead of the bar. The same node moves,
-       so the delegated handler in theme.js keeps working; no-JS and desktop keep it in the bar. */
-    (function () {
-      var t = document.querySelector('[data-theme-toggle]'), bar = document.querySelector('.site-header__actions'),
-        menu = document.querySelector('[data-menu]');
-      if (!t || !bar || !menu || !window.matchMedia) return;
-      var slot = document.createElement('div'); slot.className = 'site-header__menu-theme';
-      var q = matchMedia('(max-width: 1179px)');
-      function place() { if (q.matches) { slot.appendChild(t); menu.appendChild(slot); } else { bar.insertBefore(t, bar.firstChild); slot.remove(); } }
-      place(); (q.addEventListener ? q.addEventListener('change', place) : q.addListener(place));
-    })();
-  </script>
 
   <main id="main" data-menu-inert>
 
