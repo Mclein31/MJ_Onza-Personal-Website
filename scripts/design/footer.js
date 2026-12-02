@@ -5,12 +5,13 @@
  * - Interactive corner peel on the final letter [data-wordmark-peel] on fine pointers: the visitor drags the N's
  *   top-right corner to fold it back and it springs back on release (scripts/core/peel.js, shared with the
  *   preloader N and the hero Ns)
- * - Back-to-top sticker [data-top-fly] peels off its backing (revealing a dashed adhesive ghost)
- *   and flies up when clicked while smoothly scrolling to #top
+ * - Back-to-top sticker [data-top-fly] peels off its backing (revealing a dashed adhesive ghost), folds into a
+ *   paper plane and flies the page home, landing on the hero's paper-plane sticker (scripts/design/plane.js)
  * Honors prefers-reduced-motion live via reducedMotion() and onMotionPreferenceChange().
  * Must never throw.
  */
 import { makeLetterPeel } from '../core/peel.js';
+import { foldAndFly } from './plane.js';
 import { gsap, ScrollTrigger, scrollTo, reducedMotion, calmMotion, onMotionPreferenceChange } from '../core/motion.js';
 
 let wired = false;
@@ -130,8 +131,7 @@ export function init() {
     // ---- Interactive corner peel: the shared N peel (scripts/core/peel.js), same as the preloader and hero ----
     if (peelTarget) makeLetterPeel(peelTarget);
 
-    // ---- Back-to-top sticker: peels off and flies up when clicked ----------
-    let flyTimeline = null;
+    // ---- Back-to-top sticker: peels off, folds into a paper plane and flies home (plane.js) ----------
     let flyResetTimer = 0;
     let isLaunching = false;
 
@@ -139,10 +139,6 @@ export function init() {
       clearTimeout(flyResetTimer);
       flyResetTimer = 0;
       isLaunching = false;
-      if (flyTimeline) {
-        try { flyTimeline.kill(); } catch {}
-        flyTimeline = null;
-      }
       topSlot?.classList.remove('is-launching');
       if (topBtn) {
         gsap.killTweensOf(topBtn);
@@ -167,6 +163,12 @@ export function init() {
         topBtn.style.setProperty('--stk-lift', '1');
 
         const launchScroll = () => {
+          // While the plane is in the air the page jumps to just under the hero and glides the last stretch home:
+          // a 15,000px smooth scroll ran through every section (heavy on phones) and the pinned Work ribbon's snap
+          // could catch it halfway.
+          const hero = document.getElementById('top');
+          const near = hero ? Math.round(hero.offsetHeight * 0.9) : 0;
+          if (window.scrollY > near) scrollTo(near, { immediate: true });
           scrollTo(0);
           const topEl = document.getElementById('top');
           try {
@@ -180,38 +182,10 @@ export function init() {
           }
         };
 
-        flyTimeline = gsap.timeline({
-          onComplete: () => {
-            flyTimeline = null;
-            flyResetTimer = setTimeout(resetTopSticker, 700);
-          },
+        // fold into a paper plane, fly home, land on the hero's plane sticker (plane.js); the page scrolls on take-off
+        foldAndFly(topBtn, { scrollHome: launchScroll }).finally(() => {
+          flyResetTimer = setTimeout(resetTopSticker, 200);
         });
-
-        // Phase 1: peel up from the bottom-right corner, exposing the dashed ghost outline
-        flyTimeline.to(topBtn, {
-          transformPerspective: 700,
-          transformOrigin: '12% 12%',
-          rotationX: 30,
-          rotationY: -20,
-          rotation: -9,
-          scale: 1.06,
-          y: -18,
-          duration: 0.24,
-          ease: 'power2.out',
-        });
-
-        // Phase 2: detach & fly upward cleanly before smooth-scrolling back to the top
-        flyTimeline.to(topBtn, {
-          y: -240,
-          x: 22,
-          rotation: -20,
-          rotationX: 48,
-          scale: 0.84,
-          opacity: 0,
-          duration: 0.44,
-          ease: 'power3.in',
-        }, 0.24);
-        flyTimeline.call(launchScroll, [], 0.4);
       }, true);
     }
 

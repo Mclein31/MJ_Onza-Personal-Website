@@ -220,6 +220,11 @@ html.is-intro [data-hero] { opacity: 0; }
    later pass drops new decorative stickers. Each is a ~.4em square in em of the name; a sticker put inside fills it. */
 .hero__slot { position: absolute; z-index: 2; width: .4em; aspect-ratio: 1; pointer-events: none; }
 .hero__slot > * { pointer-events: auto; }
+/* the paper plane: anchored to ONZA (not a deco slot), so it sits just right of ONZA's navy scrap on every layout,
+   wherever the grid centres the name. The footer's "Back to top" folds into a plane that lands here (plane.js). */
+.hero__plane { position: absolute; z-index: 2; left: calc(100% + .72em); top: .3em; display: block; width: .42em; }
+.hero__plane img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.hero__plane.is-away > .hs__in { visibility: hidden; }   /* in flight (plane.js): the flyer is the sticker */
 .hero__slot--a { left: calc(var(--pl) + 2.42em); top: calc(var(--pt) - .58em); }   /* the note row, between the arrow and JEI */
 .hero__slot--b { left: calc(var(--pl) + 3.45em); top: calc(var(--pt) + 1.6em); width: .34em; }   /* under JEI, left of the tag */
 .hero__slot--c { left: calc(var(--pl) - .3em); top: calc(var(--pt) + 2.02em); width: .3em; }    /* below ONZA, bottom left */

@@ -194,7 +194,7 @@ function initDesk() {
     }
     const note = desk.querySelector('.hero__note');
     if (note) { set(note, '--d', 1240); set(note, '--dn', 1380); }
-    [...desk.querySelectorAll('[data-deco-slot] .hs')].forEach((el, i) => set(el, '--d', 1500 + i * 140));
+    [...desk.querySelectorAll('[data-deco-slot] .hs, .hero__plane')].forEach((el, i) => set(el, '--d', 1500 + i * 140));
     const arrow = desk.querySelector('.hero__arrow');
     if (arrow) set(arrow, '--da', 1980);
     [...desk.querySelectorAll('.hero__spark')].forEach((el, i) => set(el, '--d', 2320 + i * 120));

@@ -389,3 +389,16 @@
     cursor: default;
   }
 }
+
+/* the paper plane in flight (scripts/design/plane.js): one fixed layer above everything, moved by transform only */
+.plane-flyer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 10px 12px rgb(14 26 79 / .22));
+}
+.plane-flyer img { display: block; width: 100%; height: 100%; }
