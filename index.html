@@ -8,9 +8,8 @@
   <meta name="author" content="McLein Jei Onza">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="google-site-verification" content="ACf-3Knttm50GvQHKe0-0iF4WPhBt0darbvBvzp-MA8">
-  <meta name="theme-color" content="#E9EAEC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#EEF0F4">
+  <meta name="color-scheme" content="only light">
   <link rel="canonical" href="https://mcleinjeionza.vercel.app/">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/Logo/favicon-circle-64.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/Logo/favicon-circle-192.png">
@@ -30,26 +29,19 @@
   <meta name="twitter:description" content="McLein Jei Onza (McLein Onza), a Computer Science student at Cagayan State University, builds full-stack apps and trains in data engineering.">
   <meta name="twitter:image" content="https://mcleinjeionza.vercel.app/assets/images/og-image.jpg">
   <meta name="twitter:image:alt" content="The McLein Jei Onza portfolio card on a light grey grid: an orange-and-grey Extract, Transform, Load particle field, the status line Open to data engineering internships, the name in large type, the intro line on building full-stack apps and training in data engineering, and the mcleinjeionza.vercel.app marker">
-  <!-- Flash-free theme + intro bootstrap (recipes from scripts/core/theme.js and scripts/core/intro.js). Inline, un-deferred. -->
-  <script>
-  (function () {
-    var t; try { t = localStorage.getItem('portfolio-theme'); } catch (e) {}
-    if (t !== 'light' && t !== 'dark') { t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-    document.documentElement.setAttribute('data-theme', t);
-  })();
-  </script>
+  <!-- Intro bootstrap (recipe from scripts/core/intro.js). Inline, un-deferred. One theme only (v6): no theme script. -->
   <script>
   (function(){var d=document.documentElement,p=true;
-  try{p=sessionStorage.getItem('v5-intro')!=='1'}catch(e){}
+  try{p=sessionStorage.getItem('v6-intro')!=='1'}catch(e){}
   try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=false}catch(e){}
   d.classList.add(p?'is-intro':'is-ready');
   /* W1 reveal gate: hidden reveal states only exist with motion allowed (scripts/design/reveal.js, 4s CSS failsafe) */
   try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('has-reveal')}catch(e){}})();
   </script>
   <style>
-    /* intro CSS failsafe (intro.js): if JS dies, everything is revealed at 2.6s. 1%/100% stops are deliberate. */
-    html.is-intro [data-intro]      { animation: intro-leave   1ms linear 2.6s forwards }
-    html.is-intro [data-intro-hold] { animation: intro-release 1ms linear 2.6s forwards }
+    /* intro CSS failsafe (intro.js): if JS dies before playIntro() arms the sheet, everything is revealed at 6s. Once armed (html.intro-armed), the sheet waits for the visitor to peel. 1%/100% stops are deliberate. */
+    html.is-intro:not(.intro-armed) [data-intro]      { animation: intro-leave   1ms linear 6s forwards }
+    html.is-intro:not(.intro-armed) [data-intro-hold] { animation: intro-release 1ms linear 6s forwards }
     @keyframes intro-leave   { 1%, 100% { opacity: 0; visibility: hidden; pointer-events: none } }
     @keyframes intro-release { 1%, 100% { opacity: 1; transform: none; visibility: visible } }
   </style>
@@ -213,7 +205,6 @@
   </script>
   <!--
   Stable data hooks (behaviour layer; design may restyle/move markup but must keep these):
-  [data-theme-toggle]        button; toggles light/dark, persists, sets aria-pressed
   [data-message-open]        any button that opens the message dialog (header, hero, about link-free, contact)
   [data-message-close] [data-message-form] [data-message-submit] [data-message-status]   inside <dialog data-message>
   [data-gallery]             per-project screenshot carousel; [data-gallery-track] the slide <ul>; [data-gallery-prev] [data-gallery-next]
@@ -240,18 +231,22 @@
   [data-copy-label]          optional wording for the copy toast
   Left to the design layer (no behaviour module): [data-schema]/[data-join] join highlighter, [data-countup], [data-accordion]
 
-  Notes: redesign v5 "Instrument". Styles live in /styles/*.css, design motion in /scripts/design/*.js.
+  Notes: redesign v6 "Grain" (one cool-grey textured theme; no theme toggle, no data-theme). Styles live in /styles/*.css,
+  design motion in /scripts/design/*.js.
   Asset paths are root-absolute so this file can move to the site root unchanged.
   -->
   <link rel="preload" href="/assets/fonts/geist-v5-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-mono-v6-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/anton-v27-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="/scripts/core/intro.js">
   <link rel="modulepreload" href="/scripts/design/reveal.js">
   <link rel="modulepreload" href="/scripts/design/hero.js">
-  <link rel="modulepreload" href="/scripts/core/gl.js">
-  <!-- Instrument redesign v5 styles: tokens first, then base, then one file per area (owner in each file header). -->
+  <!-- Styles: tokens first, then base, then the shared sticker system (v7), then one file per area (owner in each file header). -->
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/stickers.css">
+  <link rel="stylesheet" href="/styles/distress.css">
+  <link rel="stylesheet" href="/styles/cutwords.css">
   <link rel="stylesheet" href="/styles/loader.css">
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/hero.css">
@@ -270,9 +265,12 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Intro loader (W1): once per session. A 000-100 counter and an orange scan bar draw the same column hairlines
-       the hero uses, then the hero enters. Driven by the inline script below from first paint; scripts/core/intro.js
-       owns the gate (is-intro / is-ready, Skip, Escape, 2.5s failsafe). -->
+  <!-- Intro loader (v7 "sticker"): once per session (key v6-intro). On the paper ground the six letter stickers of the
+       header wordmark (the same .brandmark letters, wear and die-cut edge, scaled up) slap down one by one spelling MCLEIN;
+       then the whole sheet becomes a giant sticker backing: a corner curls up with a "peel me" tag and waits for the
+       visitor to peel it away (it never peels by itself; drag or tap the corner, or Enter / Space / Escape / Skip peel it
+       at once). The fold flaps and grab corners are added by playIntro(). Decorative (aria-hidden); scripts/core/intro.js
+       owns the gate (is-intro / is-ready, Skip, Escape, 6s startup failsafe) and the peel; the look is styles/loader.css. -->
   <div class="intro" data-intro>
     <div class="intro__front" data-intro-front>
     <div class="intro__sheet" aria-hidden="true"></div>
@@ -2057,6 +2055,8 @@
 
   <dialog class="lightbox" data-lightbox-dialog data-lenis-prevent aria-labelledby="lightbox-title">
     <div class="lightbox__shell">
+      <span class="tape tape--tl dialog__tape dialog__tape--tl" aria-hidden="true"></span>
+      <span class="tape tape--tr dialog__tape dialog__tape--tr" aria-hidden="true"></span>
       <header class="lightbox__head">
         <p class="lightbox__count label" data-lightbox-count>1 / 7</p>
         <p class="lightbox__keys label" aria-hidden="true">← / → to navigate · Esc to close</p>
@@ -2078,6 +2078,8 @@
 
   <dialog class="message" data-message data-lenis-prevent aria-labelledby="msgTitle">
     <div class="message__panel">
+      <span class="tape tape--tl dialog__tape dialog__tape--tl" aria-hidden="true"></span>
+      <span class="tape tape--tr dialog__tape dialog__tape--tr" aria-hidden="true"></span>
       <span class="message__progress" aria-hidden="true"></span>
       <header class="message__head">
         <div class="message__heading">
@@ -2109,7 +2111,7 @@
           <p class="field__error" id="fMsg-err" data-field-error="message" aria-live="polite"></p>
         </div>
         <div class="message__actions">
-          <button type="submit" class="btn btn--primary message__submit" data-message-submit><span class="btn__mark" aria-hidden="true"></span><span data-submit-label>Send</span></button>
+          <button type="submit" class="btn btn--primary stk stk--label stk--cobalt message__submit" data-message-submit><span data-submit-label>Send</span></button>
           <p class="message__direct label">Or email mcleinjeionza06@gmail.com</p>
         </div>
         <p class="message__status" data-message-status role="status" aria-live="polite"></p>
@@ -2119,6 +2121,8 @@
 
   <dialog class="video" data-video data-lenis-prevent aria-labelledby="videoTitle">
     <div class="video__shell">
+      <span class="tape tape--tl dialog__tape dialog__tape--tl" aria-hidden="true"></span>
+      <span class="tape tape--tr dialog__tape dialog__tape--tr" aria-hidden="true"></span>
       <header class="video__head">
         <div class="video__heading">
           <h2 class="video__title" id="videoTitle" data-video-title-el>SERVIO</h2>
@@ -2137,6 +2141,6 @@
     </div>
   </dialog>
 
-  <div class="toast" data-toast role="status" aria-live="polite"><span class="toast__mark" aria-hidden="true"></span><span class="toast__text" data-toast-text></span></div>
+  <div class="toast" data-toast role="status" aria-live="polite"><span class="toast__text" data-toast-text></span></div>
 </body>
 </html>
