@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Database cylinder doodle sticker</title>
+  <defs>
+    <path id="db-sil" d="M24 31 A36 12.5 0 0 1 96 31 L96 89 A36 12.5 0 0 1 24 89 Z"/>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#db-sil"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#db-sil"/>
+  </g>
+  <!-- Bottom tier (sky) -->
+  <path d="M24 70 L24 89 A36 12.5 0 0 0 96 89 L96 70 Z" fill="#DDE5FF" stroke="#0E1A4F" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Middle tier (paper) -->
+  <path d="M24 51 L24 70 A36 12.5 0 0 0 96 70 L96 51 Z" fill="#F7F8FA" stroke="#0E1A4F" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Top tier (cobalt) -->
+  <path d="M24 31 L24 51 A36 12.5 0 0 0 96 51 L96 31 Z" fill="#2448D8" stroke="#0E1A4F" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Top cap -->
+  <ellipse cx="60" cy="31" rx="36" ry="12.5" fill="#DDE5FF" stroke="#0E1A4F" stroke-width="3.5"/>
+  <ellipse cx="60" cy="31" rx="22" ry="6" fill="none" stroke="#2448D8" stroke-width="2.4"/>
+  <!-- Hand-drawn right-side hatch lines -->
+  <path d="M84 44 V52 M88 43 V51 M84 63 V71 M88 62 V70 M84 82 V90 M88 81 V89" fill="none" stroke="#0E1A4F" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Tiny rectangular orange accent dash (not a dot) -->
+  <rect x="33" y="45" width="12" height="4.5" rx="1.5" fill="#FF4F00" stroke="#0E1A4F" stroke-width="1.8"/>
+</svg>

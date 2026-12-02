@@ -1,12 +1,12 @@
 /**
- * motion.js: the one shared motion setup for the whole site (GSAP + ScrollTrigger + Lenis).
+ * motion.js: the one shared motion setup for the whole site (GSAP + ScrollTrigger + SplitText + Lenis).
  *
  * Design-agnostic: it only reads data hooks and CSS custom properties, and only writes state classes.
  * Never throws; every public function is safe to call before init, twice, or with missing hooks.
  *
  * WHAT INIT DOES (initMotion(), idempotent)
  *   - registers ScrollTrigger and SplitText once (re-exported below so every module shares one gsap instance:
- *     `import { gsap, ScrollTrigger } from './motion.js'`)
+ *     `import { gsap, ScrollTrigger, SplitText } from './motion.js'`)
  *   - Lenis smoothing is OFF (SMOOTH_WHEEL = false, owner 2026-11-25: the lerp made wheel/trackpad scrolling feel
  *     like it was being slowed down). Every visitor gets native scroll; the Lenis path below stays as a lazy dynamic
  *     import for a quick revert. When enabled it starts only on fine pointers with motion allowed.
@@ -14,7 +14,7 @@
  *     gsap.ticker.add(raf), lagSmoothing(0)); lagSmoothing is restored when Lenis is torn down
  *   - follows live changes: reduced-motion toggled in the OS, pointer type changing (devtools device mode,
  *     2-in-1) => Lenis is created or destroyed on the spot
- *   - calls refresh() after fonts, window load, and every late <img>/<video> metadata load
+ *   - calls refresh() after fonts, intro gate (intro:done / whenIntroDone()), window load, and every late <img>/<video> load
  *
  * HOOKS READ
  *   :root --header-h          fixed header height (any length: px, rem, calc, clamp). scrollTo() subtracts it.
@@ -35,8 +35,9 @@
  *   motion:refresh  detail { }                                     after ScrollTrigger.refresh() ran
  *
  * API
- *   initMotion(options?)               -> { gsap, ScrollTrigger, lenis }   options: { lerp = 0.1 }
+ *   initMotion(options?)               -> { gsap, ScrollTrigger, SplitText, lenis }   options: { lerp = 0.1 }
  *   reducedMotion()                    -> boolean (live)
+ *   isFinePointer()                    -> boolean (live `(hover: hover) and (pointer: fine)`)
  *   onMotionPreferenceChange(cb)       cb(reduced:boolean); returns an unsubscribe function
  *   isSmoothScroll(), getLenis()       -> boolean / Lenis | null
  *   scrollTo(target, opts?)            target: number (absolute px) | Element | selector | "#id".
@@ -46,9 +47,13 @@
  *                                      motion is reduced. Does nothing (returns false) while scroll is locked.
  *   refresh(opts?)                     debounced (~100ms) lenis.resize() + ScrollTrigger.refresh(); { now: true }
  *                                      runs immediately. Call after anything that changes page height.
- *   lockScroll(key) / unlockScroll(key)  keyed (idempotent per key) lock, re-exported from lock.js, which owns the
- *                                      registry, body.is-locked, html.is-scroll-locked and scroll:lock/unlock.
- *                                      motion.js supplies the Lenis stop/start policy. Menus, dialogs, intro use it.
+ *   tilt(el, opts?)                    pointer 3D tilt on fine pointers only (max 6 deg, eased, resets on leave).
+ *                                      opts: { max = 6, perspective = 900, scale = 1, duration = 0.32,
+ *                                      resetDuration = 0.48, ease = 'power2.out' }. Returns destroy().
+ *   magnetic(el, opts?)                magnetic pointer pull for buttons on fine pointers only (eased, resets on leave).
+ *                                      opts: { strength = 0.28, max = 10, duration = 0.28, resetDuration = 0.45,
+ *                                      ease = 'power3.out', resetEase = 'back.out(1.4)' }. Returns destroy().
+ *   lockScroll(key) / unlockScroll(key)  keyed (idempotent per key) lock, re-exported from lock.js
  *   isScrollLocked()                   true while any key is held
  *   headerHeight()                     resolved --header-h in px
  *   gsap, ScrollTrigger, SplitText      re-exports
@@ -58,6 +63,7 @@ import { gsap } from '../../vendor/gsap/index.js';
 import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
 import { SplitText } from '../../vendor/gsap/SplitText.js';
 import { lockScroll, unlockScroll, isScrollLocked, applyScrollLock, setLockHandler } from './lock.js';
+import { whenIntroDone } from './intro.js';
 
 export { lockScroll, unlockScroll, isScrollLocked };
 export { gsap, ScrollTrigger, SplitText };
@@ -70,7 +76,14 @@ let lenis = null;
 let tick = null;
 let lerp = 0.1;
 let probe = null;
+let cachedHeaderH = -1;
 let refreshTimer = 0;
+let hasRefreshedOnce = false;
+let lastRefreshH = 0;
+let lastRefreshW = 0;
+let lastRefreshVH = 0;
+let lastPinCount = 0;
+let pendingForce = false;
 const prefListeners = new Set();
 
 /* ---------- preference ---------- */
@@ -80,12 +93,28 @@ export function reducedMotion() {
   return !!(m && m.matches);
 }
 
+/* CALM (owner round 5, 2026-12-02: "minimize the animations, it's too much"). Decorative motion is off: scroll
+   slap-ins, staged section entrances (About, Activity, Stack, Contact, footer wordmark), idle corner lifts, the
+   hero scroll drift, count-ups and pointer tilt/magnet effects. Those elements appear in place, exactly as with
+   reduced motion. Still animated: the intro, the hero's one entrance, the small heading/block fades (reveal.js,
+   journey.js, proof.js) and everything the visitor drives (toss, Work ribbon, lanyard, peels, dialogs).
+   Set to false to bring the decorative motion back. */
+export const CALM = true;
+/** true when decorative (non-essential) motion should not play */
+export function calmMotion() { return CALM || reducedMotion(); }
+
+export function isFinePointer() {
+  const m = mq('(hover: hover) and (pointer: fine)');
+  return !!(m && m.matches);
+}
+
 let prefWatching = false;
 function watchPreference() {
   if (prefWatching) return;
   prefWatching = true;
   const reduce = mq('(prefers-reduced-motion: reduce)');
   const pointer = mq('(pointer: fine)');
+  const hoverPointer = mq('(hover: hover) and (pointer: fine)');
   const onReduce = () => {
     const r = reducedMotion();
     syncMode();
@@ -93,6 +122,7 @@ function watchPreference() {
   };
   try { reduce?.addEventListener('change', onReduce); } catch {}
   try { pointer?.addEventListener('change', () => syncMode()); } catch {}
+  try { hoverPointer?.addEventListener('change', () => syncMode()); } catch {}
 }
 
 export function onMotionPreferenceChange(cb) {
@@ -191,6 +221,7 @@ setLockHandler((on) => {
 
 export function headerHeight() {
   try {
+    if (cachedHeaderH >= 0) return cachedHeaderH;
     if (!probe) {
       if (!document.body) return 0;
       probe = document.createElement('div');
@@ -198,7 +229,8 @@ export function headerHeight() {
       probe.style.cssText = 'position:absolute;left:0;top:0;width:0;height:var(--header-h,0px);visibility:hidden;pointer-events:none;';
       document.body.append(probe);
     }
-    return probe.offsetHeight || 0;
+    cachedHeaderH = probe.offsetHeight || 0;
+    return cachedHeaderH;
   } catch { return 0; }
 }
 
@@ -238,18 +270,337 @@ export function scrollTo(target, { offset = 0, immediate = false, duration, onCo
 
 /* ---------- refresh ---------- */
 
-function doRefresh() {
+function countPins() {
+  try {
+    const all = ScrollTrigger.getAll();
+    let n = 0;
+    for (let i = 0; i < all.length; i++) if (all[i].pin) n += 1;
+    return n;
+  } catch { return 0; }
+}
+
+function doRefresh(force = false) {
   refreshTimer = 0;
+  const mustRun = force || pendingForce;
+  pendingForce = false;
+  const h = root.scrollHeight;
+  const w = window.innerWidth;
+  const vh = window.innerHeight;
+  const pins = countPins();
+  if (
+    !mustRun &&
+    hasRefreshedOnce &&
+    Math.abs(h - lastRefreshH) <= 2 &&
+    w === lastRefreshW &&
+    vh === lastRefreshVH &&
+    pins === lastPinCount
+  ) {
+    return;
+  }
+  hasRefreshedOnce = true;
+  cachedHeaderH = -1;
   try { lenis?.resize(); } catch {}
   try { ScrollTrigger.refresh(); } catch {}
+  lastRefreshH = root.scrollHeight;
+  lastRefreshW = window.innerWidth;
+  lastRefreshVH = window.innerHeight;
+  lastPinCount = countPins();
   document.dispatchEvent(new CustomEvent('motion:refresh'));
 }
 
-export function refresh({ now = false } = {}) {
+export function refresh({ now = false, force = false } = {}) {
   try {
+    if (force) pendingForce = true;
     clearTimeout(refreshTimer);
-    if (now) doRefresh(); else refreshTimer = setTimeout(doRefresh, 100);
+    if (now) doRefresh(force);
+    else refreshTimer = setTimeout(() => doRefresh(false), 220);
   } catch {}
+}
+
+/* ---------- shared pointer helpers ---------- */
+
+/**
+ * Pointer 3D tilt on fine pointers only (max 6 deg, eased, resets on leave).
+ * Safe on elements that already carry section-managed transforms: never calls clearProps:'transform'.
+ * Returns an idempotent destroy() function.
+ */
+export function tilt(el, {
+  max = 6,
+  perspective = 900,
+  scale = 1,
+  duration = 0.32,
+  resetDuration = 0.48,
+  ease = 'power2.out',
+} = {}) {
+  const noop = () => {};
+  if (!(el instanceof Element)) return noop;
+
+  try {
+    const maxDeg = Math.min(6, Math.max(0, Number.isFinite(Number(max)) ? Number(max) : 6));
+    const targetScale = Number.isFinite(Number(scale)) && Number(scale) > 0 ? Number(scale) : 1;
+    const canTilt = () => !reducedMotion() && isFinePointer();
+
+    let active = false;
+    let destroyed = false;
+    let rect = null;
+    let perspectiveReady = false;
+    let qx = null;
+    let qy = null;
+
+    const ensurePerspective = () => {
+      if (perspectiveReady) return;
+      perspectiveReady = true;
+      try {
+        const parent = el.parentElement;
+        const parentPersp = parent ? getComputedStyle(parent).perspective : 'none';
+        if (!parentPersp || parentPersp === 'none') {
+          gsap.set(el, { transformPerspective: perspective });
+        }
+      } catch {}
+    };
+
+    const ensureQuickTo = () => {
+      if (!qx) qx = gsap.quickTo(el, 'rotationX', { duration, ease });
+      if (!qy) qy = gsap.quickTo(el, 'rotationY', { duration, ease });
+    };
+
+    const bindActiveWin = () => {
+      window.addEventListener('blur', onLeave);
+      window.addEventListener('scroll', invalidateRect, { passive: true });
+      window.addEventListener('resize', invalidateRect, { passive: true });
+    };
+    const unbindActiveWin = () => {
+      window.removeEventListener('blur', onLeave);
+      window.removeEventListener('scroll', invalidateRect);
+      window.removeEventListener('resize', invalidateRect);
+    };
+
+    const reset = (immediate = false) => {
+      active = false;
+      rect = null;
+      qx = null;
+      qy = null;
+      unbindActiveWin();
+      try {
+        if (immediate) {
+          gsap.killTweensOf(el, 'rotationX,rotationY,scale');
+          const vars = { rotationX: 0, rotationY: 0 };
+          if (targetScale !== 1) vars.scale = 1;
+          gsap.set(el, vars);
+          el.style.willChange = '';
+          return;
+        }
+        const vars = {
+          rotationX: 0,
+          rotationY: 0,
+          duration: resetDuration,
+          ease: 'power3.out',
+          overwrite: 'auto',
+          onComplete: () => { if (!active) el.style.willChange = ''; },
+        };
+        if (targetScale !== 1) vars.scale = 1;
+        gsap.to(el, vars);
+      } catch {}
+    };
+
+    const onEnter = (e) => {
+      if (destroyed || !canTilt() || e.pointerType === 'touch') return;
+      active = true;
+      rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) { active = false; rect = null; return; }
+      ensurePerspective();
+      ensureQuickTo();
+      bindActiveWin();
+      el.style.willChange = 'transform';
+      if (targetScale !== 1) {
+        gsap.to(el, { scale: targetScale, duration, ease, overwrite: 'auto' });
+      }
+    };
+
+    const onMove = (e) => {
+      if (destroyed || !active || !canTilt() || e.pointerType === 'touch') return;
+      if (!rect) rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      ensureQuickTo();
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+      qx(-ny * maxDeg);
+      qy(nx * maxDeg);
+    };
+
+    const onLeave = () => { if (active) reset(false); };
+    const invalidateRect = () => { if (active) rect = null; };
+
+    el.addEventListener('pointerenter', onEnter);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
+    el.addEventListener('pointercancel', onLeave);
+
+    const unsubPref = onMotionPreferenceChange((isReduced) => {
+      if (isReduced) reset(true);
+    });
+    const fineMQ = mq('(hover: hover) and (pointer: fine)');
+    const onFineChange = () => { if (!canTilt()) reset(true); };
+    try { fineMQ?.addEventListener('change', onFineChange); } catch {}
+
+    return () => {
+      if (destroyed) return;
+      destroyed = true;
+      el.removeEventListener('pointerenter', onEnter);
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
+      el.removeEventListener('pointercancel', onLeave);
+      unbindActiveWin();
+      unsubPref();
+      try { fineMQ?.removeEventListener('change', onFineChange); } catch {}
+      reset(true);
+    };
+  } catch {
+    return noop;
+  }
+}
+
+/**
+ * Magnetic pointer attraction for buttons/CTAs on fine pointers only (eased, resets on leave).
+ * Clears inline x/y transform props once settled so CSS :active press feedback continues to work.
+ * Returns an idempotent destroy() function.
+ */
+export function magnetic(el, {
+  strength = 0.28,
+  max = 10,
+  duration = 0.28,
+  resetDuration = 0.45,
+  ease = 'power3.out',
+  resetEase = 'back.out(1.4)',
+} = {}) {
+  const noop = () => {};
+  if (!(el instanceof Element)) return noop;
+
+  try {
+    const pull = Number.isFinite(Number(strength)) ? Number(strength) : 0.28;
+    const maxPx = Math.max(0, Number.isFinite(Number(max)) ? Number(max) : 10);
+    const canMagnet = () => !reducedMotion() && isFinePointer();
+
+    let active = false;
+    let destroyed = false;
+    let baseCx = 0;
+    let baseCy = 0;
+    let hasBase = false;
+    let qx = null;
+    let qy = null;
+
+    const measureBase = () => {
+      const r = el.getBoundingClientRect();
+      if (!r.width && !r.height) { hasBase = false; return; }
+      const curX = Number(gsap.getProperty(el, 'x')) || 0;
+      const curY = Number(gsap.getProperty(el, 'y')) || 0;
+      baseCx = r.left + r.width / 2 - curX;
+      baseCy = r.top + r.height / 2 - curY;
+      hasBase = true;
+    };
+
+    const ensureQuickTo = () => {
+      if (!qx) qx = gsap.quickTo(el, 'x', { duration, ease });
+      if (!qy) qy = gsap.quickTo(el, 'y', { duration, ease });
+    };
+
+    const bindActiveWin = () => {
+      window.addEventListener('blur', onLeave);
+      window.addEventListener('scroll', invalidateBase, { passive: true });
+      window.addEventListener('resize', invalidateBase, { passive: true });
+    };
+    const unbindActiveWin = () => {
+      window.removeEventListener('blur', onLeave);
+      window.removeEventListener('scroll', invalidateBase);
+      window.removeEventListener('resize', invalidateBase);
+    };
+
+    const reset = (immediate = false) => {
+      active = false;
+      hasBase = false;
+      qx = null;
+      qy = null;
+      unbindActiveWin();
+      try {
+        if (immediate) {
+          gsap.killTweensOf(el, 'x,y');
+          gsap.set(el, { clearProps: 'x,y,transform' });
+          el.style.willChange = '';
+          return;
+        }
+        gsap.to(el, {
+          x: 0,
+          y: 0,
+          duration: resetDuration,
+          ease: resetEase,
+          overwrite: 'auto',
+          onComplete: () => {
+            if (!active) {
+              el.style.willChange = '';
+              gsap.set(el, { clearProps: 'x,y,transform' });
+            }
+          },
+        });
+      } catch {}
+    };
+
+    const onEnter = (e) => {
+      if (destroyed || !canMagnet() || e.pointerType === 'touch') return;
+      active = true;
+      measureBase();
+      if (!hasBase) { active = false; return; }
+      ensureQuickTo();
+      bindActiveWin();
+      el.style.willChange = 'transform';
+    };
+
+    const onMove = (e) => {
+      if (destroyed || !active || !canMagnet() || e.pointerType === 'touch') return;
+      if (!hasBase) measureBase();
+      if (!hasBase) return;
+      ensureQuickTo();
+      let dx = (e.clientX - baseCx) * pull;
+      let dy = (e.clientY - baseCy) * pull;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxPx && dist > 0) {
+        const s = maxPx / dist;
+        dx *= s;
+        dy *= s;
+      }
+      qx(dx);
+      qy(dy);
+    };
+
+    const onLeave = () => { if (active) reset(false); };
+    const invalidateBase = () => { if (active) hasBase = false; };
+
+    el.addEventListener('pointerenter', onEnter);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
+    el.addEventListener('pointercancel', onLeave);
+
+    const unsubPref = onMotionPreferenceChange((isReduced) => {
+      if (isReduced) reset(true);
+    });
+    const fineMQ = mq('(hover: hover) and (pointer: fine)');
+    const onFineChange = () => { if (!canMagnet()) reset(true); };
+    try { fineMQ?.addEventListener('change', onFineChange); } catch {}
+
+    return () => {
+      if (destroyed) return;
+      destroyed = true;
+      el.removeEventListener('pointerenter', onEnter);
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
+      el.removeEventListener('pointercancel', onLeave);
+      unbindActiveWin();
+      unsubPref();
+      try { fineMQ?.removeEventListener('change', onFineChange); } catch {}
+      reset(true);
+    };
+  } catch {
+    return noop;
+  }
 }
 
 /* ---------- init ---------- */
@@ -265,12 +616,26 @@ export function initMotion(options = {}) {
       syncMode();
 
       try { document.fonts?.ready?.then(() => refresh()); } catch {}
+      try { whenIntroDone().then(() => refresh()); } catch {}
       if (document.readyState === 'complete') refresh(); else addEventListener('load', () => refresh(), { once: true });
-      // load / loadedmetadata do not bubble: capture them to catch every late image and video.
-      const late = (e) => { if (e.target instanceof HTMLImageElement || e.target instanceof HTMLVideoElement) refresh(); };
+      // Invalidate cached header height on viewport resize (debounced inside ScrollTrigger/callers).
+      let rzTimer = 0;
+      window.addEventListener('resize', () => {
+        cachedHeaderH = -1;
+        clearTimeout(rzTimer);
+        rzTimer = setTimeout(() => refresh(), 180);
+      }, { passive: true });
+      // load / loadedmetadata do not bubble: capture them for late media, skipping hidden dialogs;
+      // doRefresh() itself skips ScrollTrigger.refresh() unless page height actually changed.
+      const late = (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLImageElement || t instanceof HTMLVideoElement)) return;
+        if (t.closest?.('dialog:not([open])')) return;
+        refresh();
+      };
       document.addEventListener('load', late, true);
       document.addEventListener('loadedmetadata', late, true);
     }
   } catch {}
-  return { gsap, ScrollTrigger, lenis };
+  return { gsap, ScrollTrigger, SplitText, lenis };
 }

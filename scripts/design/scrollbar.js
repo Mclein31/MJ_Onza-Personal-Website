@@ -1,5 +1,5 @@
 /*
- * scrollbar.js: custom page scrollbar rail (Instrument redesign v5). Owner: S2 scrollbar.
+ * scrollbar.js: custom page scrollbar rail (redesign v6 "Grain": one theme, embossed track). Owner: foundation & theme.
  * Must never throw; no-op on touch / coarse pointers and when hooks are absent.
  */
 import { getLenis, scrollTo, isScrollLocked } from '../core/motion.js';
@@ -28,13 +28,11 @@ export function init() {
     initialized = true;
 
     const fineMQ = matchMedia('(pointer: fine)');
-    const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 
     let mounted = false;
     let railEl = null;
     let trackEl = null;
     let thumbEl = null;
-    let aboutEl = null;
     let ticks = [];
     let activeId = 'top';
 
@@ -46,8 +44,6 @@ export function init() {
     let thumbH = 28;
     let maxThumbY = 0;
     let currentThumbY = 0;
-    let aboutTop = 0;
-    let aboutBottom = 0;
     let lastHeightPx = '';
 
     let dragging = false;
@@ -61,13 +57,6 @@ export function init() {
     let lenisUnsub = null;
     let ro = null;
     let cleanups = [];
-
-    const isDark = () => {
-      const theme = root.getAttribute('data-theme');
-      if (theme === 'dark') return true;
-      if (theme === 'light') return false;
-      return !!darkMQ.matches;
-    };
 
     function updateActiveTick(id) {
       activeId = id || 'top';
@@ -83,11 +72,6 @@ export function init() {
       const progress = maxScroll > 0 ? clamp(scrollPos / maxScroll, 0, 1) : 0;
       currentThumbY = progress * maxThumbY;
       thumbEl.style.transform = `translate3d(0, ${currentThumbY.toFixed(2)}px, 0)`;
-
-      const dark = isDark();
-      const thumbMidDocY = scrollPos + trackTop + currentThumbY + thumbH / 2;
-      const onInk = !dark && aboutBottom > aboutTop && thumbMidDocY >= aboutTop && thumbMidDocY <= aboutBottom;
-      thumbEl.classList.toggle('is-on-ink', onInk);
     }
 
     function measure() {
@@ -123,15 +107,6 @@ export function init() {
         item.secTop = secTop;
         item.tickY = tickY;
         item.tickEl.style.transform = `translate3d(0, ${tickY.toFixed(1)}px, 0)`;
-      }
-
-      if (aboutEl) {
-        const ar = aboutEl.getBoundingClientRect();
-        aboutTop = ar.top + sy;
-        aboutBottom = ar.bottom + sy;
-      } else {
-        aboutTop = 0;
-        aboutBottom = 0;
       }
 
       render(sy);
@@ -208,7 +183,6 @@ export function init() {
       if (!available.length) return;
 
       mounted = true;
-      aboutEl = document.getElementById('about');
 
       railEl = document.createElement('div');
       railEl.className = 'sbar';
@@ -313,7 +287,6 @@ export function init() {
       add(document, 'motion:refresh', scheduleMeasure);
       add(document, 'activity:ready', scheduleMeasure);
       add(document, 'intro:done', scheduleMeasure);
-      add(document, 'theme:change', () => render(window.scrollY));
       add(document, 'scroll:lock', () => endDrag());
       add(document, 'scroll:unlock', scheduleMeasure);
       add(document, 'nav:change', (e) => updateActiveTick(e.detail?.id || 'top'));
@@ -353,7 +326,6 @@ export function init() {
       railEl = null;
       trackEl = null;
       thumbEl = null;
-      aboutEl = null;
       ticks = [];
       lastHeightPx = '';
     }
@@ -364,7 +336,6 @@ export function init() {
     };
 
     try { fineMQ.addEventListener('change', syncMount); } catch {}
-    try { darkMQ.addEventListener('change', () => { if (mounted) render(window.scrollY); }); } catch {}
 
     syncMount();
   } catch {}

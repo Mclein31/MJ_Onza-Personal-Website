@@ -1,6 +1,6 @@
-/* scrollbar: custom page scrollbar and inner scroll areas (Instrument redesign v5). Owner: S2 scrollbar. */
+/* scrollbar: custom page scrollbar and inner scroll areas (redesign v6 "Grain"). Owner: foundation & theme. */
 
-/* ---------- 1. Touch & Inner Scroll Areas (native styled to match Instrument) ---------- */
+/* ---------- 1. Touch & Inner Scroll Areas (thin native bars: --rule thumbs, --muted on hover) ---------- */
 html {
   scrollbar-width: thin;
   scrollbar-color: var(--rule) transparent;
@@ -21,7 +21,7 @@ html::-webkit-scrollbar-thumb {
 }
 
 html::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-3);
+  background: var(--muted);
 }
 
 html::-webkit-scrollbar-corner {
@@ -74,7 +74,7 @@ textarea::-webkit-scrollbar-thumb {
 dialog::-webkit-scrollbar-thumb:hover,
 [data-lenis-prevent]::-webkit-scrollbar-thumb:hover,
 textarea::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-3);
+  background: var(--muted);
 }
 
 .activity__scroll::-webkit-scrollbar-corner,
@@ -93,7 +93,7 @@ textarea::-webkit-scrollbar-corner {
   dialog:hover,
   [data-lenis-prevent]:hover,
   textarea:hover {
-    scrollbar-color: var(--ink-3) transparent;
+    scrollbar-color: var(--muted) transparent;
   }
 }
 
@@ -120,7 +120,7 @@ textarea::-webkit-scrollbar-corner {
     right: 0;
     bottom: 14px;
     width: 22px;
-    z-index: 90;
+    z-index: var(--z-scrollbar);
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
@@ -157,13 +157,16 @@ textarea::-webkit-scrollbar-corner {
     cursor: pointer;
   }
 
+  /* the track: a 4px recessed groove pressed into the sheet (well shadow + light lip), like the hairline grid */
   .sbar__line {
     position: absolute;
     top: 0;
     bottom: 0;
-    right: 7px;
-    width: 1px;
-    background: var(--rule);
+    right: 6px;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--bg-3);
+    box-shadow: var(--shadow-well);
     pointer-events: none;
     z-index: 1;
   }
@@ -183,7 +186,7 @@ textarea::-webkit-scrollbar-corner {
   .sbar__tick {
     position: absolute;
     top: 0;
-    right: 8px;
+    right: 10px;
     width: 14px;
     height: 18px;
     margin-top: -9px;
@@ -205,19 +208,18 @@ textarea::-webkit-scrollbar-corner {
   }
 
   .sbar__tick.is-active .sbar__tick-mark {
-    background: var(--orange);
+    background: var(--cobalt);
   }
 
   .sbar__tick-label {
     position: absolute;
     top: 50%;
     right: 16px;
-    padding: 4px 7px;
-    border-radius: var(--r);
-    background: var(--plate);
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--bg-2);
     color: var(--ink);
-    border: 1px solid var(--rule);
-    box-shadow: 0 2px 8px rgb(17 18 20 / 0.08);
+    box-shadow: var(--shadow-1);
     font-family: var(--mono);
     font-size: 0.6875rem;
     font-weight: 400;
@@ -232,19 +234,9 @@ textarea::-webkit-scrollbar-corner {
     transition: opacity 130ms var(--ease-out), transform 130ms var(--ease-out);
   }
 
-  :root[data-theme='dark'] .sbar__tick-label {
-    box-shadow: 0 2px 10px rgb(0 0 0 / 0.36);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) .sbar__tick-label {
-      box-shadow: 0 2px 10px rgb(0 0 0 / 0.36);
-    }
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .sbar__tick:hover .sbar__tick-mark {
-      background: var(--orange);
+      background: var(--cobalt);
       transform: scaleX(1.65);
     }
 
@@ -269,35 +261,32 @@ textarea::-webkit-scrollbar-corner {
     cursor: grabbing;
   }
 
+  /* the thumb: an ink bar riding in the groove (3px), widening to 6px cobalt on hover and drag */
   .sbar__thumb-bar {
     position: absolute;
     top: 0;
     bottom: 0;
-    right: 6px;
+    right: 5px;
     width: 6px;
-    border-radius: var(--r);
+    border-radius: 3px;
     background: var(--ink);
-    transform-origin: right center;
+    box-shadow: 0 1px 3px rgb(15 16 18 / .25);
+    transform-origin: 50% 50%;
     transform: scaleX(0.5);
     transition: transform 160ms var(--ease-out), background-color 160ms ease-out;
     pointer-events: none;
   }
 
-  /* Light-mode contrast over the full-bleed dark #about ink field */
-  .sbar__thumb.is-on-ink .sbar__thumb-bar {
-    background: var(--on-ink);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .sbar__thumb:hover .sbar__thumb-bar {
       transform: scaleX(1);
-      background: var(--orange);
+      background: var(--cobalt);
     }
   }
 
   .sbar.is-dragging .sbar__thumb-bar {
     transform: scaleX(1);
-    background: var(--orange);
+    background: var(--cobalt);
   }
 }
 

@@ -1,9 +1,10 @@
 # Internal files that must not be served by the site (Vercel otherwise publishes every file in the repo).
-# prototypes/ is left in until the owner decides whether it ships.
+# prototypes/ (design explorations) and test-results/ (Playwright output) never ship.
 /.brain
 /.vscode
 /.playwright-mcp
 /PersonalPortfolio
+/prototypes
 /tests
 /test-results
 /playwright-report

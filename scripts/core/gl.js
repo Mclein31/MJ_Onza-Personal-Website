@@ -43,13 +43,17 @@
  *   canUseWebGL(opts?)-> boolean               glSupport(opts).ok
  *   clampDpr(max = 1.5, phoneMax = 1) -> number   min(devicePixelRatio, max); phoneMax on coarse-pointer screens
  *   reportFallback(root, reason) / clearFallback(root)
- *   createGLLoop({ canvas, render, resize, root, target, margin = '0px', maxFps = 0, onFallback, onRestore })
+ *   createGLLoop({ canvas, render, resize, root, target, margin = '0px', maxFps = 0, onFallback, onRestore, onSlow, slowMs = 26 })
  *     -> { start(), stop(), destroy(), renderOnce(), state() }
  *     state() -> { started, running, visible, tabVisible, contextLost, fallback: string|null, frames }
  *     The loop runs only while started && visible (IntersectionObserver on `target`, default canvas) &&
  *     tab visible && no context loss && motion not reduced. It never uses a timer when asleep.
  *     render(timeSeconds, deltaSeconds) is clamped to dt <= 0.1; resize(w, h, dpr) fires from a ResizeObserver on
  *     `target` (and once on start).
+ *     onSlow(level) is a quality governor (v6): once the smoothed frame time sits above `slowMs` for about half a
+ *     second of visible frames it fires with level 1, and again with level 2 after the next slow stretch (never more
+ *     than twice). The call-site lowers its DPR or point count. A sleeping loop resets the meter, so a tab switch
+ *     or a scroll back into view is never mistaken for a slow GPU.
  */
 
 const mq = (q) => { try { return matchMedia(q); } catch { return null; } };
@@ -127,11 +131,12 @@ export function clearFallback(root) {
 
 /* ---------- render loop ---------- */
 
-export function createGLLoop({ canvas, render, resize, root, target, margin = '0px', maxFps = 0, onFallback, onRestore } = {}) {
+export function createGLLoop({ canvas, render, resize, root, target, margin = '0px', maxFps = 0, onFallback, onRestore, onSlow, slowMs = 26 } = {}) {
   const host = root || canvas?.parentElement || null;
   const watch = target || canvas;
   const s = { started: false, visible: false, tabVisible: document.visibilityState !== 'hidden', contextLost: false, destroyed: false, fallback: null, frames: 0, ready: false };
   let raf = 0, last = 0, t0 = 0, acc = 0, running = false;
+  let ema = 0, slowRun = 0, slowLevel = 0, warm = 0;   // frame-time governor (onSlow)
   let io = null, ro = null, resizeRaf = 0;
   const minDelta = maxFps > 0 ? 1000 / maxFps : 0;
   const noop = { start() {}, stop() {}, destroy() {}, renderOnce() {}, state: () => ({ ...s, running: false }) };
@@ -155,6 +160,14 @@ export function createGLLoop({ canvas, render, resize, root, target, margin = '0
     last = now;
     acc += dt;
     drawOnce(acc, dt);
+    if (onSlow && slowLevel < 2 && ++warm > 45) {      // skip the first frames after a (re)start: shader warm-up, layout
+      ema = ema ? ema + (dt * 1000 - ema) * 0.1 : dt * 1000;
+      slowRun = ema > slowMs ? slowRun + 1 : 0;
+      if (slowRun > 30) {
+        slowLevel += 1; slowRun = 0; warm = 0; ema = 0;
+        try { onSlow(slowLevel); } catch {}
+      }
+    }
   };
 
   function drawOnce(t, dt) {
@@ -179,6 +192,7 @@ export function createGLLoop({ canvas, render, resize, root, target, margin = '0
     if (want && !running) {
       running = true;
       last = performance.now();
+      ema = 0; slowRun = 0; warm = 0;
       host?.classList.remove('is-gl-paused');
       if (s.ready) emit(host, 'gl:resume');
       raf = requestAnimationFrame(frame);

@@ -1,14 +1,14 @@
 /**
  * main.js: the single entry module of the site. `<script type="module" src="/scripts/main.js">`.
  *
- * It only wires the behaviour modules in scripts/core/ together. It draws nothing and exports nothing: the design
- * layer talks to the page through hooks, state classes and events (each module's header comment lists them).
+ * It wires the behaviour modules in scripts/core/ and the design layer in scripts/design/ together.
+ * It draws nothing and exports nothing: the design layer talks to the page through hooks, state classes and events.
  *
  * INIT ORDER (every step is isolated in try/catch: one failure is logged and never stops the next step)
  *    1 theme       initTheme()       flash-free bootstrap is inline in <head>; this syncs toggles + theme-color
- *    2 intro       initIntro()       decides whether the loader plays; owns is-intro / is-ready and the failsafe
- *    3 motion      initMotion()      GSAP + ScrollTrigger + Lenis (dynamic import: a missing vendor file cannot
- *                                    take the other modules down with it)
+ *    2 intro       initIntro()       starts the intro gate (non-blocking so motion/nav/reveal boot in parallel)
+ *    3 motion      initMotion()      GSAP + ScrollTrigger + SplitText (dynamic import: a missing vendor file
+ *                                    cannot take the other modules down with it)
  *    4 nav         initNav()         scroll-spy, header hide/show, phone menu, anchor routing (needs motion)
  *    5 toast       initToast()       live region; showToast() works for every later module
  *    6 page        initPage()        [data-year], [data-copy]
@@ -18,25 +18,21 @@
  *   10 contact     initContact()     message dialog + FormSubmit
  *   11 stats       initStats()       visits and likes
  *   12 activity    initActivity()    GitHub calendar (+ mini grid)
+ *   13+ design     designSteps       eager design areas (reveal, hero, contact, scrollbar), followed by lazy
+ *                                    below-the-fold design areas via observeDesignAreas()
  *
- * After the steps, motion.refresh() runs once fonts, window load and the first batch of images have settled (and
- * again after the GitHub calendar renders and the intro ends, the two things that change page height or reveal
- * content late). motion.js also refreshes by itself on every late <img> / <video> load.
+ * After the steps, motion.refresh() runs once fonts, window load and the first batch of images have settled,
+ * when the intro gate resolves (whenIntroDone() / intro:done), after the GitHub calendar renders, and when lazy
+ * section modules finish loading. motion.js also refreshes by itself on every late <img> / <video> load.
  *
  * THE ONE EVENT THE DESIGN MAY RELY ON
- *   "site:ready"  on document, once, after all 12 steps ran (not after the network settled).
+ *   "site:ready"  on document, once, after all core + eager design steps ran (not after the network settled).
  *                 detail { ok: string[], failed: string[], ms: number }  (names are the step names above)
  *                 Also sets html[data-site-ready="true"] so late listeners can check synchronously.
- *   Module events (intro:done, theme:change, nav:change, gallery:change, viewer:*, video:*, activity:ready,
- *   message:*, stats:update, motion:refresh, scroll:lock/unlock ...) are documented in their own files.
- *
- * NOTE FOR A DESIGN LOADER: intro:start is dispatched synchronously inside step 2. Register the listener at import
- * time of a module this file imports (static imports run before this body), or check introState() === 'playing'.
- * To add design code, import it below the core imports and call it from `designSteps`.
  */
 
 import { initTheme } from './core/theme.js';
-import { initIntro } from './core/intro.js';
+import { initIntro, whenIntroDone } from './core/intro.js';
 import { initToast } from './core/toast.js';
 import { initPage } from './core/page.js';
 import { initGalleries } from './core/gallery.js';
@@ -45,6 +41,7 @@ import { initVideo } from './core/video.js';
 import { initContact } from './core/contact.js';
 import { initStats } from './core/stats.js';
 import { initActivity } from './core/activity.js';
+import { designSteps, observeDesignAreas } from './design/index.js';
 
 const t0 = performance.now();
 const ok = [];
@@ -62,15 +59,12 @@ async function step(name, fn) {
   }
 }
 
-/** Design-layer steps, appended after the core steps (empty in the skeleton). */
-import { designSteps } from './design/index.js';
-
 async function boot() {
-  // Start fetching the GSAP/Lenis bundle now, in parallel with steps 1-2.
+  // Start fetching the GSAP bundle now, in parallel with steps 1-2.
   const motionImport = import('./core/motion.js').catch((err) => { console.warn('[site] motion.js not available:', err); return null; });
 
   await step('theme', () => initTheme());
-  await step('intro', () => initIntro());
+  await step('intro', () => { initIntro(); });
   await step('motion', async () => {
     motion = await motionImport;
     if (!motion) throw new Error('motion.js did not load');
@@ -89,7 +83,16 @@ async function boot() {
   await step('contact', () => initContact());
   await step('stats', () => initStats());
   await step('activity', () => initActivity());
+  await step('stickers', () => import('./design/stickers.js').then((m) => m.init()));
   for (const [name, fn] of designSteps) await step(name, fn);
+  await step('material', () => import('./design/material.js').then((m) => m.init()));
+  await step('proof', () => import('./design/proof.js').then((m) => m.init()));
+
+  observeDesignAreas({
+    onLoaded: () => {
+      try { motion && motion.refresh(); } catch {}
+    },
+  });
 
   settle();
 
@@ -110,6 +113,7 @@ function settle() {
     img.addEventListener('error', r, { once: true });
   })));
   Promise.all([loaded, fonts, images]).then(refresh, refresh);
+  try { whenIntroDone().then(refresh); } catch {}
   document.addEventListener('activity:ready', refresh);
   document.addEventListener('intro:done', refresh);
 }

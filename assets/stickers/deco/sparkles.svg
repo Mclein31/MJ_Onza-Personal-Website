@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Sparkle cluster sticker</title>
+  <defs>
+    <g id="spark-sil">
+      <path d="M52 17 Q54 44 81 47 Q54 50 52 77 Q50 50 23 47 Q50 44 52 17 Z"/>
+      <path d="M84 59 Q85 73 99 75 Q85 77 84 91 Q83 77 69 75 Q83 73 84 59 Z"/>
+      <path d="M35 74 Q36 84 46 86 Q36 88 35 98 Q34 88 24 86 Q34 84 35 74 Z"/>
+      <path d="M85 21 Q86 28 93 29 Q86 30 85 37 Q84 30 77 29 Q84 28 85 21 Z"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#spark-sil"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#spark-sil"/>
+  </g>
+  <!-- Large cobalt sparkle -->
+  <path d="M52 17 Q54 44 81 47 Q54 50 52 77 Q50 50 23 47 Q50 44 52 17 Z" fill="#2448D8" stroke="#0E1A4F" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M52 36 Q53 46 63 47 Q53 48 52 58 Q51 48 41 47 Q51 46 52 36 Z" fill="#F7F8FA"/>
+  <!-- Medium navy sparkle -->
+  <path d="M84 59 Q85 73 99 75 Q85 77 84 91 Q83 77 69 75 Q83 73 84 59 Z" fill="#0E1A4F" stroke="#0E1A4F" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Small sky sparkle -->
+  <path d="M35 74 Q36 84 46 86 Q36 88 35 98 Q34 88 24 86 Q34 84 35 74 Z" fill="#DDE5FF" stroke="#0E1A4F" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Tiny orange 4-point micro-star accent -->
+  <path d="M85 21 Q86 28 93 29 Q86 30 85 37 Q84 30 77 29 Q84 28 85 21 Z" fill="#FF4F00" stroke="#0E1A4F" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

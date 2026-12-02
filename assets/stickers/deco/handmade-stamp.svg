@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Made by hand stamp sticker</title>
+  <defs>
+    <g id="stamp-sil">
+      <circle cx="60" cy="60" r="41"/>
+      <rect x="13" y="47" width="94" height="26" rx="5"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#stamp-sil"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#stamp-sil"/>
+  </g>
+  <circle cx="60" cy="60" r="41" fill="#F7F8FA" stroke="#0E1A4F" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="34" fill="#DDE5FF" stroke="#2448D8" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round"/>
+  <!-- Top tiny stars + bottom hand-drawn diamond emblem -->
+  <path d="M46 37 L48 41 L52 42 L48 43 L46 47 L44 43 L40 42 L44 41 Z" fill="#2448D8"/>
+  <path d="M60 32 L62.5 37 L67.5 38 L62.5 39 L60 44 L57.5 39 L52.5 38 L57.5 37 Z" fill="#0E1A4F"/>
+  <path d="M74 37 L76 41 L80 42 L76 43 L74 47 L72 43 L68 42 L72 41 Z" fill="#2448D8"/>
+  <path d="M60 79 L66 85 L60 91 L54 85 Z" fill="#2448D8" stroke="#0E1A4F" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Center banner -->
+  <rect x="14" y="48" width="92" height="24" rx="4.5" fill="#2448D8" stroke="#0E1A4F" stroke-width="3.4"/>
+  <!-- Vector path lettering: BY HAND -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- B -->
+    <path d="M23 54 V66 M23 54 H28.5 Q31 54 31 57 Q31 60 28.5 60 H23 M28.5 60 Q31.5 60 31.5 63 Q31.5 66 28.5 66 H23"/>
+    <!-- Y -->
+    <path d="M36.5 54 L40 60 L43.5 54 M40 60 V66"/>
+    <!-- H -->
+    <path d="M51 54 V66 M58 54 V66 M51 60 H58"/>
+    <!-- A -->
+    <path d="M63 66 L66.5 54 L70 66 M64.2 62 H68.8"/>
+    <!-- N -->
+    <path d="M75 66 V54 L82 66 V54"/>
+    <!-- D -->
+    <path d="M87.5 54 V66 H91.5 Q96 66 96 60 Q96 54 91.5 54 Z"/>
+  </g>
+</svg>

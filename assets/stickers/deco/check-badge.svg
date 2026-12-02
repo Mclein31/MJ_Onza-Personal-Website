@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Checkmark badge sticker</title>
+  <defs>
+    <path id="seal-sil" d="M60 16 Q67 21 75 19 Q79 26 87 27 Q88 35 95 39 Q93 47 99 54 Q94 60 99 66 Q93 73 95 81 Q88 85 87 93 Q79 94 75 101 Q67 99 60 104 Q53 99 45 101 Q41 94 33 93 Q32 85 25 81 Q27 73 21 66 Q26 60 21 54 Q27 47 25 39 Q32 35 33 27 Q41 26 45 19 Q53 21 60 16 Z"/>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#seal-sil"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#seal-sil"/>
+  </g>
+  <use href="#seal-sil" fill="#2448D8" stroke="#0E1A4F" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="60" cy="60" r="29" fill="none" stroke="#DDE5FF" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <!-- Bold checkmark with navy outline -->
+  <path d="M42 61 L54 73 L79 47" fill="none" stroke="#0E1A4F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 61 L54 73 L79 47" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

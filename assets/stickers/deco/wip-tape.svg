@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 76" width="164" height="76" role="img">
+  <title>WIP caution tape sticker</title>
+  <defs>
+    <path id="wip-sil" d="M16 17 L148 17 L144 26 L149 34 L144 43 L149 51 L147 59 L16 59 L19 50 L14 42 L20 33 L15 25 Z"/>
+    <clipPath id="wip-clip">
+      <use href="#wip-sil"/>
+    </clipPath>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#wip-sil"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#wip-sil"/>
+  </g>
+  <!-- Tape strip base -->
+  <use href="#wip-sil" fill="#DDE5FF"/>
+  <!-- Diagonal hazard stripes clipped inside tape -->
+  <g clip-path="url(#wip-clip)">
+    <path d="M8 62 L24 14 H35 L19 62 Z" fill="#2448D8"/>
+    <path d="M27 62 L43 14 H54 L38 62 Z" fill="#0E1A4F"/>
+    <path d="M111 62 L127 14 H138 L122 62 Z" fill="#0E1A4F"/>
+    <path d="M130 62 L146 14 H157 L141 62 Z" fill="#2448D8"/>
+  </g>
+  <use href="#wip-sil" fill="none" stroke="#0E1A4F" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- Center plaque -->
+  <rect x="49" y="21" width="66" height="34" rx="4" fill="#F7F8FA" stroke="#0E1A4F" stroke-width="3.2"/>
+  <!-- Vector path lettering: WIP -->
+  <g fill="none" stroke="#0E1A4F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- W -->
+    <path d="M58 29 L61.5 47 L66 34 L70.5 47 L74 29"/>
+    <!-- I -->
+    <path d="M82 29 V47"/>
+    <!-- P -->
+    <path d="M91 47 V29 H98 Q103 29 103 34 Q103 39 98 39 H91"/>
+  </g>
+</svg>

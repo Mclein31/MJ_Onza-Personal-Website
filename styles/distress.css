@@ -1,0 +1,267 @@
+/* distress.css: worn-print texture system for display and sticker text (redesign v7 "Sticker", owner round 3).
+   Owner: brand wordmark role. Linked right after styles/stickers.css.
+
+   WHAT IT DOES
+     Static CSS masks (mask-image + small self-hosted tiles in /assets/texture/distress/) take ink away so display
+     lettering reads like a print or vinyl sticker that has lived on a laptop lid: faded ink, fine scratches, chipped
+     pieces, a lifted corner. Nothing animates: the masks are painted once (no filters, no per-frame work), so it is safe
+     on every letter. Each effect removes at most about a quarter of the ink in any area (fade.png never drops below
+     73% alpha; scratches and chips are hairlines and crumbs), so cobalt on white stays at 3.6:1 or better and navy far
+     above: WCAG large-text contrast still holds.
+
+   CLASSES (combine freely; vary them letter to letter)
+     .tx-fade      faded, uneven ink: soft rub streaks plus a light peppering of pinholes          (fade.png)
+     .tx-scratch   fine scratches and scuffs, mostly in one rub direction                         (scratch.svg)
+     .tx-chip      missing pieces: small jagged chips and crumbs; at an edge they read as chipped  (chip.svg)
+     .tx-peel      a lifted, peeled corner: the corner is cut away along a fold and its matte white back is drawn
+                   folded over the face (uses ::before). Top-right by default; .tx-peel--tl / --bl / --br move it.
+     .tx-worn      fade + scratch + chip together (the most worn letter of a word; use on one or two letters only)
+
+   TWO WAYS TO USE IT
+     1. Plain display text (section titles, labels): put the classes on the text element. The ink is masked, so the
+        paper behind shows through the wear.
+          <h2 class="tx-fade tx-scratch">Stack</h2>
+     2. Die-cut sticker letters (a white cut edge around coloured ink, e.g. the MCLEIN wordmark or the hero name): add
+        .tx-ink and data-ch with the same character. The element itself then draws the WHITE silhouette (its text and
+        its own text-shadow / die-cut ring), and ::after draws the coloured ink on top of it (colour --tx-ink-color).
+        Fade, scratch and chip wear only the ink, so the white vinyl shows through like a real worn sticker;
+        .tx-peel cuts the whole sticker (vinyl and ink) and folds its corner.
+          <span class="tx-ink tx-fade tx-peel" data-ch="N" style="--tx-ink-color: var(--cobalt)">N</span>
+        .tx-ink uses ::after; .tx-peel uses ::before. Do not put them on an element whose pseudo-elements are taken.
+
+   TUNABLES (custom properties, set on the element or a parent)
+     --tx-x, --tx-y        offset of the wear pattern (lengths, default 0). Give every letter its own pair so no two
+                           letters wear the same way.
+     --tx-scale            multiplies every tile size (default 1). Tiles are sized in em with a pixel floor, so the
+                           pattern scales with the letter and a scaled-up copy of a word wears the same way.
+     --tx-ink-color        ink colour for .tx-ink (default: navy).
+     --tx-peel             size of the peeled corner, unitless em (default .2 = a .2em fold). JS may change it (the
+                           footer N does, while it is dragged): it only repaints that one element.
+     --tx-peel-ox / -oy    where the corner of the visible shape sits inside the element's box, from the peeled corner
+                           (default 0em). Die-cut letters set these to the corner of their white edge.
+     Masks clip to the element's border box: keep any die-cut ring or shadow you want to keep inside the box (padding,
+     with an equal negative margin if the layout must not move). The .brandmark letters in nav.css show the recipe.
+
+   Forced colours and print drop all wear. */
+
+:root {
+  --tx-fade-img: url('/assets/texture/distress/fade.png');
+  --tx-scratch-img: url('/assets/texture/distress/scratch.svg');
+  --tx-chip-img: url('/assets/texture/distress/chip.svg');
+  --tx-solid: linear-gradient(#000 0 0);
+}
+
+/* nested wear never inherits from a worn parent (the ::after ink layer still does: pseudo-elements are not `*`) */
+:where(.tx-fade, .tx-scratch, .tx-chip, .tx-worn, .tx-peel, .tx-ink) * {
+  --tx-f: initial; --tx-s: initial; --tx-c: initial; --tx-pm: initial;
+}
+
+/* each class switches on one wear layer */
+.tx-fade    { --tx-f: var(--tx-fade-img); }
+.tx-scratch { --tx-s: var(--tx-scratch-img); }
+.tx-chip    { --tx-c: var(--tx-chip-img); }
+.tx-worn    { --tx-f: var(--tx-fade-img); --tx-s: var(--tx-scratch-img); --tx-c: var(--tx-chip-img); }
+
+/* ---- the wear stack: on plain text the element itself, on sticker letters only the ink layer ------------------------
+   Layers, top to bottom: peel cut, chips, scratches, fade. An unused layer is a solid (no-op) gradient. They are
+   intersected, so every layer can only take ink away. */
+:is(.tx-fade, .tx-scratch, .tx-chip, .tx-worn, .tx-peel):not(.tx-ink),
+.tx-ink::after {
+  --tx-k: var(--tx-scale, 1);
+  -webkit-mask-image: var(--tx-pm, var(--tx-solid)), var(--tx-c, var(--tx-solid)), var(--tx-s, var(--tx-solid)), var(--tx-f, var(--tx-solid));
+          mask-image: var(--tx-pm, var(--tx-solid)), var(--tx-c, var(--tx-solid)), var(--tx-s, var(--tx-solid)), var(--tx-f, var(--tx-solid));
+  -webkit-mask-size: 100% 100%, max(2.3em * var(--tx-k), 64px) auto, max(2.6em * var(--tx-k), 110px) auto, max(4.2em * var(--tx-k), 120px) auto;
+          mask-size: 100% 100%, max(2.3em * var(--tx-k), 64px) auto, max(2.6em * var(--tx-k), 110px) auto, max(4.2em * var(--tx-k), 120px) auto;
+  -webkit-mask-position:
+    0 0,
+    calc(var(--tx-x, 0em) * -1.3 + .41em) calc(var(--tx-y, 0em) * .7 + .17em),
+    calc(var(--tx-y, 0em) * 1.6 + .9em) calc(var(--tx-x, 0em) * -.8 + .33em),
+    var(--tx-x, 0em) var(--tx-y, 0em);
+          mask-position:
+    0 0,
+    calc(var(--tx-x, 0em) * -1.3 + .41em) calc(var(--tx-y, 0em) * .7 + .17em),
+    calc(var(--tx-y, 0em) * 1.6 + .9em) calc(var(--tx-x, 0em) * -.8 + .33em),
+    var(--tx-x, 0em) var(--tx-y, 0em);
+  -webkit-mask-repeat: no-repeat, repeat, repeat, repeat;
+          mask-repeat: no-repeat, repeat, repeat, repeat;
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+}
+
+/* ---- sticker letters: white silhouette below, worn ink above ------------------------------------------------------- */
+:where(.tx-ink, .tx-peel) { position: relative; }    /* zero specificity: a section's own position wins */
+.tx-ink { color: var(--tx-die, #FFFFFF); }          /* the white silhouette: set the ink colour with --tx-ink-color, not color */
+.tx-ink::after {
+  content: attr(data-ch);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: inherit;
+  color: var(--tx-ink-color, var(--navy, #0E1A4F));
+  text-shadow: none;
+  pointer-events: none;
+  --tx-pm: initial;                 /* the peel cut belongs to the whole sticker (below), not to the ink */
+}
+.tx-ink.tx-peel {
+  -webkit-mask-image: var(--tx-pm);
+          mask-image: var(--tx-pm);
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+
+/* ---- peeled corner ------------------------------------------------------------------------------------------------
+   The fold is a 45 degree line --tx-peel em in from the shape's corner. The mask cuts the corner off along it, and
+   ::before is that cut piece reflected over the fold: the sticker's matte white back, darkest at the fold, throwing a
+   small shadow on the face. ::before is a 1em box scaled by --tx-peel, so resizing the peel is a scale, not a layout. */
+.tx-peel {
+  --tx-peel: .2;
+  --tx-peel-ox: 0em;
+  --tx-peel-oy: 0em;
+  --tx-peel-ang: 225deg;
+  --tx-peel-d: calc((var(--tx-peel-ox) + var(--tx-peel-oy) + var(--tx-peel) * 1em) * .70711);
+  --tx-pm: linear-gradient(var(--tx-peel-ang), transparent var(--tx-peel-d), #000 calc(var(--tx-peel-d) + .6px));
+}
+.tx-peel::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: var(--tx-peel-oy);
+  right: var(--tx-peel-ox);
+  width: 1em;
+  height: 1em;
+  transform-origin: 100% 0;
+  scale: var(--tx-peel);
+  /* the back of the vinyl: bright at the curled tip, greyer toward the fold, nothing past the fold */
+  background: linear-gradient(to top right, #FFFFFF 0%, #F2F4F8 24%, #D3D9E5 46%, #C3CBDB 49.6%, transparent 50.4%);
+  border-bottom-left-radius: calc(.09em / var(--tx-peel));
+  filter: drop-shadow(calc(-.012em / var(--tx-peel)) calc(.03em / var(--tx-peel)) calc(.026em / var(--tx-peel)) rgb(14 26 79 / .34));
+  pointer-events: none;
+}
+.tx-peel--tl { --tx-peel-ang: 135deg; }
+.tx-peel--tl::before {
+  right: auto; left: var(--tx-peel-ox);
+  transform-origin: 0 0;
+  background: linear-gradient(to top left, #FFFFFF 0%, #F2F4F8 24%, #D3D9E5 46%, #C3CBDB 49.6%, transparent 50.4%);
+  border-radius: 0 0 calc(.09em / var(--tx-peel)) 0;
+  filter: drop-shadow(calc(.012em / var(--tx-peel)) calc(.03em / var(--tx-peel)) calc(.026em / var(--tx-peel)) rgb(14 26 79 / .34));
+}
+.tx-peel--br { --tx-peel-ang: 315deg; }
+.tx-peel--br::before {
+  top: auto; bottom: var(--tx-peel-oy);
+  transform-origin: 100% 100%;
+  background: linear-gradient(to bottom right, #FFFFFF 0%, #F2F4F8 24%, #D3D9E5 46%, #C3CBDB 49.6%, transparent 50.4%);
+  border-radius: calc(.09em / var(--tx-peel)) 0 0 0;
+  filter: drop-shadow(calc(-.012em / var(--tx-peel)) calc(-.02em / var(--tx-peel)) calc(.026em / var(--tx-peel)) rgb(14 26 79 / .3));
+}
+.tx-peel--bl { --tx-peel-ang: 45deg; }
+.tx-peel--bl::before {
+  top: auto; bottom: var(--tx-peel-oy);
+  right: auto; left: var(--tx-peel-ox);
+  transform-origin: 0 100%;
+  background: linear-gradient(to bottom left, #FFFFFF 0%, #F2F4F8 24%, #D3D9E5 46%, #C3CBDB 49.6%, transparent 50.4%);
+  border-radius: 0 calc(.09em / var(--tx-peel)) 0 0;
+  filter: drop-shadow(calc(.012em / var(--tx-peel)) calc(-.02em / var(--tx-peel)) calc(.026em / var(--tx-peel)) rgb(14 26 79 / .3));
+}
+
+/* ---- readability first -------------------------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  :is(.tx-fade, .tx-scratch, .tx-chip, .tx-worn, .tx-peel),
+  .tx-ink::after { -webkit-mask: none; mask: none; }
+  .tx-peel::before { content: none; }
+}
+@media print {
+  :is(.tx-fade, .tx-scratch, .tx-chip, .tx-worn, .tx-peel),
+  .tx-ink::after { -webkit-mask: none; mask: none; }
+  .tx-peel::before { content: none; }
+}
+
+/* ==== per-letter sticker MATERIALS (owner round 4: every letter of the name is a different real sticker) ===============
+   Static, painted once: the coloured ink of a .tx-ink letter is a texture plate (assets/texture/letters/*.webp, 320 to
+   448 px, cobalt and navy versions) clipped to the glyph with background-clip:text. The plates already carry their own
+   wear (rips and scuffs are baked in as white), and the white vinyl underneath shows through them like paper through a
+   tear. No filters, no animation, no per-frame work.
+   Use on the same element as .tx-ink (and data-ch), plus a tone class:
+     <span class="tx-ink mat-torn mat-navy" data-ch="C">C</span>
+     .mat-paper    standard matte paper sticker, fine grain only
+     .mat-torn     torn up: ragged rips with the white paper showing through
+     .mat-scuffed  scuffed-up old sticker: rubbed-off patches, scratches
+     .mat-fold     folded / peeled corner showing the white back (add .tx-peel; paper face)
+     .mat-grunge   weathered street-sign sticker: speckle, dirt, scribbles, chipped edge
+     .mat-patch    embroidered patch: thread texture and a stitched satin border
+   Tone: .mat-cobalt (#2448D8 family) or .mat-navy (#0E1A4F family).
+   --tx-x / --tx-y move the plate (so no two letters show the same part); --mat-sz sets the tile size (default 1.5em). */
+:root {
+  --mat-paper-cobalt:   url('/assets/texture/letters/paper-cobalt.webp');
+  --mat-paper-navy:     url('/assets/texture/letters/paper-navy.webp');
+  --mat-torn-cobalt:    url('/assets/texture/letters/torn-cobalt.webp');
+  --mat-torn-navy:      url('/assets/texture/letters/torn-navy.webp');
+  --mat-scuffed-cobalt: url('/assets/texture/letters/scuffed-cobalt.webp');
+  --mat-scuffed-navy:   url('/assets/texture/letters/scuffed-navy.webp');
+  --mat-grunge-cobalt:  url('/assets/texture/letters/grunge-cobalt.webp');
+  --mat-grunge-navy:    url('/assets/texture/letters/grunge-navy.webp');
+  --mat-patch-cobalt:   url('/assets/texture/letters/patch-cobalt.webp');
+  --mat-patch-navy:     url('/assets/texture/letters/patch-navy.webp');
+  --mat-thread:         url('/assets/texture/letters/patch-stitch-mask.webp');
+}
+.mat-cobalt { --tx-ink-color: var(--cobalt, #2448D8); }
+.mat-navy   { --tx-ink-color: var(--navy, #0E1A4F); }
+.mat-paper.mat-cobalt, .mat-fold.mat-cobalt { --mat-img: var(--mat-paper-cobalt); }
+.mat-paper.mat-navy,   .mat-fold.mat-navy   { --mat-img: var(--mat-paper-navy); }
+.mat-torn.mat-cobalt    { --mat-img: var(--mat-torn-cobalt); }
+.mat-torn.mat-navy      { --mat-img: var(--mat-torn-navy); }
+.mat-scuffed.mat-cobalt { --mat-img: var(--mat-scuffed-cobalt); }
+.mat-scuffed.mat-navy   { --mat-img: var(--mat-scuffed-navy); }
+.mat-grunge.mat-cobalt  { --mat-img: var(--mat-grunge-cobalt); }
+.mat-grunge.mat-navy    { --mat-img: var(--mat-grunge-navy); }
+.mat-patch.mat-cobalt   { --mat-img: var(--mat-patch-cobalt); }
+.mat-patch.mat-navy     { --mat-img: var(--mat-patch-navy); }
+
+.tx-ink:is(.mat-paper, .mat-torn, .mat-scuffed, .mat-fold, .mat-grunge, .mat-patch)::after {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-color: var(--tx-ink-color);      /* shown while the plate loads */
+  background-image: var(--mat-img);
+  background-repeat: repeat;
+  background-size: max(var(--mat-sz, 1.5em), 96px) auto;
+  background-position: var(--tx-x, 0em) var(--tx-y, 0em);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-mask: none;
+          mask: none;                          /* the plate carries the wear; no extra mask layers to paint */
+}
+/* patch: a stitched satin border. ::before strokes the glyph in thread (white, with the thread texture) between the
+   ink and the die-cut edge. The embroidery plate itself is a diagonal satin weave. */
+.tx-ink.mat-patch::before {
+  content: attr(data-ch);
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: inherit;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  -webkit-text-stroke: .075em #fff;
+  background: var(--mat-thread) 0 0 / max(1.1em, 80px) auto, #EEF1F8;
+  -webkit-background-clip: text;
+          background-clip: text;
+  pointer-events: none;
+}
+/* fold: the corner is lifted by .tx-peel (matte white back, shadow); fold letters just need the peel a bit larger */
+.mat-fold.tx-peel { --tx-peel: .24; }
+
+@media (forced-colors: active), print {
+  .tx-ink:is(.mat-paper, .mat-torn, .mat-scuffed, .mat-fold, .mat-grunge, .mat-patch)::after {
+    background-image: none; background-color: transparent; color: CanvasText; -webkit-text-fill-color: CanvasText;
+  }
+  .tx-ink.mat-patch::before { content: none; }
+}
+
+/* ---- the draggable N peel (scripts/core/peel.js: preloader, hero, footer) ---- */
+.is-peel-handle { scale: var(--peel-lift, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .is-peel-handle { cursor: grab; }
+  :is(.is-peel-handle, .is-peel-host).is-peeling { cursor: grabbing; }
+}

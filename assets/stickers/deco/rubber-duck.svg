@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Rubber duck sticker</title>
+  <defs>
+    <path id="duck-sil" d="M25 63 Q25 89 56 91 Q87 91 93 74 Q98 60 88 55 Q79 51 74 55 Q76 47 72 39 Q68 25 53 25 Q39 25 36 39 L22 43 Q19 46 23 50 L36 52 Q36 57 39 59 Q29 58 25 63 Z"/>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#duck-sil"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#duck-sil"/>
+  </g>
+  <!-- Beak (tiny matte orange accent) -->
+  <path d="M38 40 L21 43 Q17 45.5 22 49.5 L38 51.5 Z" fill="#FF4F00" stroke="#0E1A4F" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Body + head -->
+  <path d="M25 63 Q26 90 57 91 Q87 91 93 74 Q98 60 87 55 Q78 51 72 56 Q74 47 71 39 Q67 25 53 25 Q39 25 36 39 Q35 51 41 58 Q30 57 25 63 Z" fill="#F7F8FA" stroke="#0E1A4F" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Belly tint -->
+  <path d="M31 74 Q42 86 67 86 Q82 86 88 74 Q74 80 54 80 Q39 80 31 74 Z" fill="#DDE5FF"/>
+  <!-- Cobalt wing -->
+  <path d="M49 62 Q67 57 77 67 Q71 80 53 77 Q45 73 49 62 Z" fill="#2448D8" stroke="#0E1A4F" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M55 68 Q64 66 70 70" fill="none" stroke="#DDE5FF" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Eye -->
+  <circle cx="48" cy="38" r="4" fill="#0E1A4F"/>
+  <circle cx="47" cy="36.8" r="1.2" fill="#FFFFFF"/>
+  <!-- Water ripple line under duck -->
+  <path d="M30 97 Q46 93 60 97 Q74 101 89 96" fill="none" stroke="#2448D8" stroke-width="3" stroke-linecap="round"/>
+</svg>

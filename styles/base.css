@@ -1,12 +1,22 @@
-/* Instrument base (from prototypes/direction-a). Owner: W1 foundation. */
-/* Reset, grid, type roles, buttons, browser surfaces, reveal system */
+/* Sticker base (redesign v7). Owner: sticker system + theme + header. */
+/* Reset, paper (ground mottle + fine grain), surfaces, grid, type roles, sticker buttons, browser surfaces, reveal
+   system. Matte everywhere: no sheen, no bevels, no brushed metal. Orange appears nowhere in this file (it is for the
+   dots of the name only). One theme only: there are no [data-theme] or prefers-color-scheme: dark rules anywhere. */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  /* Paper: a barely visible large-scale mottle on the ground (studio light from the top left). Each blob fades out
+     before its tile edge, so the 1400x1800 repeat is seamless; it scrolls with the page (painted once). */
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(25% 20% at 25% 20%, rgb(255 255 255 / .34), transparent),
+    radial-gradient(22% 15% at 72% 15%, rgb(255 255 255 / .24), transparent),
+    radial-gradient(28% 30% at 70% 62%, rgb(14 26 79 / .03), transparent),
+    radial-gradient(22% 22% at 22% 76%, rgb(14 26 79 / .025), transparent);
+  background-size: 1400px 1800px;
+  color: var(--navy);
   font-family: var(--sans);
   font-size: var(--t-body);
   font-weight: 400;
@@ -18,6 +28,26 @@ body {
   text-rendering: optimizeLegibility;
 }
 img, video, canvas, svg { display: block; max-width: 100%; }
+
+/* ---- Paper grain: one static tile over the whole viewport (above the page, header, menu and loader; native
+   <dialog>s sit above it in the top layer). The tile is black with alpha, so plain alpha blending gives the look of
+   `mix-blend-mode: multiply` without forcing a blend group over the page. Low and fine (--grain-opacity). */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: var(--grain-size) var(--grain-size);
+  opacity: var(--grain-opacity);
+  /* the dial (--grain-level) is stepped once per section by material.js; the eased 600 ms change is this opacity
+     transition (compositor-driven), never a per-frame script */
+  transition: opacity 600ms var(--ease-in-out);
+}
+@media print {
+  body::after { display: none; }
+}
 h1, h2, h3, p, dl, dd, figure, ol, ul { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -25,10 +55,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22e
 table { border-collapse: collapse; }
 
 /* Browser surfaces */
-::selection { background: var(--orange); color: #111214; }
+::selection { background: var(--sky); color: var(--navy); }
 :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: var(--r); }
-html { scrollbar-color: var(--ink-3) var(--bg); }
-input, textarea { caret-color: var(--orange); }
+input, textarea { caret-color: var(--cobalt); }
 
 /* Grid */
 .wrap { padding-inline: var(--m); }
@@ -56,14 +85,14 @@ input, textarea { caret-color: var(--orange); }
   font-size: var(--t-h2);
   font-weight: 600;
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--track-display);
   text-wrap: balance;
 }
 .h3 {
   font-size: var(--t-h3);
   font-weight: 600;
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--track-display);
 }
 .lede {
   font-size: var(--t-lede);
@@ -75,6 +104,34 @@ input, textarea { caret-color: var(--orange); }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---- Surfaces: raised paper carries its own, lighter grain and one soft real shadow (matte: no sheen) ----------
+   .surface   raised --paper-2 sheet with its own grain (offset from the page grain, so a card reads as its own sheet)
+   .card      .surface + --radius-card + --shadow-1; .card--lift deepens to --shadow-2 on hover (fine pointers);
+              .card.is-active / .card.is-lifted hold --shadow-2 (JS-driven states, e.g. the ribbon's front card)
+   .well      recessed --paper-3 track or field: pressed in, with a light lip
+   The grain strength on surfaces is --grain-opacity-card: a --paper-2 wash of (1 - that) over the tile. */
+.surface, .card {
+  --surface-wash: color-mix(in srgb, var(--paper-2) calc((1 - var(--grain-opacity-card)) * 100%), transparent);
+  background-color: var(--paper-2);
+  background-image: linear-gradient(var(--surface-wash), var(--surface-wash)), var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  background-position: 0 0, 61px 23px;
+}
+:where(.surface, .card) { position: relative; }
+.card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+}
+.card.is-active, .card.is-lifted { box-shadow: var(--shadow-2); }
+@media (hover: hover) and (pointer: fine) {
+  .card--lift:hover { box-shadow: var(--shadow-2); }
+}
+.well {
+  background-color: var(--bg-3);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-well);
 }
 
 /* Line masks for type that rises line by line */
@@ -93,7 +150,7 @@ input, textarea { caret-color: var(--orange); }
   column-gap: var(--g);
   padding-inline: var(--m);
   width: 100%;
-  max-width: 2400px;
+  max-width: var(--container);
   margin-inline: auto;
 }
 @media (max-width: 720px) {
@@ -111,28 +168,28 @@ input, textarea { caret-color: var(--orange); }
   font-variant-numeric: tabular-nums;
 }
 
-/* Hairline rules that draw in (pair with data-reveal="draw") */
-.rule { display: block; height: 1px; border: 0; margin: 0; background: var(--rule); transform-origin: 0 50%; }
+/* Hairline rules that draw in (pair with data-reveal="draw"); embossed: a 1px light line sits under the hairline */
+.rule { display: block; height: 1px; border: 0; margin: 0; background: var(--rule); box-shadow: 0 1px 0 var(--emboss-hi); transform-origin: 0 50%; }
 .rule--ink { background: var(--ink); }
 
-/* Section head: mono index label ("03 / Journey") in cols 1-3, the H2 in cols 4-12; stacked on phones.
-   Markup: <header class="section-head container"><p class="label">03 / Journey</p><h2>…</h2>
-           <p class="section-head__lede">optional</p></header>  (.container may also sit on a parent) */
+/* Section head: a small label sticker with the section name in cols 1-3, the H2 in cols 4-12; stacked on phones.
+   Markup: <header class="section-head container"><p class="section-head__eyebrow stk stk--sm stk--label" style="--r:-2deg">Journey</p>
+           <h2>…</h2><p class="section-head__lede">optional</p></header>  (.container may also sit on a parent) */
 .section-head {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--g);
   row-gap: 20px;
   align-items: start;
-  margin-bottom: clamp(40px, 5.5vw, 88px);
+  margin-bottom: var(--head-gap);
 }
-.section-head > .label { grid-column: 1 / 4; padding-top: 0.6em; }
+.section-head > .section-head__eyebrow { grid-column: 1 / 4; }
 .section-head > :is(h2, .section-head__title) {
   grid-column: 4 / 13;
   font-size: var(--t-h2);
   font-weight: 600;
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--track-display);
   text-wrap: balance;
 }
 .section-head > .section-head__lede {
@@ -145,60 +202,51 @@ input, textarea { caret-color: var(--orange); }
   letter-spacing: -0.012em;
   text-wrap: pretty;
 }
-.section-head > .label::before {           /* small orange square: the instrument's index marker */
-  content: '';
-  display: inline-block;
-  width: 7px; height: 7px;
-  margin-right: 10px;
-  background: var(--orange);
-  border-radius: 1px;
-  vertical-align: 0.05em;
+/* the eyebrow is the shared small label sticker (.stk .stk--sm .stk--label from stickers.css: paper, white die-cut edge,
+   soft shadow); only its type and grid placement live here. No index numbers, no marker square, no dot. */
+.section-head__eyebrow {
+  justify-self: start;
+  align-self: start;
+  margin: 0.4em 0 0;
+  padding: .45em .8em;
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
 }
 @media (max-width: 720px) {
   .section-head { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14px; }
   .section-head > * { grid-column: 1 / -1 !important; }
-  .section-head > .label { padding-top: 0; }
+  .section-head > .section-head__eyebrow { margin-top: 0; }
 }
 
-/* Plate: the screenshot mount. A white (dark: raised) mat with four registration ticks just outside the corners.
-   It does not clip, so the ticks can sit outside; the media inside gets the radius. */
+/* Plate: the screenshot print. A white border around the media and one soft shadow, like a sticker print; tape
+   (.tape in stickers.css) can hold it. It does not clip, so tape can sit outside; the media inside gets the radius. */
 .plate {
   position: relative;
   display: block;
   background: var(--plate);
   padding: clamp(6px, 0.7vw, 12px);
-  border-radius: var(--r);
-  box-shadow: inset 0 0 0 1px var(--rule-2);
-}
-.plate::before {
-  content: '';
-  position: absolute;
-  inset: -9px;
-  pointer-events: none;
-  --t: var(--ink-3);
-  background:
-    linear-gradient(var(--t), var(--t)) left top / 9px 1px,
-    linear-gradient(var(--t), var(--t)) left top / 1px 9px,
-    linear-gradient(var(--t), var(--t)) right top / 9px 1px,
-    linear-gradient(var(--t), var(--t)) right top / 1px 9px,
-    linear-gradient(var(--t), var(--t)) left bottom / 9px 1px,
-    linear-gradient(var(--t), var(--t)) left bottom / 1px 9px,
-    linear-gradient(var(--t), var(--t)) right bottom / 9px 1px,
-    linear-gradient(var(--t), var(--t)) right bottom / 1px 9px;
-  background-repeat: no-repeat;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgb(14 26 79 / .06), 0 1px 0 1px rgb(14 26 79 / .04), 0 8px 18px -8px rgb(14 26 79 / .34);
 }
 .plate :is(img, video, picture, canvas) { width: 100%; height: auto; border-radius: 1px; }
-@media (max-width: 720px) {
-  .plate::before { inset: -6px; }
-}
 
-/* ---- Buttons: one hierarchy ------------------------------------------------
-   primary (one per section) > secondary (next to a primary) > ghost (tertiary link) ; icon ; seg (theme only).
-   Colours come from two local properties so a section on an ink field can flip them in one place:
-     .about { --btn-ink: var(--on-ink-fg); --btn-ground: var(--on-ink-bg); }                                  */
+/* ---- Buttons: one hierarchy, as stickers ------------------------------------------------------------------
+   primary (one per section) a cobalt label sticker > secondary a paper label sticker > ghost (tertiary link) text with
+   an underline ; icon a round paper sticker. The white die-cut edge is a box-shadow ring (no layout change), the
+   shadow is the sticker shadow; hover lifts it a little, press pushes it down. Matte: no gloss, no marker squares
+   (.btn__mark renders nothing in v7). Ghost colours come from --btn-ink, so a navy ground flips it in one place:
+     .x { --btn-ink: var(--on-ink); }                                                                              */
 .btn {
-  --btn-ink: var(--ink);
-  --btn-ground: var(--bg);
+  --btn-ink: var(--navy);
+  --btn-ground: var(--paper);
+  --btn-fill: transparent;
+  --btn-cut: 3px;
+  --btn-ring: 0 0 0 var(--btn-cut) #FFFFFF, 0 0 0 calc(var(--btn-cut) + 1px) rgb(14 26 79 / .07);
+  --btn-drop: 0 6px 14px -6px rgb(14 26 79 / .38);
+  --btn-drop-hi: 0 12px 22px -8px rgb(14 26 79 / .38);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -208,12 +256,12 @@ input, textarea { caret-color: var(--orange); }
   min-height: var(--btn-h);
   padding: 0 18px;
   border: 0;
-  border-radius: var(--r);
-  background: transparent;
+  border-radius: 6px;
+  background: var(--btn-fill);
   color: var(--btn-ink);
   font-family: var(--sans);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.005em;
   text-decoration: none;
@@ -224,31 +272,32 @@ input, textarea { caret-color: var(--orange); }
   touch-action: manipulation;
   transition:
     transform 100ms var(--ease-out),
+    translate 200ms var(--ease-out),
     background-color 160ms ease-out,
     color 160ms ease-out,
-    box-shadow 160ms ease-out,
     opacity 160ms ease-out;
 }
-.btn:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-.btn:active { transform: scale(0.98); }
+.btn:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 5px; }
+.btn:active { transform: scale(0.97); }
 .btn:disabled, .btn[aria-disabled='true'] { opacity: 0.4; pointer-events: none; }
 .btn svg { width: 16px; height: 16px; flex: none; }
+.btn__mark { display: none; }   /* v7: no marker squares or dots in buttons (owner rule) */
 
-/* Primary: ink fill, ground-coloured text, orange square marker on the left */
-.btn--primary { background: var(--btn-ink); color: var(--btn-ground); padding-left: 16px; }
-.btn__mark {
-  flex: none;
-  width: 8px; height: 8px;
-  background: var(--orange);
-  border-radius: 1px;
-  transition: transform 160ms var(--ease-out);
+/* Primary: a cobalt sticker with a white die-cut edge */
+.btn--primary {
+  --btn-fill: var(--cobalt);
+  color: #FFFFFF;
+  box-shadow: var(--btn-ring), var(--btn-drop);
+}
+/* Secondary: a paper sticker */
+.btn--secondary {
+  --btn-fill: var(--paper-2);
+  color: var(--navy);
+  box-shadow: var(--btn-ring), var(--btn-drop);
 }
 
-/* Secondary: 1px ink outline (inset shadow: no layout shift), transparent */
-.btn--secondary { box-shadow: inset 0 0 0 1px var(--btn-ink); }
-
-/* Ghost: text only, a hairline under the label that an ink line grows over on hover; trailing arrow */
-.btn--ghost { padding: 0 2px; gap: 8px; }
+/* Ghost: text only, a hairline under the label that a line in the text colour grows over on hover; trailing arrow */
+.btn--ghost { padding: 0 2px; gap: 8px; font-weight: 500; }
 .btn--ghost::before, .btn--ghost::after {
   content: '';
   position: absolute;
@@ -268,27 +317,28 @@ input, textarea { caret-color: var(--orange); }
   transition: transform 160ms var(--ease-out);
 }
 
-/* Icon: 44px square (40 with a fine pointer at >= 1024px), hairline border, 16px glyph */
+/* Icon: a round paper sticker, 44px (40 with a fine pointer at >= 1024px), 16px glyph */
 .btn--icon {
+  --btn-fill: var(--paper-2);
   width: var(--btn-h);
   padding: 0;
   gap: 0;
-  box-shadow: inset 0 0 0 1px var(--rule);
+  border-radius: 50%;
+  color: var(--navy);
+  box-shadow: var(--btn-ring), var(--btn-drop);
 }
 
 /* Small: nav only, and only where the pointer is fine (touch keeps 44px) */
 @media (min-width: 1024px) and (pointer: fine) {
   .btn--sm { height: 36px; min-height: 36px; padding: 0 14px; font-size: 0.875rem; }
-  .btn--sm.btn--primary { padding-left: 12px; }
   .btn--sm.btn--icon { width: 36px; padding: 0; }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn--primary:hover { background: color-mix(in srgb, var(--btn-ink) 84%, var(--btn-ground)); }
-  .btn--primary:hover .btn__mark { transform: rotate(45deg) scale(0.9); }
-  .btn--secondary:hover { background: color-mix(in srgb, var(--btn-ink) 7%, transparent); }
+  .btn:is(.btn--primary, .btn--secondary, .btn--icon):hover { translate: 0 -1px; box-shadow: var(--btn-ring), var(--btn-drop-hi); }
+  .btn--primary:hover { --btn-fill: #1E3FC6; }
+  .btn--secondary:hover, .btn--icon:hover { --btn-fill: var(--sky); }
   .btn--ghost:hover::after { transform: scaleX(1); }
-  .btn--icon:hover { box-shadow: inset 0 0 0 1px var(--btn-ink); }
   .btn:hover .btn__arrow { transform: translateX(3px); }
   .btn:is([target='_blank'], [rel~='external']):hover .btn__arrow,
   .btn:hover .btn__arrow--ext { transform: translate(2px, -2px); }
@@ -300,129 +350,90 @@ button:is([data-lightbox], [data-video-open]):not(.btn):active { transform: scal
 /* Touch: a short ghost label (e.g. "Work") still gets a 44px-wide target */
 @media (pointer: coarse) { .btn--ghost { min-width: 44px; } }
 
-/* Segmented control (theme Light/Dark only). Two forms:
-   1) a single toggle button: <button class="seg" data-theme-toggle><span class="seg__opt" data-seg="light">Light</span>
-      <span class="seg__opt" data-seg="dark">Dark</span></button> (the active half follows html[data-theme])
-   2) a group of buttons: <div class="seg" role="group"><button class="seg__opt" aria-pressed="true">…</button>…</div> */
-.seg {
-  display: inline-flex;
-  align-items: stretch;
-  gap: 2px;
-  height: var(--btn-h);
-  padding: 3px;
-  border-radius: var(--r);
-  box-shadow: inset 0 0 0 1px var(--rule);
-  font-family: var(--mono);
-  font-size: var(--t-mono);
-  letter-spacing: 0.02em;
-  color: var(--ink-3);
-  -webkit-tap-highlight-color: transparent;
-  transition: box-shadow 160ms ease-out, transform 100ms var(--ease-out);
-}
-.seg:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-button.seg:active { transform: scale(0.98); }
-.seg__opt {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 3.25rem;
-  padding: 0 10px;
-  border-radius: 1px;
-  color: inherit;
-  transition: background-color 160ms ease-out, color 160ms ease-out;
-}
-.seg__opt[aria-pressed='true'],
-:root[data-theme='light'] .seg [data-seg='light'],
-:root[data-theme='dark'] .seg [data-seg='dark'] { background: var(--ink); color: var(--bg); }
-@media (hover: hover) and (pointer: fine) {
-  .seg:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
-  button.seg__opt:not([aria-pressed='true']):hover { color: var(--ink); }
-}
-@media (min-width: 1024px) and (pointer: fine) {
-  .seg--sm { height: 36px; }
-}
-
 /* ---- Skip link ------------------------------------------------------------- */
 .skip-link, .skip {
-  position: fixed; left: var(--m); top: 8px; z-index: 300;
+  position: fixed; left: var(--m); top: 8px; z-index: var(--z-skip);
   display: inline-flex; align-items: center; height: 44px;
-  background: var(--ink); color: var(--bg); padding: 0 16px; border-radius: var(--r);
+  background: var(--navy); color: var(--paper-2); padding: 0 16px; border-radius: 6px;
   font-weight: 500; text-decoration: none;
   transform: translateY(-160%); transition: transform 200ms var(--ease-out);
 }
 .skip-link:focus-visible, .skip:focus-visible { transform: none; outline: 2px solid var(--cobalt); outline-offset: 2px; }
 
-/* ---- Theme switch: circular reveal from the toggle (scripts/core/theme.js sets --theme-x/y/r) ---- */
-html[data-theme-transition]::view-transition-old(root),
-html[data-theme-transition]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-html[data-theme-transition]::view-transition-new(root) { animation: theme-reveal 560ms var(--ease-in-out); }
-@keyframes theme-reveal {
-  from { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0)); }
-  to { clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 0)); }
-}
-
 /* ---- Reveal system (scripts/design/reveal.js) --------------------------------
    Hidden states exist only under html.has-reveal (set in <head> unless reduced motion; reveal.js adds .reveal-live).
+   Transform and opacity only (<=14px, <=360ms, no clip-path/filter/box-shadow animation).
    If reveal.js never runs, a timed failsafe shows everything at 4s. Elements get .is-in when they enter.      */
-html.has-reveal [data-reveal] {
+html.has-reveal :is([data-reveal], [data-reveal-block]) {
   transition:
-    translate 480ms var(--ease-out),
-    clip-path 480ms var(--ease-out),
-    opacity 360ms var(--ease-out),
-    scale 480ms var(--ease-out);
+    translate 360ms var(--ease-out),
+    opacity 320ms var(--ease-out),
+    scale 360ms var(--ease-out);
   transition-delay: var(--d, 0ms);
 }
-html.has-reveal [data-reveal='rise']:not(.is-in) {
-  translate: 0 min(100%, 24px);
-  /* never clip to zero area: a fully clipped one-line label has nothing for an observer to intersect */
-  clip-path: inset(0 0 min(88%, 24px) 0);
+html.has-reveal :is([data-reveal='up'], [data-reveal='rise'], [data-reveal-block]):not(.is-in) {
+  translate: 0 14px;
   opacity: 0;
 }
-html.has-reveal [data-reveal='rise'].is-in { clip-path: inset(0 0 -0.2em 0); }
-html.has-reveal [data-reveal='rise'].is-done { clip-path: none; }
-html.has-reveal [data-reveal='fade']:not(.is-in) { opacity: 0; }
-html.has-reveal [data-reveal='draw'] { transform-origin: 0 50%; }
-html.has-reveal [data-reveal='draw']:not(.is-in) { scale: 0 1; }
+html.has-reveal :is(
+  [data-reveal='fade'],
+  [data-reveal='clip'],
+  [data-reveal='draw'],
+  [data-reveal='split-words'],
+  [data-reveal='split-lines']
+):not(.is-in) {
+  opacity: 0;
+}
+html.has-reveal [data-reveal='scale']:not(.is-in) {
+  scale: 0.97;
+  opacity: 0;
+}
 
-/* Touch: a crisp, soft rise (opacity + 18px, ~380ms) and no clip mask, so a flick never leaves sliced glyphs */
+/* Touch: a crisp, shorter rise (opacity + 12px, ~300ms) */
 @media (pointer: coarse) {
-  html.has-reveal [data-reveal] {
-    transition: translate 380ms var(--ease-out), opacity 340ms var(--ease-out), clip-path 0s, scale 380ms var(--ease-out);
+  html.has-reveal :is([data-reveal], [data-reveal-block]) {
+    transition: translate 300ms var(--ease-out), opacity 280ms var(--ease-out), scale 300ms var(--ease-out);
     transition-delay: var(--d, 0ms);
   }
-  html.has-reveal [data-reveal='rise']:not(.is-in) { translate: 0 18px; clip-path: none; opacity: 0; }
-  html.has-reveal [data-reveal='rise'].is-in { clip-path: none; }
+  html.has-reveal :is([data-reveal='up'], [data-reveal='rise'], [data-reveal-block]):not(.is-in) {
+    translate: 0 12px;
+  }
 }
 
 /* Already above the viewport (anchor jump, fast scroll): show with no transition at all */
 html.has-reveal .is-instant,
 html.has-reveal .is-instant :is(img, video, canvas) { transition: none !important; }
 
+/* calm fades (reveal.js initCalmFades): waiting pieces of the sticker sections; 4s failsafe like the rest */
+html.has-reveal .cf-wait { opacity: 0; animation: cf-failsafe 1ms linear 6s forwards; }
+@keyframes cf-failsafe { 1%, 100% { opacity: 1; } }
+
 [data-tick] { font-variant-numeric: tabular-nums; }
 
-/* data-scan: the media inside a plate wipes in top to bottom; reveal.js adds a 2px orange line riding the edge */
-html.has-reveal [data-scan] :is(img, video, canvas) { transition: clip-path 480ms var(--ease-out); }
-html.has-reveal [data-scan]:not(.is-in) :is(img, video, canvas) { clip-path: inset(0 0 100% 0); }
+/* data-scan: compositor-only opacity fade (no clip-path animation) */
+html.has-reveal [data-scan] :is(img, video, canvas) { transition: opacity 340ms var(--ease-out); }
+html.has-reveal [data-scan]:not(.is-in) :is(img, video, canvas) { opacity: 0; }
 .scan-line {
   position: absolute; left: 0; top: 0; z-index: 3;
   width: 100%; height: 2px;
-  background: var(--orange);
+  background: var(--cobalt);
   pointer-events: none;
   opacity: 0;
 }
 
 /* Failsafe: if reveal.js has not taken over by 4s, show everything */
-html.has-reveal:not(.reveal-live) :is([data-reveal], [data-scan] :is(img, video, canvas)) {
+html.has-reveal:not(.reveal-live) :is([data-reveal], [data-reveal-block], [data-scan] :is(img, video, canvas)) {
   animation: reveal-failsafe 1ms linear 4s forwards;
 }
-@keyframes reveal-failsafe { 1%, 100% { opacity: 1; translate: none; scale: none; clip-path: none; } }
+@keyframes reveal-failsafe { 1%, 100% { opacity: 1; translate: none; scale: none; } }
 
 @media (prefers-reduced-motion: reduce) {
+  body::after { transition: none; }   /* the grain keeps its static level per section */
   *, *::before, *::after { scroll-behavior: auto !important; }
-  html.has-reveal [data-reveal], html.has-reveal [data-scan] :is(img, video, canvas) {
-    opacity: 1 !important; translate: none !important; scale: none !important; clip-path: none !important;
+  html.has-reveal :is([data-reveal], [data-reveal-block], [data-scan] :is(img, video, canvas)) {
+    opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important;
   }
-  .btn, .btn::after, .btn__mark, .btn__arrow, .seg, button:is([data-lightbox], [data-video-open]) { transition: none; }
+  .btn, .btn::after, .btn__arrow, .card, button:is([data-lightbox], [data-video-open]) { transition: none; }
 }
 
 /* ---- Functional minimum carried over from the skeleton (keep; restyle freely) ---- */

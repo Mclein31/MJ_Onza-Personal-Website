@@ -1,0 +1,167 @@
+/* cutwords.css: shared collage cut-word sticker headings (redesign v7 "Sticker", owner round 4).
+   Extracted from the About heading recipe (styles/about.css): key words in a section heading become tilted,
+   die-cut Anton sticker labels with matte paper grain, worn distress texture (styles/distress.css), and an
+   optional peeled corner, mixed inline with plain Geist words.
+
+   USAGE
+     <h2>Things I’ve <span class="cut cut--cobalt cut--peel" data-stk-slap style="--r: -2.2deg"><span class="cut__body tx-peel" style="--tx-peel: .32"><span class="cut__txt tx-worn" style="--tx-x: .4em; --tx-y: -.3em">built.</span></span></span></h2>
+
+   VARIANTS
+     .cut--navy     navy fill, off-white Anton letters
+     .cut--outline  paper fill, cobalt keyline border, cobalt Anton letters
+     .cut--cobalt   cobalt fill, white Anton letters
+     .cut--peel     extra peel clearance; pair with .tx-peel on .cut__body (add .tx-peel--tl / --bl / --br as needed)
+
+   Sizes scale automatically from the parent heading font-size via em/clamp().
+*/
+
+/* Override tight display line-height when a heading carries cut-word stickers so wrapped lines never collide */
+.section-head > :is(h2, .section-head__title):has(.cut),
+:is(h1, h2, h3):has(.cut) {
+  line-height: 1.44;
+  text-wrap: pretty;
+}
+
+/* Bind trailing punctuation to a cut word so it never orphans at the start of a wrapped line */
+.cut-keep {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.cut {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  max-width: 100%;
+  margin: 0.04em 0.07em;
+  rotate: var(--r, 0deg);
+  transform-origin: 50% 50%;
+  filter:
+    drop-shadow(0 1px 0 rgb(14 26 79 / calc(0.09 * var(--stk-sa, 1))))
+    drop-shadow(
+      0
+      calc(6px + 8px * var(--stk-lift, 0))
+      calc(12px + 8px * var(--stk-lift, 0))
+      rgb(14 26 79 / calc(0.22 * var(--stk-sa, 1)))
+    );
+}
+
+/* White die-cut vinyl backing (padding forms the cut edge; .tx-peel on .cut__body cuts vinyl + ink cleanly) */
+.cut__body {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: clamp(3.5px, 0.075em, 6px);
+  border-radius: clamp(4px, 0.09em, 7px);
+  background: #FFFFFF;
+}
+
+/* Anton lettering face (hosts .tx-fade, .tx-scratch, .tx-chip, .tx-worn from distress.css) */
+.cut__txt {
+  display: inline-block;
+  padding: 0.08em 0.24em 0.06em;
+  border-radius: clamp(2px, 0.05em, 4px);
+  font-family: var(--display);
+  font-size: 0.94em;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background-origin: padding-box;
+}
+
+.cut--navy .cut__txt {
+  background-color: var(--navy, #0E1A4F);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--navy, #0E1A4F) 93%, transparent),
+      color-mix(in srgb, var(--navy, #0E1A4F) 93%, transparent)
+    ),
+    var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  color: var(--paper-2, #F7F8FA);
+}
+
+.cut--outline .cut__txt {
+  background-color: var(--paper-2, #F7F8FA);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--paper-2, #F7F8FA) 94%, transparent),
+      color-mix(in srgb, var(--paper-2, #F7F8FA) 94%, transparent)
+    ),
+    var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  color: var(--cobalt, #2448D8);
+  box-shadow: inset 0 0 0 clamp(1.75px, 0.036em, 3px) var(--cobalt, #2448D8);
+}
+
+.cut--cobalt .cut__txt {
+  background-color: var(--cobalt, #2448D8);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--cobalt, #2448D8) 93%, transparent),
+      color-mix(in srgb, var(--cobalt, #2448D8) 93%, transparent)
+    ),
+    var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  color: #FFFFFF;
+}
+
+/* Peeled corner clearance (default top-right .tx-peel; left-side variants flip padding side) */
+.cut--peel .cut__body {
+  padding: clamp(4px, 0.085em, 7px);
+  border-radius: clamp(3px, 0.065em, 5px);
+}
+
+.cut--peel .cut__body.tx-peel {
+  --tx-peel: var(--cut-peel, 0.32);
+}
+
+.cut--peel .cut__txt {
+  padding: 0.09em 0.36em 0.07em 0.26em;
+}
+
+.cut--peel .cut__body:is(.tx-peel--tl, .tx-peel--bl) .cut__txt {
+  padding: 0.09em 0.26em 0.07em 0.36em;
+}
+
+@media (max-width: 720px) {
+  .cut {
+    rotate: calc(var(--r, 0deg) * 0.75);
+  }
+}
+
+@media (max-width: 466px) {
+  .cut__body {
+    padding: 3px;
+  }
+
+  .cut--peel .cut__body {
+    padding: 3.5px;
+  }
+
+  .cut__txt {
+    padding: 0.07em 0.2em 0.05em;
+  }
+
+  .cut--peel .cut__txt {
+    padding: 0.08em 0.3em 0.06em 0.22em;
+  }
+
+  .cut--peel .cut__body:is(.tx-peel--tl, .tx-peel--bl) .cut__txt {
+    padding: 0.08em 0.22em 0.06em 0.3em;
+  }
+}
+
+@media (forced-colors: active) {
+  .cut__txt {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .cut {
+    filter: none;
+  }
+}

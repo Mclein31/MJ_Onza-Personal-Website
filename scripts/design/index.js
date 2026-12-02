@@ -1,13 +1,133 @@
 /*
- * Design layer entry (Instrument redesign v5). scripts/main.js runs every step below after the core modules,
- * each isolated in its own try/catch. Each area owns exactly one module; do not edit another area's module.
+ * Design layer entry (Redesign v6 "Grain").
+ *
+ * Splits design modules into:
+ *   EAGER_AREAS  loaded right after core modules so first paint, reveals, hero WebGL,
+ *                dialog transitions and the desktop scrollbar rail are ready immediately.
+ *   LAZY_AREAS   below-the-fold sections loaded lazily as the visitor approaches them
+ *                (via IntersectionObserver, hash navigation, or nav:change), keeping first paint fast.
+ *
+ * Each area owns exactly one module; do not edit another area's module.
  */
-const AREAS = ['reveal', 'hero', 'work', 'about', 'journey', 'activity', 'stack', 'contact', 'footer', 'scrollbar'];
 
-export const designSteps = AREAS.map((name) => [
-  `design:${name}`,
-  async () => {
+export const EAGER_AREAS = ['reveal', 'hero', 'contact', 'scrollbar'];
+
+export const LAZY_AREAS = [
+  { name: 'work', selector: '#work', rootMargin: '900px 0px' },
+  { name: 'about', selector: '#about', rootMargin: '800px 0px' },
+  { name: 'journey', selector: '#journey', rootMargin: '800px 0px' },
+  { name: 'activity', selector: '#activity, [data-activity]', rootMargin: '1100px 0px' },
+  { name: 'stack', selector: '#stack, [data-schema]', rootMargin: '800px 0px' },
+  { name: 'footer', selector: 'footer, [data-wordmark]', rootMargin: '800px 0px' },
+];
+
+const ALL_AREAS = new Set([...EAGER_AREAS, ...LAZY_AREAS.map((a) => a.name)]);
+const loaded = new Map();
+
+/**
+ * Idempotently imports `./${name}.js` and runs its `init()` once.
+ * Returns the imported module (or null if `name` is unknown).
+ */
+export function loadDesignArea(name) {
+  if (!ALL_AREAS.has(name)) return Promise.resolve(null);
+  if (loaded.has(name)) return loaded.get(name);
+  const p = (async () => {
     const mod = await import(`./${name}.js`);
     if (typeof mod.init === 'function') await mod.init();
-  },
+    return mod;
+  })().catch((err) => {
+    loaded.delete(name);
+    throw err;
+  });
+  loaded.set(name, p);
+  return p;
+}
+
+export const designSteps = EAGER_AREAS.map((name) => [
+  `design:${name}`,
+  () => loadDesignArea(name),
 ]);
+
+/**
+ * Lazily loads below-the-fold section modules as their DOM hooks approach the viewport
+ * or when navigated to by hash / nav:change. Returns a disconnect() cleanup function.
+ */
+export function observeDesignAreas({ onLoaded, onError } = {}) {
+  const observers = [];
+  const cleanups = [];
+  const pending = new Set();
+
+  const trigger = (name) => {
+    if (loaded.has(name) || pending.has(name)) return;
+    pending.add(name);
+    loadDesignArea(name)
+      .then(() => {
+        try { onLoaded?.(name); } catch {}
+      })
+      .catch((err) => {
+        try { onError?.(name, err); } catch {}
+        console.warn(`[site] design:${name} failed to start:`, err);
+      })
+      .finally(() => {
+        pending.delete(name);
+      });
+  };
+
+  if (typeof IntersectionObserver !== 'function') {
+    for (const area of LAZY_AREAS) {
+      if (document.querySelector(area.selector)) trigger(area.name);
+    }
+    return () => {};
+  }
+
+  for (const area of LAZY_AREAS) {
+    const target = document.querySelector(area.selector);
+    if (!target) continue;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        trigger(area.name);
+      },
+      { rootMargin: area.rootMargin, threshold: 0 },
+    );
+    io.observe(target);
+    observers.push(io);
+  }
+
+  const areaForTarget = (id) => {
+    if (!id) return null;
+    const target = document.getElementById(id);
+    if (!target) return null;
+    for (const area of LAZY_AREAS) {
+      if (target.matches(area.selector) || target.querySelector(area.selector) || target.closest(area.selector)) {
+        return area.name;
+      }
+    }
+    return null;
+  };
+
+  const onNav = (e) => {
+    const name = areaForTarget(e.detail?.id);
+    if (name) trigger(name);
+  };
+  const onHash = () => {
+    const id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    const name = areaForTarget(id);
+    if (name) trigger(name);
+  };
+
+  document.addEventListener('nav:change', onNav);
+  window.addEventListener('hashchange', onHash);
+  cleanups.push(() => {
+    document.removeEventListener('nav:change', onNav);
+    window.removeEventListener('hashchange', onHash);
+  });
+
+  if (location.hash.length > 1) onHash();
+
+  return () => {
+    observers.forEach((io) => { try { io.disconnect(); } catch {} });
+    cleanups.forEach((fn) => { try { fn(); } catch {} });
+  };
+}

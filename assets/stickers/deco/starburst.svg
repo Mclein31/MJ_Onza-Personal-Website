@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Hand-drawn starburst sticker</title>
+  <defs>
+    <path id="burst-shape" d="M60 15 L67.8 31.8 L83.4 21.4 L80.8 39.2 L99.2 38.6 L87.8 53 L104.5 61.5 L87.6 69.5 L98 84.8 L80 83.2 L82 101.2 L66.8 89.8 L59.5 105.5 L52 89.6 L36.6 100.5 L39 82.8 L21 83.8 L32.2 69 L15.5 60.2 L32.4 52.2 L22 37 L40 38.8 L38.2 21 L53 32 Z"/>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#burst-shape"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#burst-shape"/>
+  </g>
+  <use href="#burst-shape" fill="#2448D8" stroke="#0E1A4F" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="60" cy="60" r="22" fill="#F7F8FA" stroke="#0E1A4F" stroke-width="3.2"/>
+  <circle cx="60" cy="60" r="15.5" fill="none" stroke="#DDE5FF" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M60 49 L63 57 L71 60 L63 63 L60 71 L57 63 L49 60 L57 57 Z" fill="#FF4F00" stroke="#0E1A4F" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

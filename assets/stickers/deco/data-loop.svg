@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Data flow arrow loop sticker</title>
+  <defs>
+    <g id="loop-sil">
+      <circle cx="60" cy="60" r="39"/>
+      <path d="M88 30 L96 48 L76 47 Z"/>
+      <path d="M32 90 L24 72 L44 73 Z"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#loop-sil"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#loop-sil"/>
+  </g>
+  <circle cx="60" cy="60" r="38" fill="#F7F8FA" stroke="#0E1A4F" stroke-width="3.2"/>
+  <circle cx="60" cy="60" r="17" fill="#DDE5FF" stroke="#0E1A4F" stroke-width="3"/>
+  <!-- Top cobalt arc + arrowhead -->
+  <path d="M29 53 A31 31 0 0 1 85 40" fill="none" stroke="#2448D8" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M88 28 L96 47 L75 46 Z" fill="#2448D8" stroke="#0E1A4F" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Bottom navy arc + arrowhead -->
+  <path d="M91 67 A31 31 0 0 1 35 80" fill="none" stroke="#0E1A4F" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M32 92 L24 73 L45 74 Z" fill="#0E1A4F" stroke="#0E1A4F" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Inner directional dot/diamond -->
+  <path d="M60 53 L67 60 L60 67 L53 60 Z" fill="#2448D8" stroke="#0E1A4F" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

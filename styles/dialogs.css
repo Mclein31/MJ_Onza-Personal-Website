@@ -1,4 +1,5 @@
-/* dialogs: Instrument redesign v5. Owner: W7 contact+footer+dialogs. */
+/* dialogs: Sticker redesign v7 (lightbox, message form, video player, toast).
+   Taped paper sheets with crisp white die-cut framing; focus traps, Escape, and scroll lock stay in core JS. */
 
 /* Semantic status palette scoped to form validation and toast indicators */
 .message,
@@ -9,41 +10,22 @@
   --status-ok-bg: #ECFDF5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .message,
-  :root:not([data-theme='light']) .toast {
-    --status-err: #FF8A7A;
-    --status-err-bg: rgb(180 35 24 / 0.18);
-    --status-ok: #6EE7B7;
-    --status-ok-bg: rgb(6 95 70 / 0.22);
-  }
-}
-
-:root[data-theme='dark'] .message,
-:root[data-theme='dark'] .toast {
-  --status-err: #FF8A7A;
-  --status-err-bg: rgb(180 35 24 / 0.18);
-  --status-ok: #6EE7B7;
-  --status-ok-bg: rgb(6 95 70 / 0.22);
-}
-
 /* ---------- Shared Dialog Foundation -------------------------------------- */
+/* Outer <dialog> provides transparent 14px breathing room so corner washi tape never clips,
+   while preserving direct backdrop clicks (e.target === dialog). */
 dialog.lightbox,
 dialog.message,
 dialog.video {
-  padding: 0;
+  padding: 14px;
   margin: auto;
-  border: 1px solid var(--rule);
-  border-radius: var(--r);
-  background: var(--bg);
+  border: 0;
+  background: transparent;
   color: var(--ink);
-  box-shadow:
-    0 24px 64px rgb(0 0 0 / 0.24),
-    0 4px 16px rgb(0 0 0 / 0.1);
-  max-width: calc(100vw - 2 * var(--m));
-  max-height: calc(100vh - 2 * var(--m));
-  max-height: calc(100dvh - 2 * var(--m));
-  overflow: hidden;
+  box-shadow: none;
+  max-width: calc(100vw - 2 * var(--m) + 28px);
+  max-height: calc(100vh - 2 * var(--m) + 28px);
+  max-height: calc(100dvh - 2 * var(--m) + 28px);
+  overflow: visible;
 }
 
 dialog.lightbox:not([open]),
@@ -55,10 +37,10 @@ dialog.video:not([open]) {
 dialog.lightbox::backdrop,
 dialog.message::backdrop,
 dialog.video::backdrop {
-  background: var(--scrim, rgb(17 18 20 / 0.42));
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transition: opacity 190ms var(--ease-out);
+  background: rgba(14, 26, 79, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity var(--dur-1) var(--ease-out);
 }
 
 @starting-style {
@@ -69,7 +51,56 @@ dialog.video::backdrop {
   }
 }
 
-/* Message dialog CSS close transition (open + viewer/video open+close use trigger-origin WAAPI) */
+/* Matte paper sheet with white die-cut edge and soft cast shadow */
+.lightbox__shell,
+.message__panel,
+.video__shell {
+  position: relative;
+  background: var(--paper-2, #F7F8FA);
+  border: 5px solid #FFFFFF;
+  outline: 1px solid rgba(14, 26, 79, 0.16);
+  border-radius: 10px;
+  box-shadow: 0 24px 56px -18px rgba(14, 26, 79, 0.42);
+}
+
+.lightbox__shell::before,
+.message__panel::before,
+.video__shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: var(--grain) 0 0 / var(--grain-size) var(--grain-size) repeat;
+  opacity: var(--grain-opacity-card, 0.045);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lightbox__shell > :not(.dialog__tape),
+.message__panel > :not(.message__progress):not(.dialog__tape),
+.video__shell > :not(.dialog__tape) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Corner washi tape strips on every dialog sheet */
+.dialog__tape {
+  z-index: 6;
+}
+
+.dialog__tape--tl {
+  top: -13px;
+  left: 16px;
+  transform: rotate(-12deg);
+}
+
+.dialog__tape--tr {
+  top: -13px;
+  right: 16px;
+  transform: rotate(11deg);
+}
+
+/* Message dialog CSS close transition */
 dialog.message {
   opacity: 1;
   transform: scale(1);
@@ -88,17 +119,15 @@ dialog.message:not([open]) {
 
 /* ---------- 1. Photo / Screenshot Viewer (dialog.lightbox) ---------------- */
 dialog.lightbox {
-  width: min(1360px, calc(100vw - 2 * var(--m)));
+  width: min(1388px, calc(100vw - 2 * var(--m) + 28px));
 }
 
-/* The viewer keeps one size; the image fits the space left between the header and the caption (measured with
-   container units on the stage), so a long caption can never cover it. */
 .lightbox__shell {
-  --lb-frame: calc(2 * (clamp(6px, 0.7vw, 12px) + 10px));   /* plate padding + margin, both sides */
+  --lb-frame: calc(2 * (clamp(8px, 0.9vw, 14px) + 10px));
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  height: calc(100vh - 2 * var(--m) - 2px);
-  height: calc(100dvh - 2 * var(--m) - 2px);
+  height: calc(100vh - 2 * var(--m) - 28px);
+  height: calc(100dvh - 2 * var(--m) - 28px);
 }
 
 .lightbox__head {
@@ -106,13 +135,15 @@ dialog.lightbox {
   align-items: center;
   gap: 16px;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--rule);
-  background: var(--bg-2);
+  border-bottom: 1px solid rgba(14, 26, 79, 0.12);
+  border-radius: 5px 5px 0 0;
+  background: var(--paper, #EEF0F4);
 }
 
 .lightbox__count {
   margin-right: auto;
-  color: var(--ink);
+  color: var(--navy, #0E1A4F);
+  font-weight: 500;
 }
 
 @media (hover: none), (pointer: coarse), (max-width: 720px) {
@@ -130,18 +161,30 @@ dialog.lightbox {
   min-height: 0;
   overflow: hidden;
   container-type: size;
+  background: #E4E7EF;
+  box-shadow: inset 0 1px 3px rgba(14, 26, 79, 0.08);
 }
 
 dialog.lightbox[data-single='true'] .lightbox__stage {
   grid-template-columns: 1fr;
 }
 
-.lightbox__plate {
+/* Matte white photo print mount inside the viewer */
+.plate.lightbox__plate {
   justify-self: center;
   align-self: center;
   max-width: 100%;
   max-height: 100%;
   margin: 10px;
+  padding: clamp(8px, 0.9vw, 14px);
+  background: #FFFFFF;
+  border: 1px solid rgba(14, 26, 79, 0.14);
+  border-radius: 6px;
+  box-shadow: 0 10px 24px -10px rgba(14, 26, 79, 0.30);
+}
+
+.plate.lightbox__plate::before {
+  content: none;
 }
 
 .lightbox__plate img {
@@ -151,7 +194,8 @@ dialog.lightbox[data-single='true'] .lightbox__stage {
   max-height: calc(100cqh - var(--lb-frame));
   object-fit: contain;
   display: block;
-  transition: opacity 150ms ease;
+  border-radius: 3px;
+  transition: opacity var(--dur-1) var(--ease-out);
 }
 
 dialog.lightbox.is-loading .lightbox__plate img {
@@ -164,7 +208,7 @@ dialog.lightbox.is-error .lightbox__plate::after {
   padding: 24px 16px;
   font-family: var(--mono);
   font-size: var(--t-mono);
-  color: var(--ink-3);
+  color: var(--muted);
   text-align: center;
 }
 
@@ -173,15 +217,16 @@ dialog.lightbox.is-error .lightbox__plate::after {
   flex-direction: column;
   gap: 4px;
   padding: 12px 16px;
-  border-top: 1px solid var(--rule);
-  background: var(--bg-2);
+  border-top: 1px solid rgba(14, 26, 79, 0.12);
+  border-radius: 0 0 5px 5px;
+  background: var(--paper, #EEF0F4);
 }
 
 .lightbox__title {
   font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--navy, #0E1A4F);
 }
 
 .lightbox__desc {
@@ -197,14 +242,14 @@ dialog.lightbox.is-error .lightbox__plate::after {
     padding: 14px;
   }
 
-  .lightbox__plate {
+  .plate.lightbox__plate {
     grid-column: 1 / -1;
     grid-row: 1;
     margin: 7px;
   }
 
   .lightbox__shell {
-    --lb-frame: calc(2 * (clamp(6px, 0.7vw, 12px) + 7px) + 44px + 12px);   /* + the prev/next row below */
+    --lb-frame: calc(2 * (clamp(8px, 0.9vw, 14px) + 7px) + 44px + 12px);
   }
 
   .lightbox__prev {
@@ -220,13 +265,11 @@ dialog.lightbox.is-error .lightbox__plate::after {
   }
 }
 
-/* Portrait phones and tablets: the width limits a screenshot long before the height does, so the viewer hugs its
-   content instead of standing full height with empty bands; a generous reserve keeps the caption clear. */
 @media (orientation: portrait) {
   .lightbox__shell {
     height: auto;
-    max-height: calc(100vh - 2 * var(--m) - 2px);
-    max-height: calc(100dvh - 2 * var(--m) - 2px);
+    max-height: calc(100vh - 2 * var(--m) - 28px);
+    max-height: calc(100dvh - 2 * var(--m) - 28px);
   }
 
   .lightbox__stage {
@@ -234,15 +277,15 @@ dialog.lightbox.is-error .lightbox__plate::after {
   }
 
   .lightbox__plate img {
-    max-height: calc(100vh - 2 * var(--m) - 300px);
-    max-height: calc(100dvh - 2 * var(--m) - 300px);
+    max-height: calc(100vh - 2 * var(--m) - 328px);
+    max-height: calc(100dvh - 2 * var(--m) - 328px);
   }
 }
 
 @media (orientation: portrait) and (max-width: 640px) {
   .lightbox__plate img {
-    max-height: calc(100vh - 2 * var(--m) - 360px);
-    max-height: calc(100dvh - 2 * var(--m) - 360px);
+    max-height: calc(100vh - 2 * var(--m) - 388px);
+    max-height: calc(100dvh - 2 * var(--m) - 388px);
   }
 }
 
@@ -257,7 +300,7 @@ dialog.lightbox.is-error .lightbox__plate::after {
     gap: 10px;
   }
 
-  .lightbox__plate {
+  .plate.lightbox__plate {
     margin: 7px;
   }
 
@@ -268,29 +311,28 @@ dialog.lightbox.is-error .lightbox__plate::after {
 
 /* ---------- 2. Message Form Dialog (dialog.message) ----------------------- */
 dialog.message {
-  width: min(560px, calc(100vw - 2 * var(--m)));
+  width: min(588px, calc(100vw - 2 * var(--m) + 28px));
 }
 
 .message__panel {
-  position: relative;
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 2 * var(--m));
-  max-height: calc(100dvh - 2 * var(--m));
-  overflow: hidden;
+  max-height: calc(100vh - 2 * var(--m) - 28px);
+  max-height: calc(100dvh - 2 * var(--m) - 28px);
+  background: #FAF9F5;
 }
 
 .message__progress {
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
-  height: 2px;
-  z-index: 2;
+  top: 6px;
+  height: 3px;
+  z-index: 4;
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 160ms ease;
+  transition: opacity var(--dur-1) var(--ease-out);
 }
 
 .message__progress::after {
@@ -298,7 +340,7 @@ dialog.message {
   display: block;
   width: 38%;
   height: 100%;
-  background: var(--orange);
+  background: var(--cobalt, #2448D8);
   transform: translateX(-100%);
 }
 
@@ -316,14 +358,35 @@ dialog.message[data-state='sending'] .message__progress::after {
 }
 
 .message__head {
+  position: relative;
   flex: none;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 20px 16px;
-  border-bottom: 1px solid var(--rule);
-  background: var(--bg-2);
+  padding: 22px 20px 16px;
+  border-bottom: 1px dashed rgba(14, 26, 79, 0.18);
+  border-radius: 5px 5px 0 0;
+  background: var(--paper, #EEF0F4);
+}
+
+/* Cobalt & navy diagonal airmail stationery trim matching the kraft envelope letter */
+.message__head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 5px 5px 0 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cobalt, #2448D8) 0 11px,
+    #FFFFFF 11px 17px,
+    var(--navy, #0E1A4F) 17px 28px,
+    #FFFFFF 28px 34px
+  );
+  pointer-events: none;
 }
 
 .message__heading {
@@ -335,8 +398,8 @@ dialog.message[data-state='sending'] .message__progress::after {
   font-size: clamp(1.375rem, 2.4vw, 1.75rem);
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
+  letter-spacing: var(--track-display);
+  color: var(--navy, #0E1A4F);
 }
 
 .message__form {
@@ -363,7 +426,8 @@ dialog.message[data-state='sending'] .message__progress::after {
 }
 
 .field__label {
-  color: var(--ink-2);
+  color: var(--navy, #0E1A4F);
+  font-weight: 500;
 }
 
 .field__control {
@@ -374,23 +438,26 @@ dialog.message[data-state='sending'] .message__progress::after {
   font-size: 1rem; /* 16px minimum prevents iOS auto-zoom on focus */
   font-weight: 400;
   line-height: 1.45;
-  color: var(--ink);
-  background: var(--plate);
-  border: 1px solid var(--rule);
-  border-radius: var(--r);
-  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+  color: var(--navy, #0E1A4F);
+  background: #FFFFFF;
+  border: 1px solid rgba(14, 26, 79, 0.22);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 2px rgba(14, 26, 79, 0.05);
+  transition:
+    border-color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
 }
 
 .field__control::placeholder {
-  color: var(--ink-3);
+  color: var(--muted);
   opacity: 1;
 }
 
 .field__control:focus-visible,
 .field__control:focus {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--cobalt, #2448D8);
   outline-offset: 0;
-  border-color: var(--cobalt);
+  border-color: var(--cobalt, #2448D8);
 }
 
 .field__control[aria-invalid='true'] {
@@ -423,17 +490,37 @@ dialog.message[data-state='sending'] .message__progress::after {
   margin-top: 4px;
 }
 
+.message__submit.btn--primary {
+  height: auto;
+  min-height: var(--btn-h);
+  padding: 10px 22px;
+  background: var(--cobalt, #2448D8);
+  color: #FFFFFF;
+  font-weight: 600;
+  border: 4px solid #FFFFFF;
+  outline: 1px solid rgba(14, 26, 79, 0.14);
+  border-radius: 6px;
+  box-shadow: 0 6px 14px -6px rgba(14, 26, 79, 0.34);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .message__submit.btn--primary:hover {
+    background: var(--navy, #0E1A4F);
+    color: #FFFFFF;
+  }
+}
+
 .message__direct {
-  color: var(--ink-3);
+  color: var(--muted);
 }
 
 .message__status {
   font-size: 0.875rem;
   line-height: 1.45;
-  border-radius: var(--r);
+  border-radius: 6px;
   padding: 10px 12px;
-  border: 1px solid var(--rule);
-  background: var(--bg-2);
+  border: 1px solid rgba(14, 26, 79, 0.14);
+  background: var(--paper, #EEF0F4);
   color: var(--ink-2);
 }
 
@@ -474,6 +561,11 @@ dialog.message[data-state='sending'] .message__progress::after {
 }
 
 @media (max-width: 480px) {
+  dialog.message {
+    padding: 10px;
+    max-width: calc(100vw - 16px);
+  }
+
   .message__head {
     padding: 14px 16px;
   }
@@ -483,22 +575,22 @@ dialog.message[data-state='sending'] .message__progress::after {
     gap: 14px;
   }
 
-  .message__submit {
+  .message__submit.btn--primary {
     width: 100%;
   }
 }
 
 /* ---------- 3. Video Player Dialog (dialog.video) ------------------------- */
 dialog.video {
-  width: min(1120px, calc(100vw - 2 * var(--m)), calc((100vh - 2 * var(--m) - 96px) * 16 / 9));
-  width: min(1120px, calc(100vw - 2 * var(--m)), calc((100dvh - 2 * var(--m) - 96px) * 16 / 9));
+  width: min(1148px, calc(100vw - 2 * var(--m) + 28px), calc((100vh - 2 * var(--m) - 96px) * 16 / 9 + 28px));
+  width: min(1148px, calc(100vw - 2 * var(--m) + 28px), calc((100dvh - 2 * var(--m) - 96px) * 16 / 9 + 28px));
 }
 
 .video__shell {
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 2 * var(--m));
-  max-height: calc(100dvh - 2 * var(--m));
+  max-height: calc(100vh - 2 * var(--m) - 28px);
+  max-height: calc(100dvh - 2 * var(--m) - 28px);
 }
 
 .video__head {
@@ -507,8 +599,9 @@ dialog.video {
   justify-content: space-between;
   gap: 16px;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--rule);
-  background: var(--bg-2);
+  border-bottom: 1px solid rgba(14, 26, 79, 0.12);
+  border-radius: 5px 5px 0 0;
+  background: var(--paper, #EEF0F4);
 }
 
 .video__heading {
@@ -523,23 +616,35 @@ dialog.video {
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: var(--navy, #0E1A4F);
 }
 
 .video__stage {
   padding: clamp(14px, 2vw, 24px);
+  background: #E4E7EF;
+  border-radius: 0 0 5px 5px;
+  box-shadow: inset 0 1px 3px rgba(14, 26, 79, 0.08);
 }
 
-.video__plate {
+.plate.video__plate {
   margin: 8px;
+  padding: clamp(8px, 0.9vw, 12px);
+  background: #FFFFFF;
+  border: 1px solid rgba(14, 26, 79, 0.14);
+  border-radius: 6px;
+  box-shadow: 0 10px 24px -10px rgba(14, 26, 79, 0.30);
+}
+
+.plate.video__plate::before {
+  content: none;
 }
 
 .video__aspect {
   position: relative;
   aspect-ratio: 16 / 9;
   width: 100%;
-  background: #0B0C0E;
-  border-radius: 1px;
+  background: var(--navy, #0E1A4F);
+  border-radius: 3px;
   overflow: hidden;
 }
 
@@ -556,9 +661,9 @@ dialog.video.is-loading .video__aspect::before {
   left: 0;
   top: 0;
   width: 35%;
-  height: 2px;
+  height: 3px;
   z-index: 2;
-  background: var(--orange);
+  background: var(--cobalt, #2448D8);
   animation: msg-scan 950ms var(--ease-in-out) infinite;
 }
 
@@ -568,8 +673,8 @@ dialog.video.is-loading .video__aspect::before {
   inset: 0;
   place-items: center;
   padding: 16px;
-  background: rgb(11 12 14 / 0.88);
-  color: #E8E9EB;
+  background: rgba(14, 26, 79, 0.9);
+  color: #FFFFFF;
   text-align: center;
 }
 
@@ -579,8 +684,8 @@ dialog.video.is-error .video__error {
 
 @media (max-height: 680px) {
   dialog.video {
-    width: min(1120px, calc(100vw - 2 * var(--m)), calc((100vh - 2 * var(--m) - 140px) * 16 / 9));
-    width: min(1120px, calc(100vw - 2 * var(--m)), calc((100dvh - 2 * var(--m) - 140px) * 16 / 9));
+    width: min(1148px, calc(100vw - 2 * var(--m) + 28px), calc((100vh - 2 * var(--m) - 140px) * 16 / 9 + 28px));
+    width: min(1148px, calc(100vw - 2 * var(--m) + 28px), calc((100dvh - 2 * var(--m) - 140px) * 16 / 9 + 28px));
   }
 
   .video__head {
@@ -591,16 +696,17 @@ dialog.video.is-error .video__error {
     padding: 10px 14px;
   }
 
-  .video__plate {
+  .plate.video__plate {
     margin: 4px;
   }
 }
 
 @media (max-width: 480px) {
   dialog.video {
+    padding: 10px;
     max-width: calc(100vw - 16px);
-    width: min(calc(100vw - 16px), calc((100vh - 2 * var(--m) - 112px) * 16 / 9));
-    width: min(calc(100vw - 16px), calc((100dvh - 2 * var(--m) - 112px) * 16 / 9));
+    width: min(calc(100vw - 16px), calc((100vh - 2 * var(--m) - 112px) * 16 / 9 + 20px));
+    width: min(calc(100vw - 16px), calc((100dvh - 2 * var(--m) - 112px) * 16 / 9 + 20px));
   }
 
   .video__head {
@@ -612,7 +718,7 @@ dialog.video.is-error .video__error {
     padding: 10px 8px;
   }
 
-  .video__plate {
+  .plate.video__plate {
     margin: 4px;
     padding: 4px;
   }
@@ -623,25 +729,27 @@ dialog.video.is-error .video__error {
   position: fixed;
   left: 50%;
   bottom: max(20px, env(safe-area-inset-bottom, 20px));
-  z-index: 260;
+  z-index: var(--z-toast, 260);
   display: inline-flex;
   align-items: center;
   gap: 10px;
   max-width: min(440px, calc(100vw - 2 * var(--m)));
-  padding: 11px 16px;
-  border-radius: var(--r);
-  background: var(--ink);
-  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 4px solid #FFFFFF;
+  outline: 1px solid rgba(14, 26, 79, 0.22);
+  background: var(--navy, #0E1A4F);
+  color: #FFFFFF;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.35;
-  box-shadow: 0 14px 36px rgb(0 0 0 / 0.24);
+  box-shadow: 0 10px 24px -8px rgba(14, 26, 79, 0.40);
   transform: translate(-50%, 12px) scale(0.97);
   opacity: 0;
   pointer-events: none;
   transition:
     transform 200ms var(--ease-out),
-    opacity 160ms ease-out;
+    opacity var(--dur-1) var(--ease-out);
 }
 
 .toast.is-visible {
@@ -650,38 +758,16 @@ dialog.video.is-error .video__error {
   pointer-events: auto;
 }
 
-.toast__mark {
-  width: 7px;
-  height: 7px;
-  border-radius: 1px;
-  flex: none;
-  background: var(--orange);
+.toast[data-tone='success'] {
+  box-shadow:
+    inset 4px 0 0 #34D399,
+    0 10px 24px -8px rgba(14, 26, 79, 0.40);
 }
 
-.toast[data-tone='success'] .toast__mark {
-  background: #34D399;
-}
-
-.toast[data-tone='error'] .toast__mark {
-  background: #F87171;
-}
-
-:root[data-theme='dark'] .toast[data-tone='success'] .toast__mark {
-  background: #065F46;
-}
-
-:root[data-theme='dark'] .toast[data-tone='error'] .toast__mark {
-  background: #B42318;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .toast[data-tone='success'] .toast__mark {
-    background: #065F46;
-  }
-
-  :root:not([data-theme='light']) .toast[data-tone='error'] .toast__mark {
-    background: #B42318;
-  }
+.toast[data-tone='error'] {
+  box-shadow:
+    inset 4px 0 0 #F87171,
+    0 10px 24px -8px rgba(14, 26, 79, 0.40);
 }
 
 /* ---------- Reduced Motion ------------------------------------------------ */

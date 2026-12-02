@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Thumbs up sticker</title>
+  <defs>
+    <path id="thumb-sil" d="M22 57 L41 57 L41 55 L56 26 Q60 18 67 21 Q73 24 70 34 L66 47 L88 47 Q97 47 97 55 Q97 60 93 62 Q97 66 95 71 Q94 75 90 77 Q93 81 90 86 Q87 90 81 91 L41 91 L41 94 L22 94 Z"/>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#thumb-sil"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#thumb-sil"/>
+  </g>
+  <!-- Hand -->
+  <path d="M40 56 L56 26 Q60 18 67 21 Q73 24 70 34 L66 47 L88 47 Q97 47 97 55 Q97 60 93 62 Q97 66 95 71 Q94 75 90 77 Q93 81 90 86 Q87 90 81 91 L40 91 Z" fill="#F7F8FA" stroke="#0E1A4F" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M77 61 H92 M75 74 H90 M74 84 H86" fill="none" stroke="#0E1A4F" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cuff -->
+  <rect x="22" y="56" width="21" height="38" rx="4" fill="#2448D8" stroke="#0E1A4F" stroke-width="3.5"/>
+  <rect x="27" y="62" width="6" height="26" rx="2" fill="#DDE5FF"/>
+  <!-- Celebration burst ticks -->
+  <path d="M84 26 L90 20 M92 34 L100 32" fill="none" stroke="#2448D8" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Coffee cup sticker</title>
+  <defs>
+    <g id="coffee-sil">
+      <path d="M26 44 L80 44 L76 89 Q75 99 64 99 L42 99 Q31 99 30 89 Z"/>
+      <path d="M79 52 L88 52 Q98 52 98 64 Q98 76 88 76 L77 76" fill="none" stroke-width="9"/>
+      <path d="M44 33 Q40 26 45 19 M60 31 Q56 23 61 16" fill="none" stroke-width="5"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#0E1A4F" stroke-opacity="0.14" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#coffee-sil"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#coffee-sil"/>
+  </g>
+  <path d="M78 52 L88 52 Q98 52 98 64 Q98 76 88 76 L77 76" fill="none" stroke="#0E1A4F" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 52 L88 52 Q98 52 98 64 Q98 76 88 76 L77 76" fill="none" stroke="#F7F8FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 44 L80 44 L76 89 Q75 99 64 99 L42 99 Q31 99 30 89 Z" fill="#F7F8FA" stroke="#0E1A4F" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M27.5 57 L78.5 57 L77 77 L29 77 Z" fill="#2448D8" stroke="#0E1A4F" stroke-width="3.2" stroke-linejoin="round"/>
+  <ellipse cx="53" cy="44" rx="27" ry="6.5" fill="#DDE5FF" stroke="#0E1A4F" stroke-width="3.4"/>
+  <path d="M36 44 Q53 48.5 70 44" fill="none" stroke="#2448D8" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M44 33 Q39 26 45 19 Q49 23 45 27" fill="none" stroke="#2448D8" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M60 31 Q55 23 61 16" fill="none" stroke="#0E1A4F" stroke-width="3.4" stroke-linecap="round"/>
+</svg>
