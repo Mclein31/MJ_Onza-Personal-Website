@@ -12,6 +12,9 @@ last_updated: 2026-12-02
 
 Newest first. Entries dated 2026-10-31 and older (including the versioned 1.0.0–3.0.0 releases) are archived verbatim in [archive/CHANGELOG_ARCHIVE.md](archive/CHANGELOG_ARCHIVE.md).
 
+## 2026-12-02 — v7 owner round 5d: name sits higher
+- Wide hero: the collage lifts an extra .16em (total capped at 60px) so the name sits above centre with room under ONZA. (owner screenshot); the note rises into the empty left of the status row. Short screens (max-height 600px) keep the old lift so the intro stays under the label. Checked 1280x720 to 2560x1300 and landscape phones: note 29-57px under the header, intro 12-59px under the label, sweep 0 overflows.
+
 ## 2026-12-02 — v7 owner round 5c: one N peel, letter hitboxes, scroll fades, phone/tablet hero
 Uncommitted in working tree; not deployed.
 - **N peel everywhere** (`scripts/core/peel.js`, new, dependency-free): the preloader N, both hero Ns and the footer N share one drag-to-peel (hover lifts the corner, drag folds it open with the tip under the pointer, release springs back with one wobble). Footer.js's own GSAP peel and its CSS hover jump are gone. In the hero only the folded corner peels (capture listener on the sticker); the rest of the letter still tosses. Mouse/pen only.
