@@ -1314,13 +1314,14 @@
 
     <section class="activity" id="activity" aria-labelledby="activity-title">
       <header class="section-head container">
-        <p class="label" data-reveal="fade">04 / Activity</p>
-        <h2 id="activity-title" data-reveal="rise" data-reveal-delay="60">A year of shipping, one square at a time.</h2>
+        <p class="section-head__eyebrow stk stk--sm stk--label" style="--r: -2deg" data-reveal="fade">Activity</p>
+        <h2 id="activity-title" data-reveal="up" data-reveal-delay="60">A year of <span class="cut-keep"><span class="cut cut--navy" data-stk-slap style="--r: -1.5deg"><span class="cut__body"><span class="cut__txt tx-fade tx-chip" style="--tx-x: .35em; --tx-y: -.45em">shipping</span></span></span>,</span> <span class="cut cut--cobalt cut--peel" data-stk-slap data-stk-delay="120" style="--r: 1.3deg"><span class="cut__body tx-peel" style="--tx-peel: .32"><span class="cut__txt tx-worn" style="--tx-x: .9em; --tx-y: -.2em">one square</span></span></span> at a time.</h2>
       </header>
       <div class="container">
-        <span class="rule activity__rule" data-reveal="draw" aria-hidden="true"></span>
+        <span class="rule activity__rule" data-reveal="clip" aria-hidden="true"></span>
         <div class="activity__live" data-activity data-state="loading">
-          <div class="activity__panel">
+          <div class="activity__panel" data-reveal="up">
+            <p class="activity__title" aria-hidden="true">My year in stickers</p>
             <div class="activity__stage">
               <div class="activity__loading" data-activity-loading role="status">
                 <span class="activity__loading-text label">Loading GitHub activity…</span>
@@ -1328,11 +1329,11 @@
               <div class="activity__error" data-activity-error hidden>
                 <p class="activity__error-copy">Couldn’t reach GitHub.</p>
                 <div class="activity__error-actions">
-                  <a class="btn btn--ghost" href="https://github.com/Mclein31" target="_blank" rel="noopener noreferrer">Open on GitHub <span class="btn__arrow" aria-hidden="true">↗</span></a>
+                  <a class="btn btn--ghost" href="https://github.com/Mclein31" target="_blank" rel="noopener noreferrer">Open on GitHub</a>
                   <button type="button" class="btn btn--ghost" data-activity-retry>Retry <span class="btn__arrow" aria-hidden="true">→</span></button>
                 </div>
               </div>
-              <div class="activity__scroll" role="region" aria-label="GitHub contribution calendar" tabindex="0" data-lenis-prevent>
+              <div class="activity__scroll">
                 <div class="activity__matrix">
                   <ol class="activity__weekdays label" aria-hidden="true">
                     <li></li>
@@ -1346,11 +1347,10 @@
                   <div class="activity__calendar" data-activity-calendar role="img" aria-label="GitHub contribution calendar, loading"></div>
                 </div>
               </div>
-              <p class="activity__hint label" aria-hidden="true">← Swipe for earlier months</p>
             </div>
             <div class="activity__foot">
               <p class="activity__source">
-                <a class="btn btn--ghost" href="https://github.com/Mclein31" target="_blank" rel="noopener noreferrer">github.com/Mclein31 <span class="btn__arrow" aria-hidden="true">↗</span></a>
+                <a class="btn btn--ghost" href="https://github.com/Mclein31" target="_blank" rel="noopener noreferrer">github.com/Mclein31</a>
               </p>
               <p class="activity__legend label" aria-hidden="true">
                 <span>less</span>
@@ -1360,31 +1360,31 @@
             </div>
           </div>
           <p class="activity__tip" data-act-tip role="status" aria-live="polite"></p>
-          <ul class="activity__stats" data-activity-stats>
+          <ul class="activity__stats" data-activity-stats data-reveal-stagger="up">
             <li>
-              <button type="button" class="activity__stat" data-hl="active" aria-pressed="false">
-                <span class="activity__stat-head"><span class="label">Total</span><span class="activity__stat-led" aria-hidden="true"></span></span>
+              <button type="button" class="activity__stat" data-stk-peel="tr" data-hl="active" aria-pressed="false">
+                <span class="activity__stat-head"><span class="label">Total</span></span>
                 <b class="activity__stat-val" data-act="total" data-tick>0</b>
                 <span class="activity__stat-note label">contributions</span>
               </button>
             </li>
             <li>
-              <button type="button" class="activity__stat" data-hl="active" aria-pressed="false">
-                <span class="activity__stat-head"><span class="label">Active days</span><span class="activity__stat-led" aria-hidden="true"></span></span>
+              <button type="button" class="activity__stat" data-stk-peel="tr" data-hl="active" aria-pressed="false">
+                <span class="activity__stat-head"><span class="label">Active days</span></span>
                 <b class="activity__stat-val" data-act="days" data-tick>0</b>
                 <span class="activity__stat-note label" data-act="daysNote">days with a push</span>
               </button>
             </li>
             <li>
-              <button type="button" class="activity__stat" data-hl="streak" aria-pressed="false">
-                <span class="activity__stat-head"><span class="label">Longest streak</span><span class="activity__stat-led" aria-hidden="true"></span></span>
+              <button type="button" class="activity__stat" data-stk-peel="tl" data-hl="streak" aria-pressed="false">
+                <span class="activity__stat-head"><span class="label">Longest streak</span></span>
                 <b class="activity__stat-val" data-act="streak" data-tick>0</b>
                 <span class="activity__stat-note label" data-act="streakNote">days in a row</span>
               </button>
             </li>
             <li>
-              <button type="button" class="activity__stat" data-hl="best" aria-pressed="false">
-                <span class="activity__stat-head"><span class="label">Best day</span><span class="activity__stat-led" aria-hidden="true"></span></span>
+              <button type="button" class="activity__stat" data-stk-peel="tr" data-hl="best" aria-pressed="false">
+                <span class="activity__stat-head"><span class="label">Best day</span></span>
                 <b class="activity__stat-val" data-act="best" data-tick>0</b>
                 <span class="activity__stat-note label" data-act="bestNote">contributions</span>
               </button>
