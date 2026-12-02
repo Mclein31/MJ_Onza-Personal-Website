@@ -24,7 +24,7 @@
    "label": "404 page",
    "kind": "screen",
    "layer": "frontend",
-   "detail": "Not-found page that shows the requested path, applies the saved theme and links to home and contact.",
+   "detail": "Not-found page that shows the requested path in the single paper theme and links to home and contact.",
    "file": "404.html"
   },
   {
@@ -40,7 +40,7 @@
    "label": "Hero and icons",
    "kind": "component",
    "layer": "frontend",
-   "detail": "Instrument hero: raw WebGL Extract-Transform-Load point field with SVG fallback and nav readout.",
+   "detail": "Sticker-desk hero: tossable name letters, scraps and prize sticker with slap-in, tidy, idle lift, scroll drift and nav readout.",
    "file": "scripts/design/hero.js"
   },
   {
@@ -88,7 +88,7 @@
    "label": "Theme",
    "kind": "component",
    "layer": "frontend",
-   "detail": "Light/dark theme manager that persists the choice.",
+   "detail": "Retired stub: one light paper theme, only clears the old saved choice.",
    "file": "scripts/core/theme.js"
   },
   {
@@ -128,7 +128,7 @@
    "label": "Browser storage",
    "kind": "store",
    "layer": "frontend",
-   "detail": "localStorage and sessionStorage for theme, cached totals, visited and liked flags, and the intro-seen flag.",
+   "detail": "localStorage and sessionStorage for cached totals, visited and liked flags, and the intro-seen flag.",
    "file": "scripts/core/theme.js"
   },
   {
@@ -136,7 +136,7 @@
    "label": "CSS tokens",
    "kind": "config",
    "layer": "frontend",
-   "detail": "Design tokens for colour, type and motion, with a dark override.",
+   "detail": "Design tokens for the single light paper palette, type and motion.",
    "file": "styles/tokens.css"
   },
   {
@@ -256,7 +256,7 @@
    "label": "Intro gate",
    "kind": "component",
    "layer": "frontend",
-   "detail": "Decides once per session whether the column-scan loader plays and fires intro:done.",
+   "detail": "Decides once per session whether the MCLEIN sticker-slap loader plays (peel the N or skip) and fires intro:done.",
    "file": "scripts/core/intro.js"
   },
   {
@@ -280,7 +280,7 @@
    "label": "WebGL helper",
    "kind": "component",
    "layer": "frontend",
-   "detail": "Decides if WebGL runs, caps DPR and drives a visibility-aware render loop.",
+   "detail": "Unused leftover WebGL helper from the old hero field: decides if WebGL runs and drives a visibility-aware render loop.",
    "file": "scripts/core/gl.js"
   },
   {
@@ -288,7 +288,7 @@
    "label": "About",
    "kind": "component",
    "layer": "frontend",
-   "detail": "Rising ink About field motion.",
+   "detail": "About section motion on taped paper scraps.",
    "file": "scripts/design/about.js"
   },
   {
@@ -309,10 +309,10 @@
   },
   {
    "id": "ui.footer",
-   "label": "Footer dot matrix",
+   "label": "Footer wordmark",
    "kind": "component",
    "layer": "frontend",
-   "detail": "Dot-matrix wordmark on a 2D canvas, the Load end of the hero pipeline.",
+   "detail": "Slap-in MCLEIN wordmark with a peelable N, plus the back-to-top sticker that launches the paper plane.",
    "file": "scripts/design/footer.js"
   },
   {
@@ -328,7 +328,7 @@
    "label": "Design steps",
    "kind": "component",
    "layer": "frontend",
-   "detail": "Imports and inits each design area module in order.",
+   "detail": "Loads eager design areas (reveal, hero, contact, scrollbar) and lazy sections as they approach the viewport.",
    "file": "scripts/design/index.js"
   },
   {
@@ -338,6 +338,46 @@
    "layer": "frontend",
    "detail": "Typed query readout, channel cards and dialog motion.",
    "file": "scripts/design/contact.js"
+  },
+  {
+   "id": "core.peel",
+   "label": "Letter peel",
+   "kind": "component",
+   "layer": "frontend",
+   "detail": "Shared peel-the-N interaction used by the preloader, hero and footer.",
+   "file": "scripts/core/peel.js"
+  },
+  {
+   "id": "ui.stickers",
+   "label": "Sticker motion",
+   "kind": "component",
+   "layer": "frontend",
+   "detail": "Shared sticker slap-in, peel and tossable drag-and-flick physics.",
+   "file": "scripts/design/stickers.js"
+  },
+  {
+   "id": "ui.material",
+   "label": "Grain dial",
+   "kind": "component",
+   "layer": "frontend",
+   "detail": "Steps the paper grain level per section as the visitor scrolls.",
+   "file": "scripts/design/material.js"
+  },
+  {
+   "id": "ui.plane",
+   "label": "Paper plane",
+   "kind": "component",
+   "layer": "frontend",
+   "detail": "Back to top folds into a paper plane that flies home and lands on the hero sticker.",
+   "file": "scripts/design/plane.js"
+  },
+  {
+   "id": "ui.proof",
+   "label": "Proof entrance",
+   "kind": "component",
+   "layer": "frontend",
+   "detail": "One-shot calm entrance for Recognition and Training prints.",
+   "file": "scripts/design/proof.js"
   },
   {
    "id": "ui.contribs",
@@ -750,9 +790,64 @@
    "label": "links home / contact"
   },
   {
-   "from": "ui.404",
-   "to": "store.local",
-   "label": "reads theme"
+   "from": "ui.hero",
+   "to": "ui.stickers",
+   "label": "tosses stickers"
+  },
+  {
+   "from": "ui.hero",
+   "to": "core.peel",
+   "label": "peels N"
+  },
+  {
+   "from": "core.intro",
+   "to": "core.peel",
+   "label": "peels N"
+  },
+  {
+   "from": "ui.footer",
+   "to": "core.peel",
+   "label": "peels N"
+  },
+  {
+   "from": "ui.footer",
+   "to": "ui.plane",
+   "label": "back to top"
+  },
+  {
+   "from": "ui.plane",
+   "to": "ui.hero",
+   "label": "lands on sticker"
+  },
+  {
+   "from": "ui.main",
+   "to": "ui.stickers",
+   "label": "inits"
+  },
+  {
+   "from": "ui.main",
+   "to": "ui.material",
+   "label": "inits"
+  },
+  {
+   "from": "ui.main",
+   "to": "ui.proof",
+   "label": "inits"
+  },
+  {
+   "from": "ui.proof",
+   "to": "ui.recognition",
+   "label": "reveals prints"
+  },
+  {
+   "from": "visitor",
+   "to": "ui.hero",
+   "label": "tosses stickers"
+  },
+  {
+   "from": "visitor",
+   "to": "ui.footer",
+   "label": "taps back to top"
   },
   {
    "from": "ui.404",
@@ -826,6 +921,23 @@
     "visitor",
     "ui.recognition",
     "ui.viewer"
+   ]
+  },
+  {
+   "name": "Toss hero stickers",
+   "steps": [
+    "visitor",
+    "ui.hero",
+    "ui.stickers"
+   ]
+  },
+  {
+   "name": "Back to top",
+   "steps": [
+    "visitor",
+    "ui.footer",
+    "ui.plane",
+    "ui.hero"
    ]
   },
   {
