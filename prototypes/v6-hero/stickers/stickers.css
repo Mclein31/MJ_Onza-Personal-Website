@@ -1,0 +1,443 @@
+/* Sticker hero v7 prototype (DOM stickers, matte vinyl). The page frame (fonts, tokens, bar, buttons) is prototype-only;
+   everything from "HERO" down is the same code as /styles/hero.css.
+   Owner rules: no status/live dots, no gloss/holo sheen (flat fills, white die-cut edge, one soft shadow), orange only
+   on the dots of the name, cobalt main colour, ALL CAPS name. */
+
+@font-face {
+  font-family: 'Geist'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url('/assets/fonts/geist-v5-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono'; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url('/assets/fonts/geist-mono-v6-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: block;
+  src: url('./fonts/anton-v27-latin.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: only light;
+  --paper: #EEF0F4;
+  --paper-2: #F7F8FA;
+  --cobalt: #2448D8;
+  --navy: #0E1A4F;
+  --sky: #DDE5FF;
+  --ink: #0F1012;
+  --orange: #FF4F00;
+  --muted: #545C72;
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --m: clamp(16px, 2.6vw, 40px);
+  --nav-h: 56px;
+  --btn-h: 44px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --t-lede: clamp(1.0625rem, 1.45vw, 1.3125rem);
+  --grain: url('/assets/texture/grain.png');
+}
+@media (max-width: 720px) { :root { --nav-h: 52px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body { overflow-x: clip; }
+body::after {                                   /* paper grain over everything (the site's body::after does the same) */
+  content: ''; position: fixed; inset: 0; z-index: 500; pointer-events: none;
+  background: var(--grain) 0 0 / 256px 256px; opacity: .08; mix-blend-mode: multiply;
+}
+.container { width: min(100%, 2400px); margin-inline: auto; padding-inline: var(--m); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.proto-bar {
+  position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: var(--m);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.proto-bar__brand { font: 400 1.25rem/1 var(--display); letter-spacing: .02em; color: var(--navy); text-decoration: none; }
+.proto-bar__nav { display: flex; gap: clamp(12px, 2vw, 28px); }
+.proto-bar__nav a { color: var(--navy); text-decoration: none; font-size: .875rem; font-weight: 500; }
+@media (max-width: 480px) { .proto-bar__nav { gap: 10px; } .proto-bar__nav a { font-size: .78rem; } }
+.proto-next { min-height: 60vh; display: grid; place-items: center; color: var(--muted); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: var(--btn-h); padding: 0 20px; border: 0; cursor: pointer;
+  font: 600 .9375rem/1 var(--sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6px; }
+
+/* =====================================================================================================================
+   HERO (same code as /styles/hero.css)
+   ===================================================================================================================== */
+.hero { position: relative; }
+html.is-intro [data-hero] { opacity: 0; }
+
+.hero__sheet {
+  position: relative;
+  min-height: max(100svh, 560px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  overflow: clip;                       /* a tossed sticker can never widen the page */
+}
+
+/* ---- top row: the status label sticker (no dot) and a quiet meta line ---- */
+.hero__top {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: clamp(14px, 2.6vh, 30px);
+}
+.hero__status {
+  margin: 0 0 0 4px;
+  display: inline-block;
+  padding: 7px 12px 6px;
+  border-radius: 6px;
+  background: var(--sky);
+  color: var(--navy);
+  font: 600 .75rem/1.25 var(--sans);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 4px #fff, 0 7px 14px -6px rgb(14 26 79 / .38);
+  rotate: -1.6deg;
+}
+.hero__meta {
+  margin: 0;
+  font: 500 .72rem/1 var(--sans);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- the desk: the name and its stickers. Everything on it is a sticker (.hs) you can grab. ---- */
+.hero__desk {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: clamp(28px, 6vh, 72px) var(--m) clamp(20px, 4vh, 48px);
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.hero__wrap {
+  /* one size drives the whole collage: every sticker on the desk is sized in em of the name */
+  --fs: min(13.2vw, calc((100svh - 330px) / 2.15), 240px);
+  --cut: #fff;
+  /* die-cut white edge: 16 offset copies of the glyph (round, follows the letter; flat, no sheen) */
+  --ring: .085em 0 0 var(--cut), .0785em .0325em 0 var(--cut), .0601em .0601em 0 var(--cut), .0325em .0785em 0 var(--cut), 0 .085em 0 var(--cut), -.0325em .0785em 0 var(--cut), -.0601em .0601em 0 var(--cut), -.0785em .0325em 0 var(--cut), -.085em 0 0 var(--cut), -.0785em -.0325em 0 var(--cut), -.0601em -.0601em 0 var(--cut), -.0325em -.0785em 0 var(--cut), 0 -.085em 0 var(--cut), .0325em -.0785em 0 var(--cut), .0601em -.0601em 0 var(--cut), .0785em -.0325em 0 var(--cut);
+  --ring-line: .032em 0 0 var(--cobalt), .0296em .0122em 0 var(--cobalt), .0226em .0226em 0 var(--cobalt), .0122em .0296em 0 var(--cobalt), 0 .032em 0 var(--cobalt), -.0122em .0296em 0 var(--cobalt), -.0226em .0226em 0 var(--cobalt), -.0296em .0122em 0 var(--cobalt), -.032em 0 0 var(--cobalt), -.0296em -.0122em 0 var(--cobalt), -.0226em -.0226em 0 var(--cobalt), -.0122em -.0296em 0 var(--cobalt), 0 -.032em 0 var(--cobalt), .0122em -.0296em 0 var(--cobalt), .0226em -.0226em 0 var(--cobalt), .0296em -.0122em 0 var(--cobalt);
+  --ring-wide: .11em 0 0 var(--cut), .1046em .034em 0 var(--cut), .089em .0647em 0 var(--cut), .0647em .089em 0 var(--cut), .034em .1046em 0 var(--cut), 0 .11em 0 var(--cut), -.034em .1046em 0 var(--cut), -.0647em .089em 0 var(--cut), -.089em .0647em 0 var(--cut), -.1046em .034em 0 var(--cut), -.11em 0 0 var(--cut), -.1046em -.034em 0 var(--cut), -.089em -.0647em 0 var(--cut), -.0647em -.089em 0 var(--cut), -.034em -.1046em 0 var(--cut), 0 -.11em 0 var(--cut), .034em -.1046em 0 var(--cut), .0647em -.089em 0 var(--cut), .089em -.0647em 0 var(--cut), .1046em -.034em 0 var(--cut);
+  /* one soft shadow + a 1px cut edge; it lifts (bigger, softer) while held and grows in when a sticker slaps down */
+  --sh: drop-shadow(max(.5px, .003em) max(.8px, .005em) 0 rgb(112 124 158 / .45)) drop-shadow(0 .026em .03em rgb(14 26 79 / .24));
+  --sh-0: drop-shadow(0 0 0 rgb(112 124 158 / 0)) drop-shadow(0 .004em .006em rgb(14 26 79 / 0));
+  --sh-held: drop-shadow(max(.5px, .003em) max(.8px, .005em) 0 rgb(112 124 158 / .3)) drop-shadow(.012em .085em .07em rgb(14 26 79 / .26));
+  --sh-lift: drop-shadow(max(.5px, .003em) max(.8px, .005em) 0 rgb(112 124 158 / .35)) drop-shadow(.02em .06em .06em rgb(14 26 79 / .26));
+  position: relative;
+  isolation: isolate;
+  font-size: var(--fs);
+  translate: -.22em .2em;               /* the prize hangs off the right edge and the note sits above: re-centre */
+}
+
+.hero__name {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font: 400 1em/1.06 var(--display);
+  letter-spacing: 0;
+  color: var(--cobalt);
+}
+.hero__line { display: flex; align-items: center; }
+.hero__word { position: relative; display: flex; align-items: center; }
+.hero__word--3 { margin: -.045em 0 0 .06em; }
+
+/* every sticker: the outer box is moved by the physics (translate + rotate), the inner one carries the authored tilt,
+   the slap, the press and the idle corner lift */
+.hs { position: relative; touch-action: pan-y; cursor: grab; }
+.hs.is-held { cursor: grabbing; }
+.hs > .hs__in {
+  display: block;
+  rotate: var(--r, 0deg);
+  filter: var(--sh);
+  transition: scale 260ms cubic-bezier(.3, 1.5, .5, 1), filter 280ms ease-out;
+}
+.hs.is-held > .hs__in { scale: 1.03; filter: var(--sh-held); transition-duration: 120ms, 160ms; }
+
+/* letters */
+.hl { color: var(--hl, var(--cobalt)); }
+.hl + .hl, .hl-dot + .hl, .hl + .hl-dot { margin-left: -.024em; }
+.hl > .hs__in { translate: 0 var(--dy, 0); padding-inline: .012em; text-shadow: var(--ring); }
+.hl--navy { --hl: var(--navy); }
+.hl--outline > .hs__in { color: #fff; text-shadow: var(--ring-line), var(--ring-wide); }
+
+/* the orange dots: the only orange on the page (the period after ONZA and the word separators) */
+.hl-dot { --sz: .19em; flex: none; z-index: 1; }
+.hl-dot > .hs__in {
+  width: var(--sz); height: var(--sz);
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 .048em var(--cut);
+  color: transparent;
+  overflow: hidden;
+  line-height: 0;
+}
+.hl-dot--sep { margin: 0 .13em 0 .15em; translate: 0 .02em; }
+.hl-dot--sep2 { display: none; }
+.hl-dot--period { --sz: .235em; align-self: flex-end; margin: 0 0 .13em .07em; }
+
+/* torn paper scraps behind the words: white pulp edge, coloured face (both clipped, so the shadow lives on .hs__in) */
+.hs--scrap { position: absolute; z-index: -1; width: var(--w); height: var(--h); }
+.hs--scrap > .hs__in { position: relative; width: 100%; height: 100%; }
+.hs--scrap > .hs__in::before,
+.hs--scrap > .hs__in::after { content: ''; position: absolute; clip-path: var(--tear); }
+.hs--scrap > .hs__in::before { inset: 0; background: #FAFBFD; }
+.hs--scrap > .hs__in::after { inset: max(2px, .014em); background: var(--face); }
+.hs--scrap-grid {
+  --w: 1.45em; --h: .9em; left: -.14em; top: -.2em; --r: -5.5deg;
+  --face: linear-gradient(90deg, rgb(36 72 216 / .13) 1px, transparent 1px) 0 0 / .07em .07em,
+          linear-gradient(rgb(36 72 216 / .13) 1px, transparent 1px) 0 0 / .07em .07em, #E3E9F5;
+  --tear: polygon(0% 0%,5% 2%,10% 1.3%,15% 1.7%,20% .8%,25% 1.8%,30% 1.5%,35% 2.7%,40% .3%,45% 0%,50% .8%,55% 2.1%,60% .9%,65% 2.4%,70% 1.1%,75% 0%,80% 0%,85% .9%,90% 0%,95% .2%,99.6% 0%,98.1% 5%,97.4% 10%,99.3% 15%,97.3% 20%,99.1% 25%,97.4% 30%,98.6% 35%,100% 40%,98.6% 45%,99.6% 50%,100% 55%,99.2% 60%,97.4% 65%,97.7% 70%,97.7% 75%,98.9% 80%,97.2% 85%,99.3% 90%,97.6% 95%,100% 97.8%,95% 97.3%,90% 100%,85% 98.6%,80% 97.7%,75% 99.7%,70% 98.3%,65% 99.6%,60% 97.9%,55% 98.7%,50% 100%,45% 97.7%,40% 98.1%,35% 99.1%,30% 100%,25% 98.6%,20% 98.4%,15% 99.6%,10% 97.6%,5% 99.9%,1.6% 100%,1.4% 95%,1% 90%,2.4% 85%,.8% 80%,.3% 75%,.1% 70%,.7% 65%,1.7% 60%,1.7% 55%,0% 50%,0% 45%,2.1% 40%,0% 35%,1.9% 30%,1.7% 25%,1.5% 20%,.4% 15%,1.5% 10%,1.8% 5%);
+}
+.hs--scrap-ruled {
+  --w: 1.36em; --h: .84em; left: .5em; top: .3em; --r: 4.2deg;
+  --face: linear-gradient(90deg, transparent .11em, rgb(36 72 216 / .3) .11em, rgb(36 72 216 / .3) calc(.11em + 1px), transparent calc(.11em + 1px)),
+          repeating-linear-gradient(180deg, transparent 0 .064em, rgb(36 72 216 / .15) .064em calc(.064em + 1px)), #F5F7FB;
+  --tear: polygon(0% 0%,5% 2.5%,10% 2.3%,15% 2%,20% 0%,25% 2.6%,30% 1.1%,35% .5%,40% 1.1%,45% 2.6%,50% .3%,55% 1.9%,60% 2.8%,65% .5%,70% 0%,75% 1.1%,80% .1%,85% 1.1%,90% 1.6%,95% 0%,97.4% 0%,98.8% 5%,99.9% 10%,97.5% 15%,99% 20%,99.7% 25%,98.3% 30%,97.8% 35%,98.3% 40%,98.1% 45%,97.4% 50%,99.1% 55%,99.2% 60%,98.2% 65%,100% 70%,100% 75%,97.3% 80%,99.6% 85%,99.8% 90%,99.2% 95%,100% 99.5%,95% 97.7%,90% 100%,85% 98.9%,80% 99.2%,75% 100%,70% 97.4%,65% 97.8%,60% 97.2%,55% 97.8%,50% 98.9%,45% 98.8%,40% 99.9%,35% 98.9%,30% 98.1%,25% 98.4%,20% 99.3%,15% 98.9%,10% 98.4%,5% 98.7%,1.4% 100%,2.3% 95%,1.9% 90%,1.6% 85%,2.4% 80%,2.5% 75%,0% 70%,.6% 65%,1.6% 60%,.5% 55%,0% 50%,.4% 45%,1.1% 40%,2.2% 35%,1% 30%,2.1% 25%,1.4% 20%,1.6% 15%,.7% 10%,1.6% 5%);
+}
+.hs--scrap-navy {
+  --w: 1.5em; --h: .82em; right: -.66em; top: .2em; --r: 3.1deg;
+  --face: radial-gradient(circle, rgb(255 255 255 / .16) .6px, transparent 1.2px) 0 0 / .07em .07em, var(--navy);
+  --tear: polygon(0% 1%,5% 2.7%,10% .1%,15% .9%,20% 1.8%,25% .9%,30% .2%,35% .3%,40% 1.2%,45% 1.1%,50% 0%,55% .8%,60% 1.1%,65% 0%,70% 0%,75% 1.7%,80% 2.7%,85% 2.8%,90% 0%,95% 1.4%,97.2% 0%,98.6% 5%,100% 10%,99.2% 15%,99.5% 20%,100% 25%,100% 30%,99.8% 35%,99.4% 40%,97.5% 45%,99.1% 50%,98.9% 55%,100% 60%,99.1% 65%,98.1% 70%,98.7% 75%,100% 80%,99.3% 85%,99.5% 90%,97.6% 95%,100% 100%,95% 98.8%,90% 100%,85% 100%,80% 98.1%,75% 97.9%,70% 97.5%,65% 98.7%,60% 98.8%,55% 98.8%,50% 98.8%,45% 99.6%,40% 99%,35% 97.7%,30% 99.2%,25% 99.6%,20% 100%,15% 97.2%,10% 99%,5% 98.7%,0% 100%,2.6% 95%,1.4% 90%,2.7% 85%,2.5% 80%,2.4% 75%,1.3% 70%,.4% 65%,1.5% 60%,1.2% 55%,.2% 50%,1.4% 45%,1.9% 40%,.6% 35%,2.7% 30%,2.8% 25%,1.6% 20%,2.1% 15%,2.4% 10%,.6% 5%);
+}
+.hs--scrap-navy > .hs__in::before { background: #D3DAE8; }
+
+/* washi tape: translucent pale strips with ragged ends, stuck across a letter (it travels with that letter) */
+.hero__tape {
+  position: absolute;
+  z-index: 3;
+  width: .56em; height: .14em;
+  background: var(--tape, rgb(36 72 216 / .24));
+  clip-path: polygon(0 0, 100% 0, 97% 14%, 100% 28%, 96.5% 43%, 100% 57%, 97% 72%, 100% 86%, 97.5% 100%, 0 100%, 3% 86%, 0 72%, 3.5% 57%, 0 43%, 3% 28%, 0 14%);
+  rotate: var(--tr, 0deg);
+  pointer-events: none;
+}
+.hero__tape--a { left: -.06em; top: -.05em; --tr: -18deg; }
+.hero__tape--b { left: -.2em; top: -.04em; width: .46em; --tr: 24deg; --tape: rgb(221 229 255 / .7); }
+.hero__tape--c { left: -.16em; bottom: .04em; width: .5em; --tr: 13deg;
+  --tape: repeating-linear-gradient(115deg, rgb(36 72 216 / .2) 0 3px, rgb(244 247 253 / .55) 3px 9px); }
+
+/* hand-lettered note + doodle arrow */
+.hero__note { position: absolute; z-index: 4; left: -.5em; top: -.74em; width: .64em; }
+.hero__note > .hs__in {
+  padding: .035em .05em .02em;
+  border-radius: max(3px, .02em);
+  background: var(--sky);
+  box-shadow: 0 0 0 max(3px, .022em) var(--cut);
+}
+.hero__note svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__ink path { fill: none; stroke: var(--navy); stroke-width: 3.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.hero__arrow { position: absolute; z-index: 4; left: .12em; top: -.66em; width: .5em; pointer-events: none; }
+.hero__arrow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__arrow path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; pointer-events: stroke; }
+.hero__arrow-cut { stroke: var(--cut); stroke-width: 13; }
+.hero__arrow-ink { stroke: var(--cobalt); stroke-width: 4.4; }
+
+/* the prize: AdvanCare (2nd place, Cagayan Innovation Hack 2026) with a peeled corner, a tape strip and a burst */
+.hero__prize { position: absolute; z-index: 2; right: -.76em; top: 1.02em; width: clamp(150px, 1.1em, 250px); }
+.hero__prize > .hs__in { position: relative; }
+.hero__card {
+  --peel: clamp(16px, .1em, 26px);
+  display: block;
+  padding: clamp(5px, .03em, 8px) clamp(5px, .03em, 8px) 0;
+  border-radius: 4px;
+  background: var(--cut);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel)), calc(100% - var(--peel)) 100%, 0 100%);
+}
+.hero__card img { display: block; width: 100%; height: auto; border-radius: 2px; -webkit-user-drag: none; pointer-events: none; }
+.hero__cap { display: grid; gap: 3px; padding: 7px 3px 9px; color: var(--navy); }
+.hero__cap b { font: 400 clamp(.95rem, .085em, 1.25rem)/1 var(--display); letter-spacing: .03em; font-weight: 400; }
+.hero__cap span { font: 500 clamp(.625rem, .05em, .75rem)/1.2 var(--sans); color: #46506B; }
+.hero__flap {                            /* the folded-back corner: matte underside, flat colour */
+  position: absolute; right: 0; bottom: 0;
+  width: clamp(16px, .1em, 26px); aspect-ratio: 1;
+  background: #E2E7F0;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  filter: drop-shadow(-1px -1px 1.5px rgb(14 26 79 / .18));
+}
+.hero__tape--prize { left: -.08em; top: -.06em; width: .5em; --tr: -24deg; --tape: rgb(14 26 79 / .2); }
+.hero__burst {
+  position: absolute; z-index: 3;
+  top: -.17em; right: -.15em;
+  width: clamp(58px, .4em, 92px); aspect-ratio: 1;
+  display: grid; place-content: center; justify-items: center;
+  color: #fff;
+  rotate: 12deg;
+  filter: drop-shadow(0 3px 3px rgb(14 26 79 / .26));
+  --star: polygon(50% 0%,57.5% 7.7%,67.1% 3%,71.5% 12.8%,82.1% 11.7%,82.9% 22.4%,93.3% 25%,90.4% 35.3%,99.2% 41.3%,93% 50%,99.2% 58.7%,90.4% 64.7%,93.3% 75%,82.9% 77.6%,82.1% 88.3%,71.5% 87.2%,67.1% 97%,57.5% 92.3%,50% 100%,42.5% 92.3%,32.9% 97%,28.5% 87.2%,17.9% 88.3%,17.1% 77.6%,6.7% 75%,9.6% 64.7%,.8% 58.7%,7% 50%,.8% 41.3%,9.6% 35.3%,6.7% 25%,17.1% 22.4%,17.9% 11.7%,28.5% 12.8%,32.9% 3%,42.5% 7.7%);
+}
+.hero__burst::before, .hero__burst::after { content: ''; position: absolute; clip-path: var(--star); }
+.hero__burst::before { inset: 0; background: var(--cut); }
+.hero__burst::after { inset: 8%; background: var(--cobalt); }
+.hero__burst b, .hero__burst span { position: relative; z-index: 1; }
+.hero__burst b { font: 400 clamp(1.35rem, .14em, 2rem)/.92 var(--display); letter-spacing: .02em; }
+.hero__burst span { font: 700 clamp(.5rem, .042em, .62rem)/1 var(--sans); letter-spacing: .12em; margin-top: 2px; }
+.hero__spark { position: absolute; z-index: 3; right: -.98em; top: .62em; width: .2em; pointer-events: none; }
+.hero__spark svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__spark path { fill: var(--cobalt); stroke: var(--cut); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; pointer-events: visiblePainted; }
+
+/* ---- foot: intro, hint and the two actions (label stickers, no orange marks) ---- */
+.hero__foot {
+  position: relative; z-index: 2;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px;
+  padding-bottom: max(clamp(18px, 3.6vh, 42px), env(safe-area-inset-bottom, 0px));
+}
+.hero__copy { display: grid; gap: 10px; max-width: 40ch; }
+.hero__intro {
+  margin: 0;
+  font: 500 var(--t-lede)/1.34 var(--sans);
+  letter-spacing: -.012em;
+  color: var(--navy);
+  text-wrap: pretty;
+}
+.hero__hint {
+  margin: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  font: 500 .75rem/1.3 var(--sans);
+  color: var(--muted);
+}
+.hero__hint kbd {
+  display: inline-block; padding: 1px 5px; border-radius: 3px;
+  font: 500 .6875rem/1.3 var(--mono); color: var(--navy);
+  background: #fff; box-shadow: 0 0 0 1px rgb(14 26 79 / .14), 0 1px 0 1px rgb(14 26 79 / .1);
+}
+.hero__hint--coarse { display: none; }
+@media (hover: none), (pointer: coarse) { .hero__hint--fine { display: none; } .hero__hint--coarse { display: inline; } }
+.hero__tidy {
+  appearance: none; border: 0; cursor: pointer;
+  min-height: 30px; padding: 5px 12px;
+  border-radius: 6px;
+  background: #fff; color: var(--cobalt);
+  font: 600 .75rem/1 var(--sans); letter-spacing: .02em;
+  box-shadow: 0 0 0 1.5px rgb(36 72 216 / .35), 0 5px 10px -6px rgb(14 26 79 / .4);
+  rotate: 1.5deg;
+}
+/* the Tidy button keeps its space while hidden: showing it must never reflow the foot (that would shift the centred
+   collage, i.e. move every sticker the visitor just dropped) */
+.hero__tidy[hidden] { display: inline-block; visibility: hidden; }
+.hero__tidy:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; }
+
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; flex: none; padding: 4px; }
+.hero__btn {
+  --die: 4px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 var(--die) #fff, 0 8px 16px -8px rgb(14 26 79 / .45);
+  transition: translate 200ms var(--ease-out), rotate 200ms var(--ease-out), box-shadow 200ms var(--ease-out), scale 120ms var(--ease-out), background-color 200ms ease-out;
+}
+.hero__btn.btn--primary { background: var(--cobalt); color: #fff; rotate: -1.5deg; }
+.hero__btn.btn--secondary { background: var(--paper-2); color: var(--navy); rotate: 1.2deg; box-shadow: 0 0 0 var(--die) #fff, 0 0 0 calc(var(--die) + 1px) rgb(14 26 79 / .08), 0 8px 16px -8px rgb(14 26 79 / .4); }
+@media (hover: hover) and (pointer: fine) {
+  .hero__btn:hover { translate: 0 -2px; rotate: 0deg; box-shadow: 0 0 0 var(--die) #fff, 0 14px 22px -10px rgb(14 26 79 / .5); }
+  .hero__btn.btn--primary:hover { background: #1E3EC4; }
+  .hero__btn svg { transition: translate 200ms var(--ease-out); }
+  .hero__btn:hover svg { translate: 3px 0; }
+}
+.hero__btn:active { scale: .97; translate: 0 0; }
+
+/* ---- layouts ---- */
+@media (max-width: 960px) {
+  .hero__meta { display: none; }
+}
+@media (max-width: 640px) {
+  /* three centred rows: MCLEIN / · JEI · / ONZA. The note sits above and the prize below, in the flow, so neither can
+     ever cover the name and the desk centres the whole collage */
+  .hero__wrap {
+    --fs: min(calc((100vw - 2 * var(--m) - 34px) / 3.7), calc((100svh - 292px) / 5.35));
+    translate: none;
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: .52em;
+  }
+  .hero__name { align-items: center; }
+  .hero__line { flex-direction: column; align-items: center; }
+  .hero__word--2, .hero__word--3 { margin: -.05em 0 0; }
+  .hl-dot--sep { margin: 0 .16em 0 0; }
+  .hl-dot--sep2 { display: block; margin: 0 0 0 .16em; }
+  .hs--scrap-grid { left: -.22em; top: -.16em; }
+  .hs--scrap-ruled { display: none; }
+  .hs--scrap-navy { right: -.4em; top: .24em; }
+  .hero__note { left: -.12em; top: 0; width: .74em; }
+  .hero__arrow { left: .66em; top: .02em; width: .46em; rotate: 6deg; }
+  .hero__prize { position: relative; right: auto; top: auto; align-self: flex-end; margin: .2em -.12em 0 0; width: clamp(124px, 1.8em, 200px); }
+  .hero__spark { left: .05em; right: auto; top: auto; bottom: .55em; width: .28em; }
+  .hero__desk { padding-block: 8px 16px; }
+  .hero__foot { flex-direction: column; align-items: stretch; gap: 16px; }
+  .hero__cta { gap: 12px; }
+  .hero__btn { flex: 1 1 0; padding-inline: 12px; }
+}
+
+/* ---- motion: one strong moment (the slap-in), then calm. Hidden only while JS is about to slap; a timed CSS
+        failsafe shows everything at 3.6s if the script never runs. ---- */
+html.has-reveal .hero__desk:not(.is-slap):not(.is-in) .hs__in {
+  opacity: 0;
+  animation: hs-reveal 1ms linear 3.6s forwards;
+}
+.hero__desk.is-slap .hs > .hs__in {
+  animation: hs-slap 440ms var(--d, 0ms) both;
+}
+.hero__desk.is-slap .hs--scrap > .hs__in { animation-name: hs-slap-soft; animation-duration: 380ms; }
+.hero__desk.is-slap .hl-dot--period > .hs__in { animation-name: hs-drop; animation-duration: 620ms; }
+.hero__desk.is-slap .hero__tape { animation: hs-tape 300ms cubic-bezier(.3, .7, .2, 1) var(--dt, 0ms) both; }
+.hero__desk.is-slap .hero__burst { animation: hs-burst 520ms cubic-bezier(.3, .7, .3, 1) var(--db, 0ms) both; }
+.hero__desk.is-slap .hero__ink path { animation: hs-draw 140ms linear calc(var(--dn, 0ms) + var(--k, 0) * 95ms) both; }
+.hero__desk.is-slap .hero__arrow path { animation: hs-draw 640ms cubic-bezier(.45, 0, .2, 1) var(--da, 0ms) both; }
+.hero__desk.is-slap .hero__spark > .hs__in { animation: hs-pop 520ms cubic-bezier(.3, 1.6, .5, 1) var(--d, 0ms) both; }
+
+@keyframes hs-slap {
+  0%   { opacity: 0; transform: translateY(-.1em) scale(1.25); filter: var(--sh-0); animation-timing-function: cubic-bezier(.55, 0, .9, .45); }
+  56%  { opacity: 1; transform: none; scale: 1.08 .9; filter: var(--sh); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  80%  { scale: .985 1.025; }
+  100% { opacity: 1; transform: none; scale: 1; filter: var(--sh); }
+}
+@keyframes hs-slap-soft {
+  0%   { opacity: 0; transform: translateY(-.05em) scale(1.12); filter: var(--sh-0); animation-timing-function: cubic-bezier(.5, 0, .85, .5); }
+  60%  { opacity: 1; transform: none; scale: 1.03 .97; filter: var(--sh); }
+  100% { opacity: 1; transform: none; scale: 1; filter: var(--sh); }
+}
+@keyframes hs-drop {
+  0%   { opacity: 0; transform: translateY(-1.2em) scale(1.3); filter: var(--sh-0); animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
+  38%  { opacity: 1; transform: none; scale: 1.24 .74; filter: var(--sh); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  58%  { transform: translateY(-.22em); scale: .92 1.08; animation-timing-function: cubic-bezier(.55, 0, .8, .4); }
+  76%  { transform: none; scale: 1.08 .94; }
+  100% { opacity: 1; transform: none; scale: 1; filter: var(--sh); }
+}
+@keyframes hs-tape {
+  0%   { opacity: 0; transform: scaleX(0); transform-origin: 0 50%; }
+  30%  { opacity: 1; }
+  100% { opacity: 1; transform: none; transform-origin: 0 50%; }
+}
+@keyframes hs-burst {
+  0%   { opacity: 0; transform: scale(1.7) rotate(-40deg); animation-timing-function: cubic-bezier(.55, 0, .9, .45); }
+  55%  { opacity: 1; transform: scale(.9, .86) rotate(4deg); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  80%  { transform: scale(1.04) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hs-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hs-pop {
+  0%   { opacity: 0; transform: scale(0) rotate(-90deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hs-reveal { 1%, 100% { opacity: 1; } }
+
+/* idle: now and then one sticker lifts a corner off the paper and presses back down (never continuous) */
+.hs.is-lift > .hs__in { transform-origin: var(--lo, 0 0); animation: hs-lift 1500ms cubic-bezier(.35, .1, .3, 1) both; }
+@keyframes hs-lift {
+  0%   { transform: none; filter: var(--sh); }
+  32%  { transform: perspective(3em) rotate3d(var(--lx, 1), var(--ly, -1), 0, var(--la, 14deg)); filter: var(--sh-lift); }
+  58%  { transform: perspective(3em) rotate3d(var(--lx, 1), var(--ly, -1), 0, calc(var(--la, 14deg) * .8)); filter: var(--sh-lift); }
+  100% { transform: none; filter: var(--sh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *, .hero *::before, .hero *::after { animation: none !important; transition: none !important; }
+}

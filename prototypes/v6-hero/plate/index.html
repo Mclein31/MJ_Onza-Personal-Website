@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Machined Plate</title>
+  <meta name="description" content="Hero prototype v6: the name engraved into a machined instrument faceplate.">
+  <link rel="preload" href="/assets/fonts/geist-v5-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono-v6-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./plate.css">
+</head>
+<body>
+  <main id="top">
+    <section class="track" data-track aria-labelledby="hero-name">
+      <div class="stage" data-stage>
+        <div class="plate" data-plate>
+          <div class="plate__tilt" data-tilt>
+            <canvas class="plate__gl" data-gl aria-hidden="true"></canvas>
+            <div class="plate__ui">
+              <p class="plate__status" data-status><span class="led" aria-hidden="true"></span>Open to data engineering internships</p>
+              <h1 class="plate__name" id="hero-name">McLein Jei Onza<span class="plate__dot">.</span></h1>
+              <div class="plate__copy" data-copy>
+                <p class="plate__line">I build full-stack apps and train in data engineering.</p>
+                <div class="plate__cta">
+                  <a class="key key--primary" href="#work" data-to-work>See the work</a>
+                  <a class="key" href="mailto:mcleinjeionza06@gmail.com">Send a message</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lift" data-lift aria-hidden="true"></div>
+
+        <div class="work" id="work" data-work>
+          <div class="work__head" data-work-head>
+            <h2 class="work__title">Selected work</h2>
+            <p class="work__meta">05 projects · 2026</p>
+          </div>
+          <ol class="cards">
+            <li class="card" data-card>
+              <a href="/#advancare">
+                <span class="card__bg" aria-hidden="true"></span>
+                <span class="card__top" aria-hidden="true"></span>
+                <span class="card__edge card__edge--l" aria-hidden="true"></span>
+                <span class="card__edge card__edge--r" aria-hidden="true"></span>
+                <span class="card__edge card__edge--b" aria-hidden="true"></span>
+                <span class="card__in">
+                  <span class="card__idx">01</span>
+                  <span class="card__name">AdvanCare</span>
+                  <span class="card__role">Community healthcare</span>
+                  <img class="card__img" src="/assets/images/projects/intro-advancare.webp" alt="" width="520" height="293" decoding="async">
+                </span>
+              </a>
+            </li>
+            <li class="card" data-card>
+              <a href="/#medcore">
+                <span class="card__bg" aria-hidden="true"></span>
+                <span class="card__top" aria-hidden="true"></span>
+                <span class="card__edge card__edge--l" aria-hidden="true"></span>
+                <span class="card__edge card__edge--r" aria-hidden="true"></span>
+                <span class="card__edge card__edge--b" aria-hidden="true"></span>
+                <span class="card__in">
+                  <span class="card__idx">02</span>
+                  <span class="card__name">MedCore</span>
+                  <span class="card__role">Hospital billing</span>
+                  <img class="card__img" src="/assets/images/projects/intro-medcore.webp" alt="" width="520" height="293" decoding="async">
+                </span>
+              </a>
+            </li>
+            <li class="card" data-card>
+              <a href="/#servio">
+                <span class="card__bg" aria-hidden="true"></span>
+                <span class="card__top" aria-hidden="true"></span>
+                <span class="card__edge card__edge--l" aria-hidden="true"></span>
+                <span class="card__edge card__edge--r" aria-hidden="true"></span>
+                <span class="card__edge card__edge--b" aria-hidden="true"></span>
+                <span class="card__in">
+                  <span class="card__idx">03</span>
+                  <span class="card__name">SERVIO</span>
+                  <span class="card__role">Local services</span>
+                  <img class="card__img" src="/assets/images/projects/intro-servio.webp" alt="" width="520" height="293" decoding="async">
+                </span>
+              </a>
+            </li>
+            <li class="card" data-card>
+              <a href="/#medrec">
+                <span class="card__bg" aria-hidden="true"></span>
+                <span class="card__top" aria-hidden="true"></span>
+                <span class="card__edge card__edge--l" aria-hidden="true"></span>
+                <span class="card__edge card__edge--r" aria-hidden="true"></span>
+                <span class="card__edge card__edge--b" aria-hidden="true"></span>
+                <span class="card__in">
+                  <span class="card__idx">04</span>
+                  <span class="card__name">MedRec</span>
+                  <span class="card__role">Personal health records</span>
+                  <img class="card__img" src="/assets/images/projects/intro-medrec.webp" alt="" width="520" height="293" decoding="async">
+                </span>
+              </a>
+            </li>
+            <li class="card" data-card>
+              <a href="/#mulat">
+                <span class="card__bg" aria-hidden="true"></span>
+                <span class="card__top" aria-hidden="true"></span>
+                <span class="card__edge card__edge--l" aria-hidden="true"></span>
+                <span class="card__edge card__edge--r" aria-hidden="true"></span>
+                <span class="card__edge card__edge--b" aria-hidden="true"></span>
+                <span class="card__in">
+                  <span class="card__idx">05</span>
+                  <span class="card__name">Mulat Media</span>
+                  <span class="card__role">Student publishing</span>
+                  <img class="card__img" src="/assets/images/projects/intro-mulat.webp" alt="" width="520" height="293" decoding="async">
+                </span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>v6 hero lab · Machined plate</p>
+    <a href="#top" data-top>Back to top</a>
+  </footer>
+  <script type="module" src="./plate.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ECEEF2">
+  <meta name="robots" content="noindex">
+  <title>MCLEIN JEI ONZA — Sticker Collage Hero</title>
+
+  <link rel="preload" href="/assets/fonts/geist-v5-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono-v6-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/anton-v27-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./stickers.css">
+</head>
+<body>
+  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <section class="hero" data-hero aria-labelledby="hero-name">
+    <!-- Interactive die-cut vinyl sticker collage canvas -->
+    <canvas class="collage-canvas" data-canvas aria-hidden="true"></canvas>
+
+    <!-- Accessible real H1 for SEO and screen readers -->
+    <h1 class="sr-only" id="hero-name">MCLEIN JEI ONZA.</h1>
+
+    <!-- Slim top navigation -->
+    <header class="nav-bar">
+      <div class="nav-bar__inner">
+        <a class="brand" href="/" aria-label="McLein Jei Onza — Home">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">MJO</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href="/#journey">Journey</a>
+          <a href="/#stack">Stack</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Top meta strip: kicker + subtle desk hint -->
+    <div class="hero__top">
+      <p class="kicker">
+        <span class="kicker__dot" aria-hidden="true"></span>
+        <span>Open to data engineering internships</span>
+      </p>
+      <div class="desk-meta" aria-hidden="true">
+        <span class="desk-meta__spec">BSCS · DATA ENGINEERING</span>
+      </div>
+    </div>
+
+    <!-- Measured layout stage where resting stickers compose cleanly -->
+    <div class="hero__stage" data-stage aria-hidden="true"></div>
+
+    <!-- Bottom editorial copy, actions, and tidy control -->
+    <div class="hero__foot">
+      <div class="hero__copy">
+        <p class="hero__line">I build full-stack apps and train in data engineering.</p>
+        <div class="hero__hint-row">
+          <p class="hint">
+            <span class="hint--fine">Grab &amp; toss any sticker · Double-click or press <kbd>R</kbd> to tidy</span>
+            <span class="hint--coarse">Drag &amp; toss any sticker · Double-tap to tidy</span>
+          </p>
+          <button class="tidy-btn" type="button" data-tidy hidden>
+            <span aria-hidden="true">↺</span>
+            <span>Tidy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/#work">
+          <span>See the work</span>
+          <svg class="btn__icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </a>
+        <a class="btn btn--secondary" href="/#contact">Send a message</a>
+      </div>
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" data-live></p>
+  </section>
+
+  <script type="module" src="./stickers.js"></script>
+</body>
+</html>

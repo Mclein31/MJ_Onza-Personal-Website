@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#E9EAEC">
+  <link rel="icon" href="data:,">
+  <title>McLein Jei Onza — Punch Card Hero</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <p class="status">
+      <span class="status__dot" aria-hidden="true"></span>
+      <span>Open to data engineering internships</span>
+    </p>
+    <div class="topbar__right">
+      <span class="telemetry" data-telemetry>IBM-5081 · COL 00/80</span>
+      <button type="button" class="replay-btn" data-replay>Replay punch</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-stage" id="hero" aria-label="Hero punch card">
+      <div class="stage-pin" data-stage-pin>
+        <div class="stage-scene" data-stage-scene>
+          <div class="punch-card-wrap" data-card-wrap>
+            <canvas class="card-shadow-canvas" data-shadow-canvas aria-hidden="true"></canvas>
+
+            <div class="punch-card-tilt" data-card-tilt>
+              <div class="punch-card" data-card>
+                <div class="punch-card__face punch-card__front">
+                  <canvas class="card-face-canvas" data-face-canvas aria-hidden="true"></canvas>
+
+                  <div class="card-interp">
+                    <h1 class="hero-name">McLein Jei Onza<span class="name-dot" data-name-dot aria-hidden="true">.</span></h1>
+                    <span class="card-interp__meta" aria-hidden="true">CARD 00/05 · 80-COL DATA DECK</span>
+                  </div>
+
+                  <div class="punch-head-bar" data-punch-head aria-hidden="true">
+                    <span class="punch-head-bar__gate"></span>
+                  </div>
+
+                  <div class="punch-card__sheen" data-card-sheen aria-hidden="true"></div>
+                </div>
+
+                <div class="punch-card__face punch-card__back" aria-hidden="true">
+                  <div class="card-back__inner">
+                    <div class="card-back__rule-row">
+                      <span>IBM 5081 · ARCHIVAL RECORD</span>
+                      <span>80-COLUMN HOLLERYTH</span>
+                    </div>
+                    <div class="card-back__center">
+                      <p class="card-back__stamp">DEALING DECK · 05 PROJECTS</p>
+                      <p class="card-back__sub">ADVANCARE · MEDCORE · SERVIO · MEDREC · MULAT MEDIA</p>
+                    </div>
+                    <div class="card-back__rule-row">
+                      <span>EXTRACT → TRANSFORM → LOAD</span>
+                      <span>MCLEIN JEI ONZA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <canvas class="chads-canvas" data-chads-canvas aria-hidden="true"></canvas>
+        </div>
+
+        <div class="hero-bar" data-hero-bar>
+          <p class="hero-lede">I build full-stack apps and train in data engineering.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#work" data-to-work>See the work</a>
+            <button class="btn btn--secondary" type="button" data-open-contact>Send a message</button>
+          </div>
+        </div>
+
+        <p class="scroll-cue" data-scroll-cue>
+          <span>Scroll to flip &amp; deal 05 projects</span>
+          <span aria-hidden="true">↓</span>
+        </p>
+
+        <section class="deck-layer" id="work" aria-label="Selected projects">
+          <div class="deck-head" data-deck-head>
+            <p class="deck-head__eyebrow">Selected Work · 05 Punched Cards</p>
+            <h2 class="deck-head__title">Dealt from the deck</h2>
+          </div>
+          <div class="deck-grid" data-deck-grid></div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="proto-footer">
+      <div class="proto-footer__inner">
+        <p class="proto-footer__note">Prototype lab · 80-column punch card handoff into the 5-card project deck.</p>
+        <a class="proto-footer__top" href="#hero" data-back-top>Back to top ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="contact-dialog" data-contact-dialog aria-labelledby="contact-dialog-title">
+    <div class="contact-dialog__panel">
+      <div class="contact-dialog__head">
+        <p class="contact-dialog__eyebrow">Direct channel</p>
+        <button class="contact-dialog__close" type="button" data-close-contact aria-label="Close contact dialog">Close</button>
+      </div>
+      <h2 class="contact-dialog__title" id="contact-dialog-title">Send a message</h2>
+      <p class="contact-dialog__copy">Open to data engineering internships and full-stack software builds.</p>
+      <div class="contact-dialog__row">
+        <code class="contact-dialog__email">mcleinjeionza06@gmail.com</code>
+        <button class="btn btn--primary" type="button" data-copy-email>Copy email</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

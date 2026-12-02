@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E9EAEC">
+  <meta name="robots" content="noindex">
+  <title>Hero lab — The Sorter</title>
+  <link rel="preload" href="/assets/fonts/geist-v5-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono-v6-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./sorter.css">
+</head>
+<body>
+  <canvas class="gl" data-gl aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="bar" data-bar>
+    <a class="bar__mark" href="/">MJO</a>
+    <p class="bar__status mono" data-chapter>
+      <i class="sq" aria-hidden="true"></i>
+      <span data-chapter-text>01 INTAKE</span>
+      <span class="bar__sep" aria-hidden="true">/</span>
+      <span>SORTED <span class="num" data-count>0000 / 0000</span></span>
+    </p>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#work" data-to-work>Work</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="track" data-track aria-labelledby="hero-name">
+      <div class="stage">
+        <div class="hero-ui" data-hero-ui>
+          <p class="kicker mono" data-kicker>
+            <i class="sq sq--orange" aria-hidden="true"></i>
+            <span>Open to data engineering internships</span>
+          </p>
+          <h1 class="name" id="hero-name" data-name>
+            <span class="name__w">McLein</span> <span class="name__w">Jei</span> <span class="name__w">Onza<span class="name__dot">.</span></span>
+          </h1>
+          <div class="foot">
+            <p class="line" data-line>I build full-stack apps and train in data engineering.</p>
+            <div class="cta" data-cta>
+              <a class="btn btn--primary" href="#work" data-to-work>
+                <i class="btn__sq" aria-hidden="true"></i>
+                <span>See the work</span>
+              </a>
+              <a class="btn btn--secondary" href="/#contact">Send a message</a>
+            </div>
+          </div>
+          <p class="hint mono" data-hint><span class="hint__fine">Move through the deck</span><span class="hint__coarse">Drag through the deck</span> · Scroll to sort</p>
+        </div>
+
+        <div class="notes" data-notes aria-hidden="true"></div>
+
+        <p class="cap cap--a" data-cap-a aria-hidden="true">Every record finds its stack.</p>
+
+        <div class="work-head" data-end>
+          <h2 class="cap cap--b" data-cap-b>Selected work</h2>
+          <p class="work-head__meta mono">05 builds · 2026 · sorted from the same deck</p>
+        </div>
+
+        <ol class="labels" aria-label="Projects">
+          <li class="label" data-label><span class="label__no mono">01</span><span class="label__name">AdvanCare</span><span class="label__role mono">Community healthcare</span></li>
+          <li class="label" data-label><span class="label__no mono">02</span><span class="label__name">MedCore</span><span class="label__role mono">Hospital billing</span></li>
+          <li class="label" data-label><span class="label__no mono">03</span><span class="label__name">SERVIO</span><span class="label__role mono">Local services</span></li>
+          <li class="label" data-label><span class="label__no mono">04</span><span class="label__name">MedRec</span><span class="label__role mono">Personal health records</span></li>
+          <li class="label" data-label><span class="label__no mono">05</span><span class="label__name">Mulat Media</span><span class="label__role mono">Student publishing</span></li>
+        </ol>
+      </div>
+      <span class="track__end" id="work" aria-hidden="true"></span>
+    </section>
+  </main>
+
+  <script type="module" src="./sorter.js"></script>
+  <script type="module">
+    // "See the work" lands at the end of the sequence (the settled ribbon)
+    document.querySelectorAll('[data-to-work]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: document.documentElement.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+  </script>
+</body>
+</html>

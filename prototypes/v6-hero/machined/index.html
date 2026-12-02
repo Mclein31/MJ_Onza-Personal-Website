@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E9EAEC">
+  <title>McLein Jei Onza — Machined Type</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230F1012'/%3E%3Crect x='5' y='5' width='6' height='6' rx='1' fill='%23FF4F00'/%3E%3C/svg%3E">
+  <meta name="description" content="McLein Jei Onza — I build full-stack apps and train in data engineering. Open to data engineering internships.">
+  <link rel="preload" href="/assets/fonts/geist-v5-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono-v6-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./machined.css">
+</head>
+<body>
+  <a class="skip-link" href="#hero-title">Skip to content</a>
+
+  <main class="runway" data-runway>
+    <div class="stage" data-stage>
+      <canvas class="stage__canvas" data-canvas aria-hidden="true"></canvas>
+
+      <!-- Real semantic H1 for SEO & accessibility (visually hidden once WebGL renders the 3D letters) -->
+      <h1 class="hero-h1" id="hero-title">
+        McLein Jei Onza<span class="hero-h1__dot">.</span>
+      </h1>
+
+      <!-- Accessible project list mirroring the 3D curved ribbon -->
+      <ol class="sr-only" aria-label="Selected projects">
+        <li>AdvanCare — Community healthcare (Web, Android, iOS)</li>
+        <li>MedCore — Hospital billing (Web, Android, iOS)</li>
+        <li>SERVIO — Local services (Web, Android, iOS)</li>
+        <li>MedRec — Personal health records (Web, Android, iOS)</li>
+        <li>Mulat Media — Student publishing (Web)</li>
+      </ol>
+
+      <!-- Top precision instrument strip -->
+      <header class="topbar" aria-label="Site status">
+        <div class="topbar__left">
+          <span class="topbar__id mono">MCLEIN JEI ONZA</span>
+          <span class="topbar__sep" aria-hidden="true">/</span>
+          <span class="topbar__phase mono" data-phase-label>00 · MACHINED TYPE</span>
+        </div>
+        <div class="status-pill" role="status">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span class="status-pill__text">Open to data engineering internships</span>
+        </div>
+      </header>
+
+      <!-- Phase 1: Hero editorial copy & CTAs (cleanly below the 3D milled letters) -->
+      <section class="layer layer--hero" data-layer-hero aria-label="Introduction">
+        <div class="hero-band">
+          <p class="hero-lede" data-split-hero>I build full-stack apps and train in data engineering.</p>
+          <div class="hero-actions" data-hero-actions>
+            <a class="btn btn--primary" href="#work-ribbon" data-see-work>
+              <span class="btn__mark" aria-hidden="true"></span>
+              <span>See the work</span>
+            </a>
+            <button type="button" class="btn btn--secondary" data-message-open>
+              <span>Send a message</span>
+            </button>
+          </div>
+        </div>
+        <div class="scroll-cue" data-scroll-cue aria-hidden="true">
+          <span class="mono">SCROLL TO FLIP</span>
+          <span class="scroll-cue__rail"><span class="scroll-cue__fill" data-scroll-fill></span></span>
+          <span class="mono num" data-scroll-pct>00%</span>
+        </div>
+      </section>
+
+      <!-- Phase 2: Kinetic typography synced to the mechanical split-flap rotation -->
+      <section class="layer layer--flap" data-layer-flap aria-hidden="true">
+        <div class="flap-top">
+          <p class="eyebrow mono"><span class="eyebrow__sq"></span>01 / SPLIT-FLAP INDEX</p>
+        </div>
+        <div class="flap-bottom">
+          <p class="flap-caption" data-split-flap>Five systems, milled end to end.</p>
+          <p class="flap-index mono">01 AdvanCare · 02 MedCore · 03 SERVIO · 04 MedRec · 05 Mulat Media</p>
+        </div>
+      </section>
+
+      <!-- Phase 3: Curved 3D project ribbon header & interactive instrument bar -->
+      <section class="layer layer--ribbon" id="work-ribbon" data-layer-ribbon aria-label="Selected work">
+        <header class="ribbon-head">
+          <p class="eyebrow mono"><span class="eyebrow__sq"></span>01 / WORK</p>
+          <h2 class="ribbon-title" data-split-ribbon>Things I’ve built.</h2>
+        </header>
+
+        <div class="ribbon-bar" data-ribbon-bar>
+          <div class="ribbon-info">
+            <p class="ribbon-counter mono">
+              <span class="num" data-ribbon-num>03</span><span class="ribbon-counter__of">/05</span>
+            </p>
+            <div class="ribbon-meta">
+              <p class="ribbon-project" data-ribbon-name>SERVIO</p>
+              <p class="ribbon-role" data-ribbon-role>Local services · Web, Android, iOS</p>
+            </div>
+          </div>
+
+          <div class="ribbon-controls">
+            <div class="ribbon-ticks" role="tablist" aria-label="Choose project">
+              <button type="button" class="tick" data-ribbon-tick="0" aria-label="AdvanCare"></button>
+              <button type="button" class="tick" data-ribbon-tick="1" aria-label="MedCore"></button>
+              <button type="button" class="tick is-active" data-ribbon-tick="2" aria-label="SERVIO" aria-current="true"></button>
+              <button type="button" class="tick" data-ribbon-tick="3" aria-label="MedRec"></button>
+              <button type="button" class="tick" data-ribbon-tick="4" aria-label="Mulat Media"></button>
+            </div>
+            <div class="ribbon-arrows">
+              <button type="button" class="btn btn--icon" data-ribbon-prev aria-label="Previous project">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </button>
+              <button type="button" class="btn btn--icon" data-ribbon-next aria-label="Next project">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Lightweight contact dialog for "Send a message" -->
+  <dialog class="msg-dialog" data-msg-dialog aria-labelledby="msg-dialog-title">
+    <div class="msg-panel">
+      <header class="msg-head">
+        <div>
+          <p class="eyebrow mono"><span class="eyebrow__sq"></span>DIRECT CONTACT</p>
+          <h2 id="msg-dialog-title" class="msg-title">Send a message</h2>
+        </div>
+        <button type="button" class="btn btn--icon" data-message-close aria-label="Close dialog">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </header>
+      <p class="msg-note">Open to data engineering internships and full-stack collaborations.</p>
+      <div class="msg-email-row">
+        <code class="mono">mcleinjeionza06@gmail.com</code>
+        <button type="button" class="btn btn--secondary btn--sm" data-copy-email>Copy email</button>
+      </div>
+      <form class="msg-form" data-msg-form>
+        <label class="field">
+          <span class="mono">NAME</span>
+          <input type="text" name="name" required autocomplete="name" placeholder="Your name">
+        </label>
+        <label class="field">
+          <span class="mono">EMAIL</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="you@company.com">
+        </label>
+        <label class="field">
+          <span class="mono">MESSAGE</span>
+          <textarea name="message" rows="3" required placeholder="Tell me about the role or project..."></textarea>
+        </label>
+        <div class="msg-foot">
+          <p class="mono msg-status" data-msg-status role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn--primary">
+            <span class="btn__mark" aria-hidden="true"></span>
+            <span>Send</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

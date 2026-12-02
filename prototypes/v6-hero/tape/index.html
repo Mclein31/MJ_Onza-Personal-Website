@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E9EAEC">
+  <title>McLein Jei Onza — Punch Tape</title>
+  <meta name="description" content="McLein Jei Onza. I build full-stack apps and train in data engineering. Open to data engineering internships.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23E2DCCD'/%3E%3Ccircle cx='5' cy='8' r='2' fill='%230F1012'/%3E%3Ccircle cx='11' cy='8' r='2' fill='%23FF4F00'/%3E%3C/svg%3E">
+  <link rel="preload" href="/assets/fonts/geist-v5-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono-v6-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./tape.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to the work</a>
+
+  <div class="runway" data-runway>
+    <div class="stage" data-stage>
+      <canvas class="gl" data-canvas aria-hidden="true"></canvas>
+
+      <header class="bar">
+        <span class="bar__id mono">MJO <span class="bar__sep">/</span> Reel 01</span>
+        <span class="bar__meter mono" aria-hidden="true"><span data-meter>00000</span> mm fed</span>
+        <p class="bar__status mono"><span class="bar__dot" aria-hidden="true"></span>Open to data engineering internships</p>
+      </header>
+
+      <!-- read head: two orange ticks that sit above and below the tape at the centre -->
+      <div class="head" data-head aria-hidden="true">
+        <span class="head__tick head__tick--top" data-tick-top></span>
+        <span class="head__tick head__tick--bot" data-tick-bot></span>
+        <span class="head__byte mono" data-byte>0x00</span>
+      </div>
+
+      <section class="hero" data-hero aria-labelledby="hero-title">
+        <h1 class="hero__name" id="hero-title" data-name>McLein Jei <span class="nw">Onza<span class="hero__dot">.</span></span></h1>
+        <div class="hero__aside">
+          <p class="hero__lede" data-lede>I build full-stack apps and train in data engineering.</p>
+          <div class="hero__cta" data-cta>
+            <a class="btn btn--ink" href="#work" data-see-work><span class="btn__hole" aria-hidden="true"></span>See the work</a>
+            <a class="btn btn--line" href="mailto:mcleinjeionza06@gmail.com?subject=Hello%20McLein">Send a message</a>
+          </div>
+        </div>
+      </section>
+
+      <p class="cue mono" data-cue aria-hidden="true">Scroll to unwind the reel</p>
+
+      <div class="caption" data-caption aria-hidden="true">
+        <p class="caption__k mono">02 / Unwind</p>
+        <p class="caption__t" data-caption-t>Every project starts as a line of data.</p>
+      </div>
+
+      <section class="work" id="work" data-work aria-labelledby="work-title">
+        <p class="work__k mono">03 / Selected work, 2026</p>
+        <h2 class="work__t" id="work-title" data-work-t>Five projects, cut from one tape.</h2>
+        <ol class="sr-only">
+          <li>AdvanCare: community healthcare. Web, Android, iOS.</li>
+          <li>MedCore: hospital billing. Web, Android, iOS.</li>
+          <li>SERVIO: local services. Web, Android, iOS.</li>
+          <li>MedRec: personal health records. Web, Android, iOS.</li>
+          <li>Mulat Media: student publishing. Web.</li>
+        </ol>
+      </section>
+
+      <div class="fallback" data-fallback hidden>WebGL is off, so the tape stays rolled up.</div>
+    </div>
+  </div>
+
+  <footer class="after">
+    <p class="mono">End of reel. Prototype v6, punch tape vortex.</p>
+  </footer>
+
+  <script type="module" src="./tape.js"></script>
+</body>
+</html>

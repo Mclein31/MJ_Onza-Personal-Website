@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E9EAEC">
+  <meta name="robots" content="noindex">
+  <title>Hero lab — The Ledger</title>
+  <link rel="preload" href="/assets/fonts/geist-v5-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono-v6-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./ledger.css">
+</head>
+<body>
+  <canvas class="ledger-gl" data-gl aria-hidden="true"></canvas>
+  <canvas class="ledger-ui" data-ui aria-hidden="true"></canvas>
+
+  <main id="top">
+    <section class="hero-track" data-track aria-labelledby="hero-name">
+      <div class="hero" data-hero>
+        <header class="bar">
+          <a class="bar__mark" href="/">MJO</a>
+          <p class="bar__status" aria-live="off">
+            <i class="sq" aria-hidden="true"></i>
+            <span data-status>LEDGER // STREAMING</span>
+            <span class="bar__count" data-count>0000 / 0000 ROWS</span>
+          </p>
+          <nav class="bar__nav" aria-label="Sections">
+            <a href="#work">Work</a>
+            <a href="/#about">About</a>
+            <a href="/#contact">Contact</a>
+          </nav>
+        </header>
+
+        <div class="hero__stage">
+          <p class="kicker" data-kicker>
+            <i class="sq" aria-hidden="true"></i>
+            <span>Open to data engineering internships</span>
+          </p>
+
+          <div class="name-wrap" data-name-wrap>
+            <h1 class="name" id="hero-name" data-name aria-label="McLein Jei Onza">
+              <span class="w">McLein</span> <span class="w">Jei</span> <span class="w">Onza<span class="dot" data-dot>.</span></span>
+            </h1>
+          </div>
+
+          <p class="hint mono" data-hint>
+            Hover letters to query rows · Scroll to partition into 5 tables
+          </p>
+        </div>
+
+        <footer class="hero__foot" data-foot>
+          <p class="line">I build full-stack apps and train in data engineering.</p>
+          <div class="cta">
+            <a class="btn btn--primary" href="#work" data-to-work>
+              <i class="btn__sq" aria-hidden="true"></i>
+              <span>See the work</span>
+            </a>
+            <a class="btn btn--secondary" href="/#contact">Send a message</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <section class="work" id="work" data-work aria-labelledby="work-title">
+      <div class="work__head">
+        <div class="work__title-group">
+          <p class="work__kicker mono">
+            <i class="sq" aria-hidden="true"></i>
+            <span>Pipeline Handoff · 5 Partitioned Tables</span>
+          </p>
+          <h2 class="work__title" id="work-title">Selected work</h2>
+        </div>
+        <p class="work__total mono" data-work-total>0000 / 0000 PACKED</p>
+      </div>
+
+      <ol class="cards" data-cards>
+        <li class="card" data-card data-project-idx="0">
+          <span class="card__port" data-port aria-hidden="true"></span>
+          <a href="/#work" class="card__link">
+            <div class="card__ledger" data-ledger aria-hidden="true"></div>
+            <div class="card__meta mono">
+              <span>01 // ADVANCARE</span>
+              <span class="card__stat">
+                <i class="card__sq" data-card-sq aria-hidden="true"></i>
+                <span data-card-count>000 ROWS</span>
+              </span>
+            </div>
+            <div class="card__media">
+              <img src="/assets/images/projects/intro-advancare.webp" alt="AdvanCare preview" width="520" height="293" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__name">AdvanCare</h3>
+            <p class="card__desc">Care plans, telehealth and caregiver booking for Cagayan barangays.</p>
+          </a>
+        </li>
+
+        <li class="card" data-card data-project-idx="1">
+          <span class="card__port" data-port aria-hidden="true"></span>
+          <a href="/#work" class="card__link">
+            <div class="card__ledger" data-ledger aria-hidden="true"></div>
+            <div class="card__meta mono">
+              <span>02 // MEDCORE</span>
+              <span class="card__stat">
+                <i class="card__sq" data-card-sq aria-hidden="true"></i>
+                <span data-card-count>000 ROWS</span>
+              </span>
+            </div>
+            <div class="card__media">
+              <img src="/assets/images/projects/intro-medcore.webp" alt="MedCore preview" width="520" height="293" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__name">MedCore</h3>
+            <p class="card__desc">PhilHealth, HMO and senior/PWD deductions applied into one final balance.</p>
+          </a>
+        </li>
+
+        <li class="card" data-card data-project-idx="2">
+          <span class="card__port" data-port aria-hidden="true"></span>
+          <a href="/#work" class="card__link">
+            <div class="card__ledger" data-ledger aria-hidden="true"></div>
+            <div class="card__meta mono">
+              <span>03 // SERVIO</span>
+              <span class="card__stat">
+                <i class="card__sq" data-card-sq aria-hidden="true"></i>
+                <span data-card-count>000 ROWS</span>
+              </span>
+            </div>
+            <div class="card__media">
+              <img src="/assets/images/projects/intro-servio.webp" alt="SERVIO preview" width="520" height="293" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__name">SERVIO</h3>
+            <p class="card__desc">Services sold like catalog items, with live technician tracking.</p>
+          </a>
+        </li>
+
+        <li class="card" data-card data-project-idx="3">
+          <span class="card__port" data-port aria-hidden="true"></span>
+          <a href="/#work" class="card__link">
+            <div class="card__ledger" data-ledger aria-hidden="true"></div>
+            <div class="card__meta mono">
+              <span>04 // MEDREC</span>
+              <span class="card__stat">
+                <i class="card__sq" data-card-sq aria-hidden="true"></i>
+                <span data-card-count>000 ROWS</span>
+              </span>
+            </div>
+            <div class="card__media">
+              <img src="/assets/images/projects/intro-medrec.webp" alt="MedRec preview" width="520" height="293" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__name">MedRec</h3>
+            <p class="card__desc">Medical records read back in plain language and shared by QR.</p>
+          </a>
+        </li>
+
+        <li class="card" data-card data-project-idx="4">
+          <span class="card__port" data-port aria-hidden="true"></span>
+          <a href="/#work" class="card__link">
+            <div class="card__ledger" data-ledger aria-hidden="true"></div>
+            <div class="card__meta mono">
+              <span>05 // MULAT MEDIA</span>
+              <span class="card__stat">
+                <i class="card__sq" data-card-sq aria-hidden="true"></i>
+                <span data-card-count>000 ROWS</span>
+              </span>
+            </div>
+            <div class="card__media">
+              <img src="/assets/images/projects/intro-mulat.webp" alt="Mulat Media preview" width="520" height="293" loading="lazy" decoding="async">
+            </div>
+            <h3 class="card__name">Mulat Media</h3>
+            <p class="card__desc">Publication platform with editorial roles and row-level security.</p>
+          </a>
+        </li>
+      </ol>
+
+      <p class="work__end mono">End of lab segment · <a href="/">Back to the site</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="./ledger.js"></script>
+</body>
+</html>
