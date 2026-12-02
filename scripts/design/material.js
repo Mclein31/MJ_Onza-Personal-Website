@@ -31,12 +31,11 @@ const DIAL = [
 let started = false;
 
 function initDial() {
-  const root = document.documentElement;
   let current = null;
   const set = (level) => {
     if (level === current) return;
     current = level;
-    root.style.setProperty('--grain-level', String(level));
+    document.body.style.setProperty('--grain-level', String(level));   // <body>, not :root: see tokens.css @property
   };
   DIAL.forEach(([selector, level], i) => {
     const el = document.querySelector(selector);

@@ -626,6 +626,32 @@ html.has-reveal .hero__sheet:not(.is-slap):not(.is-in) .hero__status {
   76%  { transform: none; scale: 1.08 .94; }
   100% { opacity: 1; transform: none; scale: 1; filter: var(--sh); }
 }
+/* Touch screens (phones, tablets): the same slap with the shadow held still. Animating `filter` re-rendered every
+   letter's drop shadow (over its die-cut ring and worn-ink mask) on each frame of the entrance, the heaviest paint on a
+   phone GPU; transform and opacity alone stay on the compositor. The shadow is simply there as each letter lands. */
+@media (pointer: coarse) {
+  .hero__desk.is-slap .hs > .hs__in { animation-name: hs-slap-t; }
+  .hero__desk.is-slap .hs--scrap > .hs__in, .hero__desk.is-slap .hero__prize > .hs__in { animation-name: hs-slap-soft-t; }
+  .hero__desk.is-slap .hl-dot--period > .hs__in { animation-name: hs-drop-t; }
+}
+@keyframes hs-slap-t {
+  0%   { opacity: 0; transform: translateY(-.1em) scale(1.25); animation-timing-function: cubic-bezier(.55, 0, .9, .45); }
+  56%  { opacity: 1; transform: none; scale: 1.08 .9; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  80%  { scale: .985 1.025; }
+  100% { opacity: 1; transform: none; scale: 1; }
+}
+@keyframes hs-slap-soft-t {
+  0%   { opacity: 0; transform: translateY(-.05em) scale(1.12); animation-timing-function: cubic-bezier(.5, 0, .85, .5); }
+  60%  { opacity: 1; transform: none; scale: 1.03 .97; }
+  100% { opacity: 1; transform: none; scale: 1; }
+}
+@keyframes hs-drop-t {
+  0%   { opacity: 0; transform: translateY(-1.2em) scale(1.3); animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
+  38%  { opacity: 1; transform: none; scale: 1.24 .74; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  58%  { transform: translateY(-.22em); scale: .92 1.08; animation-timing-function: cubic-bezier(.55, 0, .8, .4); }
+  76%  { transform: none; scale: 1.08 .94; }
+  100% { opacity: 1; transform: none; scale: 1; }
+}
 @keyframes hs-tape {
   0%   { opacity: 0; transform: scaleX(0); transform-origin: 0 50%; }
   30%  { opacity: 1; }

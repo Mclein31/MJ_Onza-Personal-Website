@@ -27,6 +27,15 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header::before { background: color-mix(in srgb, var(--paper) 96%, transparent); }
 }
+/* Touch screens: no live blur. A fixed backdrop-filter re-blurs the page under the bar on every scrolled frame, a
+   steady GPU cost on phones and tablets that shows up as scroll stutter; a near-solid paper bar looks the same. */
+@media (pointer: coarse) {
+  .site-header::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--paper) 96%, transparent);
+  }
+}
 /* the bottom edge: a faint navy hairline */
 .site-header::after {
   content: '';

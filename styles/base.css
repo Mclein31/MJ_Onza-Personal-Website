@@ -40,7 +40,8 @@ body::after {
   pointer-events: none;
   background-image: var(--grain);
   background-size: var(--grain-size) var(--grain-size);
-  opacity: var(--grain-opacity);
+  --grain-level: inherit;                 /* set on <body> by material.js (non-inherited: see tokens.css) */
+  opacity: calc(var(--grain-level, .09) * .62);
   /* the dial (--grain-level) is stepped once per section by material.js; the eased 600 ms change is this opacity
      transition (compositor-driven), never a per-frame script */
   transition: opacity 600ms var(--ease-in-out);
@@ -403,6 +404,11 @@ html.has-reveal [data-reveal='scale']:not(.is-in) {
 /* Already above the viewport (anchor jump, fast scroll): show with no transition at all */
 html.has-reveal .is-instant,
 html.has-reveal .is-instant :is(img, video, canvas) { transition: none !important; }
+
+/* layer priming (reveal.js primeObserver): a waiting element half a screen away gets its layer built and painted
+   before its fade starts; the hint lasts only while it waits */
+html.has-reveal :is([data-reveal], [data-reveal-block]):not(.is-in).rv-prime { will-change: opacity, translate; }
+html.has-reveal .cf-wait.rv-prime { will-change: opacity, transform; }
 
 /* calm fades (reveal.js initCalmFades): waiting pieces of the sticker sections; 4s failsafe like the rest */
 html.has-reveal .cf-wait { opacity: 0; animation: cf-failsafe 1ms linear 6s forwards; }

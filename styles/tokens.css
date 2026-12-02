@@ -4,6 +4,12 @@
    that has not been converted yet still resolves. There is no dark theme, no [data-theme] and no
    prefers-color-scheme: dark. */
 
+/* The page noise dial is registered non-inherited: material.js steps it on <body> once per section, and only body::after
+   reads it (`inherit`). As a plain inherited custom property on :root every change restyled the whole page (~2,100
+   elements, a 70 ms hitch on a throttled phone) right as each section's fade-ins started. Browsers without @property
+   fall back to normal inheritance, which still works, only slower. */
+@property --grain-level { syntax: '<number>'; inherits: false; initial-value: .09; }
+
 @font-face {
   font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url('/assets/fonts/geist-v5-latin-ext.woff2') format('woff2');
@@ -72,8 +78,7 @@
   /* ---- Texture (brief §1 "the theme is never flat") ---- */
   --grain: url('/assets/texture/grain.png');   /* seamless 256x256 baked-alpha noise tile: dark specks on transparency */
   --grain-size: 256px;                         /* 128px on 3x screens (below): same texel density, a smaller texture upload */
-  --grain-level: .09;           /* the page noise dial: scripts/design/material.js may step it per section */
-  --grain-opacity: calc(var(--grain-level) * .62);   /* page layer (body::after): fine paper grain, low (v7) */
+  --grain-opacity: calc(.09 * .62);   /* page layer (body::after) at the hero's level; the live dial is --grain-level (top) */
   --grain-opacity-card: .04;    /* cards and sheets (.surface / .card) */
   --brush: none;                /* v7: no brushed metal (matte paper). Kept so old background lists stay valid */
 

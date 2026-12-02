@@ -27,6 +27,7 @@ let destroyed = false;
 let introReady = false;
 let io = null;
 let warmObserver = null;
+let primeObserver = null;   // promotes waiting elements to their own layer ~half a screen before they fade in (.rv-prime)
 let unsubPref = null;
 let introFailsafeTimer = 0;
 
@@ -373,6 +374,7 @@ export function observe(scope = document) {
           handleEntry(rec, true, r.bottom);
         } else if (observer) {
           observer.observe(rec.el);
+          primeObserver?.observe(rec.el);
         } else {
           finishRecordInstant(rec);
         }
@@ -441,6 +443,8 @@ export function destroy() {
   clearTimeout(introFailsafeTimer);
   try { warmObserver?.disconnect(); } catch {}
   warmObserver = null;
+  try { primeObserver?.disconnect(); } catch {}
+  primeObserver = null;
   try { unsubPref?.(); } catch {}
   unsubPref = null;
   while (cleanups.length) {
@@ -470,11 +474,18 @@ let calmIO = null;
 
 export function fadeIn(els, { stagger = 55, delay = 0 } = {}) {
   const list = [...els].filter(Boolean);
+  // Read every computed transform first (one style pass), then start the animations (no read/write interleave).
+  const own = list.map((el) => { try { return getComputedStyle(el).transform; } catch { return 'x'; } });
   list.forEach((el, i) => {
-    const opts = { duration: 460, delay: delay + Math.min(i * stagger, 400), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards', composite: 'add' };
+    const opts = { duration: 460, delay: delay + Math.min(i * stagger, 400), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' };
     try {
-      el.animate([{ translate: '0 14px' }, { translate: '0 0' }], opts);   // the rise, added to the element's own
-      el.animate([{ opacity: 0 }, { opacity: 1 }], { ...opts, composite: 'replace' });              // the fade
+      // The rise rides on `transform`, which composes after the sticker's own translate / rotate / scale, so its
+      // placed spot and tilt are kept. Plain (replace) keyframes on transform + opacity run on the compositor; the old
+      // `composite: 'add'` translate ran on the main thread and stuttered whenever the page was busy. An element that
+      // already has a transform of its own only fades.
+      el.animate(own[i] === 'none'
+        ? [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }]
+        : [{ opacity: 0 }, { opacity: 1 }], opts);
     } catch {
       try { el.animate(FADE_FRAMES, { duration: 460, delay: opts.delay, fill: 'backwards' }); } catch {}
     }
@@ -500,7 +511,7 @@ function initCalmFades() {
     above.forEach((el) => el.classList.remove('cf-wait'));               // scrolled past (anchor jump): just show
     fadeIn(now.filter((el) => !above.includes(el)).sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1)));
   }, { rootMargin: '100000px 0px -8% 0px', threshold: 0.12 });   // everything above the fold counts too, so a jump past still releases it
-  els.forEach((el) => calmIO.observe(el));
+  els.forEach((el) => { calmIO.observe(el); primeObserver?.observe(el); });
   cleanups.push(() => { calmIO?.disconnect(); calmIO = null; document.querySelectorAll('.cf-wait').forEach((el) => el.classList.remove('cf-wait')); });
 }
 
@@ -518,6 +529,18 @@ export function init() {
     root.classList.add('has-reveal');
 
     if (typeof IntersectionObserver === 'function') {
+      // Layer priming: a fading element becomes a GPU layer when its animation starts, and on a phone rasterising that
+      // layer in the animation's first frame is the hitch at the start of a fade. Marking it .rv-prime (will-change,
+      // styles/base.css) while it is still half a screen away lets the browser build and paint the layer during the
+      // scroll, so the fade starts smooth. Hidden elements already form a stacking context (opacity 0), so this never
+      // changes how anything looks; the hint drops by itself once the element is revealed (CSS :not(.is-in)).
+      primeObserver = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          primeObserver?.unobserve(e.target);
+          e.target.classList.add('rv-prime');
+        }
+      }, { rootMargin: '0px 0px 60% 0px' });
       warmObserver = new IntersectionObserver(
         (entries) => {
           for (let i = 0; i < entries.length; i++) {
