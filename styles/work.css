@@ -1,99 +1,967 @@
-/* work: Instrument redesign v5. Owner: W2 work.
- * Section head (shared .section-head), project index table, then one block per project: a spec sheet beside a
- * screenshot plate whose slides change only through prev / next / ticks / swipe / arrow keys (core gallery.js track).
- * Shared classes used here but defined in base.css by W1: .container .section-head .label .plate .btn .btn--secondary
- * .btn--icon .btn__arrow. This file only does layout and the section's own parts.
+/* work: Sticker redesign v7, the 3D ribbon in the sticker world. Owner: Work role.
+ *
+ * Three looks for one piece of markup (index.html #work):
+ *   LIST    no JS, prefers-reduced-motion, or a screen under 520px tall: a plain grid of the five taped project cards.
+ *           Without JS the five spec sheets also follow in the page flow (the <dialog> is shown as a block).
+ *   RIBBON  >720px wide: the section pins for one viewport and the cards sit on a convex cylinder (rotateY, 38deg per
+ *           card), seen from a little above (-8deg) so the rims curve; turned cards darken towards their far edge (the
+ *           --shade layer), the far ones soften, and a navy-tinted contact shadow lies on the floor under the ring
+ *           (.ribbon::before, a real 3D plane). Each scroll step, drag, arrow key or prev/next press turns it by
+ *           exactly one card (scripts/design/work.js).
+ *   WHEEL   <=720px wide: the same cylinder stood on its side (rotateX, 40deg per card), a vertical rolling wheel.
+ *   TOOL STICKER STRIP: work.js gives every card a backing strip of tiny round tool-logo stickers matching the hero's
+ *           24-tool row (assets/stickers/tools/<slug>.svg when present, monogram initial otherwise) and the stage a
+ *           fixed cobalt die-cut sticker tab read head. When a project settles in front, its two corner washi tape
+ *           strips snap on and its tool stickers slap in left to right, then rest completely calm.
+ *
+ * "View project" opens dialog.work__sheet: a full-screen archival paper sheet with taped corners, project spec,
+ * screenshot gallery (core gallery.js track) and promo video button (core video.js), one project at a time.
+ *
+ * Palette: cobalt (#2448D8), deep navy (#0E1A4F), pale sky (#DDE5FF), paper (#EEF0F4 / #F7F8FA), white die-cut borders
+ * (#FFFFFF / #FAFBFD), and no orange (it is reserved for the dots of the name). Matte vinyl and paper only:
+ * zero gloss, zero sheen, zero live/status dots, font weights >= 400.
  */
 
-.work { padding-top: clamp(96px, 12vw, 192px); }
+.work,
+dialog.work__sheet,
+.view-cursor {
+  --w-paper: var(--paper, #EEF0F4);
+  --w-paper-2: var(--paper-2, #F7F8FA);
+  --w-vinyl: #FFFFFF;
+  --w-cobalt: var(--cobalt, #2448D8);
+  --w-cobalt-hi: #3458E8;
+  --w-navy: var(--navy, #0E1A4F);
+  --w-sky: var(--sky, #DDE5FF);
+  --w-ink: var(--ink, #0F1426);
+  --w-ink-2: #343B4E;
+  --w-muted: #586074;
+  --w-rule: rgba(14, 26, 79, 0.14);
+  --w-rule-soft: rgba(14, 26, 79, 0.08);
+  --w-head: var(--cobalt, #2448D8);
+  --w-stk-shadow:
+    0 0 0 1px rgba(14, 26, 79, 0.07),
+    0 1px 0 1px rgba(14, 26, 79, 0.05),
+    0 6px 14px -6px rgba(14, 26, 79, 0.35);
+  --w-card-shadow:
+    0 0 0 1px rgba(14, 26, 79, 0.08),
+    0 12px 26px -12px rgba(14, 26, 79, 0.28),
+    0 2px 6px rgba(14, 26, 79, 0.08);
+  --w-front-shadow:
+    0 0 0 1px rgba(14, 26, 79, 0.09),
+    0 24px 52px -18px rgba(14, 26, 79, 0.36),
+    0 4px 12px rgba(14, 26, 79, 0.10);
+  --w-tape-clip: polygon(
+    0 6%, 3px 20%, 0 34%, 4px 50%, 1px 64%, 4px 80%, 0 94%, 2px 100%,
+    calc(100% - 3px) 100%, 100% 88%, calc(100% - 4px) 72%, 100% 56%,
+    calc(100% - 2px) 40%, 100% 26%, calc(100% - 4px) 12%, calc(100% - 1px) 0, 3px 0
+  );
+}
 
-/* ---------- Index table (a real table, laid out on the 12-column grid; roles keep the semantics) ---------- */
-.work__index > .work__table, .work__end > .work__more { grid-column: 1 / -1; }
-.work__table, .work__table thead, .work__table tbody { display: block; width: 100%; }
-.work__table tr {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--g);
-  align-items: baseline;
+/* Low-specificity fallbacks for shared .stk / .tape classes in case stickers.css is not linked yet;
+   when styles/stickers.css IS linked, its rules take priority cleanly. */
+:where(.work, .work__sheet) :where(.stk) {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  box-sizing: border-box;
+  border: 6px solid var(--w-vinyl);
+  border-radius: 8px;
+  background-color: var(--w-paper-2);
+  background-clip: padding-box;
+  color: var(--w-navy);
+  font-weight: 600;
+  line-height: 1.1;
+  rotate: var(--r, 0deg);
+  box-shadow: var(--w-stk-shadow);
 }
-.work__table th, .work__table td { display: block; min-width: 0; padding: 0; text-align: left; font-weight: 400; }
-.work__table :is(th, td):nth-child(1) { grid-column: 1 / 4; }
-.work__table :is(th, td):nth-child(2) { grid-column: 4 / 7; }
-.work__table :is(th, td):nth-child(3) { grid-column: 7 / 9; }
-.work__table :is(th, td):nth-child(4) { grid-column: 9 / 10; }
-.work__table :is(th, td):nth-child(5) { grid-column: 10 / 13; }
-.work__table thead tr { padding: 0 0 12px; border-bottom: 1px solid var(--ink); }
-.work__table tbody tr { padding: 18px 0 17px; border-bottom: 1px solid var(--rule); transition: background-color 160ms ease-out; }
-.work__table tbody td { font-size: 0.9375rem; line-height: 1.45; color: var(--ink); }
-.work__table tbody th { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-.work__table tbody .work__col-stack { color: var(--ink-2); font-size: 0.875rem; }
-.work__table tbody td:first-child { color: var(--ink-3); }
-.work__table th a { text-decoration: none; }
-/* The whole row is the jump link */
-.work__table th a::after { content: ''; position: absolute; inset: 0; }
-.work__table th a:focus-visible { outline: none; }
-.work__table tr:has(a:focus-visible) { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) {
-  .work__table tbody tr:hover { background: var(--bg-2); }
-  .work__table tbody tr:hover td:first-child { color: var(--ink); }
+:where(.work, .work__sheet) :where(.stk--sm) { border-width: 3px; border-radius: 5px; padding: 0.3em 0.55em; }
+:where(.work, .work__sheet) :where(.stk--label) { border-radius: 3px; }
+:where(.work, .work__sheet) :where(.stk--sm.stk--label) { border-radius: 2px; }
+:where(.work, .work__sheet) :where(.stk--pill) { border-radius: 999px; }
+:where(.work, .work__sheet) :where(.stk--round) { border-radius: 50%; aspect-ratio: 1; }
+:where(.work, .work__sheet) :where(.stk--cobalt) { background-color: var(--w-cobalt); color: #FFFFFF; }
+:where(.work, .work__sheet) :where(.stk--navy) { background-color: var(--w-navy); color: var(--w-paper-2); }
+:where(.work, .work__sheet) :where(.stk--paper) { background-color: var(--w-paper-2); color: var(--w-navy); }
+:where(.work, .work__sheet) :where(.stk--sky) { background-color: var(--w-sky); color: var(--w-navy); }
+
+.work {
+  --work-step: max(420px, 85svh);   /* scroll length of one project while pinned (work.js reads it via .work__probe) */
+  position: relative;
+  padding-top: var(--section-gap);
+  color: var(--w-navy);
+}
+@media (max-width: 720px) { .work { --work-step: max(380px, 80svh); } }
+.work__probe { position: absolute; left: 0; top: 0; width: 0; height: var(--work-step); visibility: hidden; pointer-events: none; }
+.work__reader { display: none; }
+
+/* Never show legacy orange square button markers or section-head dot markers inside Work */
+.work .btn__mark,
+.work__sheet .btn__mark,
+.work__head > .section-head__eyebrow::before { display: none; }
+
+/* ==========================================================================
+   SECTION HEADER + OPTIONAL DECORATIVE TOOL STICKERS
+   ========================================================================== */
+.work__head { position: relative; }
+.work__head > h2 {
+  color: var(--w-navy);
+  font-weight: 700;
 }
 
-/* ---------- One project: one block, about one viewport ---------- */
-.work__projects { margin-top: clamp(24px, 4vw, 64px); }
-.project { scroll-margin-top: var(--nav-h); }
+/* Decorative die-cut stickers (wide desktop only, never project stickers or tool logos) */
+.work__decals {
+  display: none;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .work__decals {
+    position: absolute;
+    right: var(--m);
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .work__decal {
+    pointer-events: auto;
+    --deco-size: 56px;
+  }
+  .work__decal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .work__decal--b { margin-top: -8px; }
+}
+
+/* ==========================================================================
+   RIBBON CARD: large matte printed label on paper with die-cut border + washi tape
+   ========================================================================== */
+.rcard {
+  --pad: clamp(16px, 1.5vw, 22px);
+  --stk-cut: 7px;
+  --stk-radius: 10px;
+  --stk-fill: var(--w-paper-2);
+  --stk-ink: var(--w-navy);
+  container: rcard / inline-size;   /* the tool sticker strip sizes itself from the card's own width */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  overflow: visible;                /* lets the corner washi tape straddle the white die-cut rim */
+  white-space: normal;
+  rotate: none;                     /* cylinder 3D pose owns card orientation (no extra 3D transform layer) */
+  border: var(--stk-cut) solid var(--w-vinyl);
+  border-radius: var(--stk-radius);
+  background-color: var(--w-paper-2);
+  background-clip: padding-box;
+  background-image:
+    linear-gradient(rgba(247, 248, 250, 0.94), rgba(247, 248, 250, 0.94)),
+    var(--grain);
+  background-size: auto, var(--grain-size) var(--grain-size);
+  background-position: 0 0, 37px 11px;
+  color: var(--w-navy);
+  font-weight: 400;
+  line-height: 1.45;
+  box-shadow: inset 0 0 0 1px var(--w-rule), var(--w-card-shadow);
+}
+/* Ensure matte paper finish: never attach a glossy/specular overlay */
+.rcard::after { content: none; }
+
+/* Corner washi tape strips holding the printed label card */
+.rcard__tape {
+  z-index: 2;
+  top: -11px;
+  bottom: auto;
+}
+.rcard__tape--tl {
+  left: 10px;
+  right: auto;
+  --tape-r: -22deg;
+  rotate: var(--tape-r);
+  transform-origin: 50% 50%;
+}
+.rcard__tape--tr {
+  right: 10px;
+  left: auto;
+  --tape-r: 20deg;
+  rotate: var(--tape-r);
+  transform-origin: 50% 50%;
+}
+
+.rcard__cover {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 16 / 9;
+  margin: 8px 8px 0;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid var(--w-rule);
+  background: var(--w-sky);
+}
+.rcard__cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.rcard__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  overflow: hidden;
+  padding: calc(var(--pad) - 4px) var(--pad) var(--pad);
+}
+.rcard__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  gap: 12px;
+  color: var(--w-muted);
+}
+.rcard__no {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--w-sky);
+  color: var(--w-navy);
+  font-weight: 500;
+}
+.rcard__no .num { color: var(--w-cobalt); font-weight: 600; }
+.rcard__title {
+  margin-top: 8px;
+  font-size: clamp(1.625rem, 2.3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--track-display);
+  color: var(--w-navy);
+  overflow-wrap: anywhere;
+}
+.rcard__role {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--w-ink-2);
+}
+.rcard__chips { display: flex; flex-wrap: wrap; align-self: stretch; max-width: 100%; gap: 6px; margin-top: 12px; }
+.rcard__chips li {
+  padding: 4px 8px 3px;
+  border-radius: 4px;
+  border: 1px solid rgba(36, 72, 216, 0.16);
+  background: rgba(221, 229, 255, 0.55);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--w-navy);
+  white-space: nowrap;
+}
+.rcard__open {
+  margin-top: 16px;
+  padding: 0 18px;
+  background: var(--w-cobalt);
+  color: #FFFFFF;
+  border: 2.5px solid var(--w-vinyl);
+  border-radius: 5px;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(14, 26, 79, 0.08), 0 6px 14px -6px rgba(14, 26, 79, 0.42);
+}
+.rcard__open:focus-visible { outline: 2px solid var(--w-cobalt); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .rcard__open:hover {
+    background: var(--w-navy);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+}
+
+/* Tool sticker strip (built by work.js, aria-hidden): a backing-paper rail holding tiny round die-cut tool-logo
+   stickers for every matched tool from the hero's 24-tool row. On a settled front card, the stickers slap in left
+   to right onto their dashed backing spots while the readout counts "n of 24 tools". */
+.rcard__strip {
+  --stk-sz: 28px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 9px var(--pad) 10px;
+  border-top: 1px dashed rgba(14, 26, 79, 0.18);
+  border-radius: 0 0 4px 4px;
+  background-color: rgba(221, 229, 255, 0.34);
+  background-image: radial-gradient(rgba(14, 26, 79, 0.08) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+.rcard__stickers {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 2px;
+}
+.rcard__slot {
+  position: relative;
+  flex: none;
+  width: var(--stk-sz);
+  height: var(--stk-sz);
+  display: grid;
+  place-items: center;
+}
+/* Vacant die-cut outline on the backing strip before the sticker slaps down */
+.rcard__slot-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px dashed rgba(14, 26, 79, 0.24);
+  background: rgba(255, 255, 255, 0.35);
+}
+/* Tiny round die-cut tool-logo vinyl sticker */
+.rcard__tbadge {
+  --stk-cut: 2.5px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: var(--stk-cut) solid var(--w-vinyl);
+  border-radius: 50%;
+  background-color: var(--w-vinyl);
+  background-clip: padding-box;
+  rotate: var(--r, 0deg);
+  box-shadow: var(--stk-shadow, 0 3px 7px -2px rgba(14, 26, 79, 0.34));
+}
+/* Bright lime / yellow / cyan brand marks sit on a dark navy vinyl face inside the white die-cut border */
+.rcard__tbadge--dark {
+  --stk-fill: var(--w-navy);
+  background-color: var(--w-navy);
+}
+.rcard__tbadge img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.rcard__tbadge-init {
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--w-navy);
+  text-transform: uppercase;
+}
+.rcard__tbadge--dark .rcard__tbadge-init { color: #FFFFFF; }
+
+.rcard__count {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--w-muted);
+  white-space: nowrap;
+}
+.rcard__n { color: var(--w-cobalt); font-weight: 600; }
+
+@container rcard (min-width: 460px) {
+  .rcard__strip { --stk-sz: 30px; }
+}
+@container rcard (max-width: 440px) {
+  .rcard__strip { --stk-sz: 24px; gap: 8px; padding-block: 7px 8px; }
+  .rcard__stickers { gap: 4px; }
+  .rcard__count { font-size: 0.625rem; }
+}
+@container rcard (max-width: 360px) {
+  .rcard__strip { --stk-sz: 20px; gap: 6px; padding-inline: 10px; }
+  .rcard__stickers { gap: 2px; }
+  .rcard__tbadge { --stk-cut: 2px; }
+  .rcard__unit { display: none; }
+}
+
+/* ==========================================================================
+   LIST (default: no JS, reduced motion, very short screens)
+   ========================================================================== */
+.work__stage { position: relative; }
+.ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: calc(var(--g) + 8px) var(--g);
+  padding-inline: var(--m);
+  padding-top: 12px;                /* room for top corner washi tape */
+  max-width: var(--container);
+  margin-inline: auto;
+}
+.ribbon__item { min-width: 0; display: flex; }
+.ribbon__item > .rcard { flex: 1; }
+.work__bar {
+  margin-top: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+.work__index, .work__ticks, .work__arrows { display: none; }
+.work__bar > .work__more { grid-column: 1 / -1; justify-self: start; color: var(--w-navy); }
+.work__more-url { color: var(--w-muted); }
+
+/* ==========================================================================
+   RIBBON / WHEEL (JS + motion on, at least 520px tall)
+   ========================================================================== */
+@media (min-height: 520px) {
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) { padding-top: 0; }
+  /* The pin's scroll runway (4 steps), reserved before work.js pins the section so nothing below jumps when it does;
+     once pinned (.is-pinned) ScrollTrigger's pin spacer holds exactly this length instead. */
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list):not(.is-pinned)::after {
+    content: '';
+    display: block;
+    height: calc(4 * var(--work-step));
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__pin {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100svh;
+    padding-top: calc(var(--nav-h) + clamp(12px, 3vh, 36px));
+    padding-bottom: clamp(12px, 2.4vh, 26px);
+    overflow: clip;
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__head { margin-bottom: 0; align-items: end; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__head > h2 { font-size: min(var(--t-h2), 9.2svh); }
+
+  /* The stage: perspective for the cylinder, soft edges where cards turn away */
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__stage {
+    --card-w: min(560px, 38vw);
+    --persp: calc(var(--card-w) * 3);
+    perspective: var(--persp);
+    perspective-origin: 50% 46%;
+    min-height: 0;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    mask-image: linear-gradient(to right, transparent, #000 clamp(16px, 3.5vw, 72px), #000 calc(100% - clamp(16px, 3.5vw, 72px)), transparent);
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    pointer-events: none;            /* prevents coplanar 3D hit-test interception on mobile wheel */
+    transform-style: preserve-3d;
+    transform: rotateX(-8deg);
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item {
+    --d: calc(var(--i) - var(--pos, 0));
+    grid-area: 1 / 1;
+    display: block;
+    width: var(--card-w);
+    pointer-events: auto;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-origin: 50% 50%;
+    /* First frame before work.js: the same cylinder pose (R = 2.2 x card width, 30deg per card) */
+    transform:
+      translateZ(calc(var(--card-w) * -2.2))
+      rotateY(calc(var(--d) * 30deg))
+      translateZ(calc(var(--card-w) * 2.2));
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item:nth-child(n + 4) { visibility: hidden; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard {
+    height: var(--card-h, auto);
+    box-shadow: inset 0 0 0 1px var(--w-rule), var(--w-card-shadow);
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item.is-front .rcard {
+    box-shadow: inset 0 0 0 1px rgba(36, 72, 216, 0.16), var(--w-front-shadow);
+  }
+  /* Equal-height cards: the CTA button and tool sticker strip sit on the same lines across every card */
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__body { flex: 1 1 auto; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__chips { margin-bottom: 16px; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__open { margin-top: auto; }
+
+  /* (owner round 5: no waiting states; every card shows its tape and tool stickers, nothing snaps in per step) */
+  .work.is-ribbon:not(.is-list) .ribbon__item .rcard__tbadge { opacity: 1; scale: 1; }
+
+  /* Shade: a turned card darkens towards its far edge in cool deep navy (work.js writes --shade and --shade-dir) */
+  .work.is-ribbon:not(.is-list) .rcard::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--stk-cut, 7px));
+    z-index: 3;
+    border-radius: var(--stk-radius, 10px);
+    pointer-events: none;
+    background: linear-gradient(var(--shade-dir, 90deg), rgba(14, 26, 79, 0.20), rgba(14, 26, 79, 0.72));
+    opacity: var(--shade, 0);
+  }
+
+  /* Contact shadow: a navy-tinted ring of shade on the paper floor under the cards */
+  .work.is-ribbon:not(.is-list):not(.is-wheel) .ribbon::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--ring-r) * 2.5);
+    height: calc(var(--ring-r) * 2.5);
+    margin: calc(var(--ring-r) * -1.25) 0 0 calc(var(--ring-r) * -1.25);
+    pointer-events: none;
+    transform: translateY(calc(var(--card-h) / 2 + 18px)) translateZ(calc(var(--ring-r) * -1)) rotateX(90deg);
+    background:
+      radial-gradient(closest-side, transparent 62%, rgba(14, 26, 79, 0.08) 73%, rgba(14, 26, 79, 0.22) 80%, rgba(14, 26, 79, 0.06) 88%, transparent 97%),
+      radial-gradient(34% 9% at 50% 90%, rgba(14, 26, 79, 0.14), transparent);
+    mask-image: radial-gradient(64% 40% at 50% 90%, #000 35%, transparent 100%);
+  }
+
+  /* The read head (work.js): a fixed matte cobalt die-cut sticker tab perched beneath the front card's tool strip.
+     Shares the ring's pointer tilt, never turns with it; dims while the ribbon is turning. */
+  .work.is-ribbon:not(.is-list) .work__reader {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    transition: opacity 200ms ease-out;
+  }
+  .work.is-ribbon:not(.is-list) .work__reader.is-moving { opacity: 0.35; }
+  .work__reader-tab {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + var(--card-h, 0px) / 2 - 5px);
+    width: 40px;
+    height: 15px;
+    margin-left: -20px;
+    border: 3px solid var(--w-vinyl);
+    border-radius: 3px 3px 8px 8px;
+    background: var(--w-head);
+    box-shadow:
+      0 0 0 1px rgba(14, 26, 79, 0.08),
+      0 6px 14px -5px rgba(14, 26, 79, 0.42);
+    transform-origin: 50% 0%;
+  }
+  .work__reader-tab::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    width: 12px;
+    height: 7px;
+    margin-left: -6px;
+    background: var(--w-head);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  }
+
+  /* Details belong to the front card; side cards show cover, number and name */
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item :is(.rcard__role, .rcard__chips, .rcard__open) {
+    transition: opacity var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out);
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item:not(.is-front) :is(.rcard__role, .rcard__chips, .rcard__open) {
+    opacity: 0.2;
+    translate: 0 6px;
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item:not(.is-front) .rcard__open { opacity: 0; pointer-events: none; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item:not(.is-front) .rcard__open:focus-visible { opacity: 1; translate: none; }
+  .work.is-ribbon:not(.is-list) .ribbon__item.is-front .rcard__open { transition-delay: 180ms; }
+  .work.is-ribbon:not(.is-list) .ribbon__item:not(.is-front) { cursor: pointer; }
+
+  /* Control bar: cobalt 01/05 label sticker, progress ticks, prev / next sticker buttons, GitHub link */
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__bar {
+    margin-top: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    column-gap: clamp(14px, 2vw, 32px);
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__bar > .work__more { grid-column: auto; justify-self: end; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) :is(.work__index, .work__ticks, .work__arrows) { display: flex; }
+  .work__index {
+    align-items: baseline;
+    gap: 1px;
+    padding: 5px 11px;
+    background-color: var(--w-cobalt);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .work__index .num {
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-right: 1px;
+  }
+  .work__index-of { color: rgba(255, 255, 255, 0.78); }
+  .work__ticks { gap: 5px; align-items: center; max-width: 260px; width: 100%; }
+  .work__ticks i {
+    flex: 1 1 0;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(14, 26, 79, 0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .work__ticks i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 26, 79, 0.42);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--fill, 0));
+  }
+  .work__ticks i.is-front::after { background: var(--w-cobalt); }
+  .work__arrows { gap: 8px; }
+  .work__arrows .btn--icon {
+    background: var(--w-paper-2);
+    color: var(--w-navy);
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px var(--w-rule), 0 4px 10px -5px rgba(14, 26, 79, 0.28);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .work__arrows .btn--icon:hover {
+      background: var(--w-cobalt);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px -6px rgba(36, 72, 216, 0.48);
+    }
+  }
+}
+
+/* Short desktop windows and the Duo unfolded sideways: a tighter card */
+@media (min-width: 721px) and (min-height: 520px) and (max-height: 760px) {
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard { --pad: 14px; --stk-cut: 6px; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__cover { margin: 6px 6px 0; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__title { font-size: clamp(1.375rem, 2vw, 1.75rem); margin-top: 6px; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__role { margin-top: 4px; font-size: 0.875rem; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__chips { flex-wrap: nowrap; overflow: hidden; margin: 8px 0 10px; mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__strip { --stk-sz: 24px; padding-block: 6px 7px; }
+}
+
+/* WHEEL: phones and the Duo folded / unfolded portrait */
+@media (max-width: 720px) and (min-height: 520px) {
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__pin { padding-top: calc(var(--nav-h) + 10px); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__head { row-gap: 6px; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__head > h2 { font-size: min(var(--t-h2), 9vw); }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__stage {
+    --card-w: min(80vw, 400px);
+    --persp: calc(var(--card-w) * 3.2);
+    perspective-origin: 50% 50%;
+    mask-image: linear-gradient(to bottom, transparent, #000 11%, #000 89%, transparent);
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon { transform: rotateY(-9deg) rotateZ(-2deg); }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item {
+    transform:
+      translateZ(calc(var(--card-w) * -1.35))
+      rotateX(calc(var(--d) * -40deg))
+      translateZ(calc(var(--card-w) * 1.35));
+  }
+  /* The wheel's navy shadow on the paper behind it */
+  .work.is-ribbon.is-wheel:not(.is-list) .work__stage::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--card-w) * 1.3);
+    height: calc(var(--card-h, 300px) * 2.3);
+    margin: calc(var(--card-h, 300px) * -1.15 + 26px) 0 0 calc(var(--card-w) * -0.65 + 18px);
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(14, 26, 79, 0.18), rgba(14, 26, 79, 0.06) 62%, transparent);
+  }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard { --pad: 14px; --stk-cut: 6px; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__tape { --tape-w: 58px; --tape-h: 17px; top: -9px; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__cover { margin: 6px 6px 0; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__title { font-size: 1.5rem; margin-top: 6px; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__role { margin-top: 4px; font-size: 0.875rem; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__plat,
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__sep { display: none; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__chips { flex-wrap: nowrap; overflow: hidden; margin: 8px 0 10px; mask-image: linear-gradient(to right, #000 80%, transparent); }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__reader-tab { width: 34px; height: 13px; margin-left: -17px; }
+
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__bar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__bar > .work__more { display: none; }
+  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__ticks { max-width: none; }
+}
+
+/* LIST on phones: one card per row, compact */
+@media (max-width: 720px) {
+  .rcard__title { font-size: 1.625rem; }
+  .ribbon { gap: 22px; }
+}
+
+/* Mouse: the stage can be dragged */
+@media (hover: hover) and (pointer: fine) {
+  .work.is-ribbon:not(.is-list) .work__stage { cursor: grab; }
+  .work.is-ribbon.is-dragging .work__stage { cursor: grabbing; }
+  .work.is-ribbon.has-chip .work__stage { cursor: none; }
+  .work.is-ribbon:not(.is-list) .ribbon__item.is-front .rcard__cover { cursor: pointer; }
+  .work.is-list .rcard, .work:not(.is-ribbon) .rcard { transition: box-shadow var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out); }
+  .work:not(.is-ribbon) .rcard:hover, .work.is-list .rcard:hover {
+    box-shadow: inset 0 0 0 1px rgba(36, 72, 216, 0.2), var(--w-front-shadow);
+  }
+}
+
+/* ==========================================================================
+   THE SHEET: one project at a time, full screen archival paper with taped corners
+   ========================================================================== */
+dialog.work__sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--w-navy);
+  overflow: hidden;
+}
+dialog.work__sheet:not([open]) { display: none; }
+dialog.work__sheet::backdrop { background: rgba(14, 26, 79, 0); transition: background-color var(--dur-2) var(--ease-out); }
+dialog.work__sheet.is-shown::backdrop { background: rgba(14, 26, 79, 0.36); }
+
+.sheet__panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--w-paper);
+  /* Archival paper ground with subtle drafting grid + fine grain (matte, no gloss) */
+  background-image:
+    linear-gradient(to right, rgba(14, 26, 79, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 26, 79, 0.025) 1px, transparent 1px),
+    linear-gradient(rgba(238, 240, 244, 0.92), rgba(238, 240, 244, 0.92)),
+    var(--grain);
+  background-size: 36px 36px, 36px 36px, auto, var(--grain-size) var(--grain-size);
+  transform-origin: 0 0;
+}
+
+/* Taped corners framing the opened project sheet */
+.sheet__tape {
+  z-index: 6;
+  top: 70px;
+  bottom: auto;
+}
+.sheet__tape--tl {
+  left: max(8px, calc(var(--m) - 10px));
+  right: auto;
+  --tape-r: -28deg;
+  rotate: var(--tape-r);
+}
+.sheet__tape--tr {
+  right: max(8px, calc(var(--m) - 10px));
+  left: auto;
+  --tape-r: 26deg;
+  rotate: var(--tape-r);
+}
+
+.sheet__bar {
+  position: relative;
+  z-index: 7;
+  flex: none;
+  align-items: center;
+  min-height: 64px;
+  padding-block: 10px;
+  background: rgba(247, 248, 250, 0.92);
+  border-bottom: 1px solid var(--w-rule);
+}
+.sheet__crumb {
+  grid-column: 1 / 5;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background-color: var(--w-paper-2);
+  color: var(--w-muted);
+  font-weight: 500;
+}
+.sheet__crumb .num { color: var(--w-cobalt); font-weight: 600; }
+.sheet__actions { grid-column: 5 / -1; justify-self: end; display: flex; align-items: center; gap: 8px; }
+.sheet__step {
+  padding-inline: 14px;
+  gap: 8px;
+  background: var(--w-paper-2);
+  color: var(--w-navy);
+  box-shadow: inset 0 0 0 1px var(--w-rule), 0 3px 8px -5px rgba(14, 26, 79, 0.25);
+}
+.sheet__step-name { font-weight: 600; }
+.sheet__close {
+  background: var(--w-paper-2);
+  color: var(--w-navy);
+  box-shadow: inset 0 0 0 1px var(--w-rule), 0 3px 8px -5px rgba(14, 26, 79, 0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sheet__step:hover,
+  .sheet__close:hover {
+    background: var(--w-cobalt);
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px -6px rgba(36, 72, 216, 0.45);
+  }
+}
+
+.sheet__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+.sheet__scroll:focus { outline: none; }
+
+/* ---------- One project (<article class="project">) ---------- */
+.project { scroll-margin-top: 0; }
 .project__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--g);
   align-items: center;
-  padding-block: clamp(56px, 8vh, 112px);
+  padding-block: clamp(32px, 6vh, 72px);
 }
 .project__spec, .project__gallery { min-width: 0; }
-
-/* Spec sheet */
 .project__head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 2px solid var(--w-navy);
 }
 .project__title {
-  font-size: var(--t-h3); font-weight: 600; letter-spacing: -0.045em; line-height: 0.95;
-  min-width: 0; overflow-wrap: anywhere;
+  font-size: var(--t-h3);
+  font-weight: 700;
+  letter-spacing: var(--track-display);
+  line-height: 0.95;
+  color: var(--w-navy);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.project__no { flex: none; font-size: 0.875rem; }
-.project__no .num { color: var(--ink); }
-.project__summary { margin-top: 20px; font-size: 1.0625rem; line-height: 1.5; max-width: 46ch; color: var(--ink); }
+.project__no {
+  flex: none;
+  font-size: 0.8125rem;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--w-sky);
+  color: var(--w-navy);
+}
+.project__no .num { color: var(--w-cobalt); font-weight: 600; }
+.project__summary {
+  margin-top: 20px;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.52;
+  max-width: 46ch;
+  color: var(--w-ink);
+  text-wrap: pretty;
+}
 .project__table { margin-top: 22px; }
 .project__table > div {
   display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px;
   padding: 9px 0 10px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--w-rule);
   font-size: 0.9375rem; line-height: 1.4;
+  color: var(--w-navy);
 }
-.project__table > div:last-child { border-bottom: 1px solid var(--rule); }
-.project__table dt { padding-top: 0.15em; }
+.project__table > div:last-child { border-bottom: 1px solid var(--w-rule); }
+.project__table dt { padding-top: 0.15em; color: var(--w-muted); }
 .project__table dd { min-width: 0; }
-.project__stack { display: inline; }
-.project__stack li { display: inline; }
-.project__stack li:not(:last-child)::after { content: ', '; }
+.project__stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.project__stack li {
+  padding: 4px 8px 3px;
+  border-radius: 4px;
+  border: 1px solid rgba(36, 72, 216, 0.18);
+  background: var(--w-sky);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--w-navy);
+}
+/* Recognition badge: matte cobalt pill sticker (no status dot) */
+.project__award {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background-color: var(--w-cobalt);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: normal;
+}
 .project__actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
-.project__actions .btn { max-width: 100%; }
-.project__dur { color: inherit; opacity: 0.75; }
+.project__actions .btn {
+  max-width: 100%;
+  background: var(--w-navy);
+  color: #FFFFFF;
+  border: 2.5px solid var(--w-vinyl);
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgba(14, 26, 79, 0.08), var(--w-stk-shadow);
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project__actions .btn:hover {
+    background: var(--w-cobalt);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+}
+.project__dur { color: rgba(255, 255, 255, 0.8); }
 
-/* Screenshot plate: the scroll-snap track from core gallery.js, styled only */
-.project__plate { position: relative; padding: clamp(8px, 0.9vw, 14px); }
+/* Screenshot plate: white die-cut archival photo print with corner washi tape strips */
+.project__plate {
+  position: relative;
+  padding: clamp(8px, 0.9vw, 12px);
+  border-radius: 8px;
+  border: 1px solid var(--w-rule);
+  background-color: var(--w-vinyl);
+  box-shadow: var(--w-card-shadow);
+}
+/* Taped top-left and top-right corners on every project screenshot print */
+.project__plate::before,
+.project__plate::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: -10px;
+  z-index: 4;
+  width: 76px;
+  height: 21px;
+  pointer-events: none;
+  background-color: rgba(196, 211, 252, 0.80);
+  background-image: repeating-linear-gradient(-45deg, rgba(36, 72, 216, 0.17) 0 2px, rgba(255, 255, 255, 0.28) 2px 7px);
+  clip-path: var(--w-tape-clip);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(14, 26, 79, 0.14);
+}
+.project__plate::before { left: 10px; right: auto; inset: -10px auto auto 10px; rotate: -20deg; }
+.project__plate::after  { right: 10px; left: auto; rotate: 18deg; }
+
 .project__slides {
+  position: relative;
+  z-index: 1;
   display: flex;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  border-radius: var(--r);
+  border-radius: 4px;
 }
 .project__slides::-webkit-scrollbar { display: none; }
-.project__slides:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; }
+.project__slides:focus-visible { outline: 2px solid var(--w-cobalt); outline-offset: 4px; }
 .project__slides.is-dragging { cursor: grabbing; }
 .project__slide {
   flex: 0 0 100%;
@@ -106,150 +974,141 @@
   position: relative; display: block; width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--bg-2);
-  border-radius: var(--r);
+  padding: 0;
+  border: 1px solid var(--w-rule-soft);
+  background: var(--w-sky);
+  border-radius: 4px;
   cursor: zoom-in;
 }
-.project__zoom img { width: 100%; height: 100%; object-fit: cover; }
-.project__zoom:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px; }
+.project__zoom img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.project__zoom:focus-visible { outline: 2px solid var(--w-cobalt); outline-offset: -2px; }
 .project__caption {
   margin-top: 12px;
-  font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2);
+  padding-inline: 4px;
+  font-size: 0.9375rem; font-weight: 400; line-height: 1.5; color: var(--w-ink-2);
   max-width: 68ch;
 }
-.project__caption strong { color: var(--ink); font-weight: 600; }
-.project__fig { display: block; margin-bottom: 4px; color: var(--ink); }
-.project__fig-of { color: var(--ink-3); }
+.project__caption strong { color: var(--w-navy); font-weight: 600; }
+.project__fig { display: block; margin-bottom: 4px; color: var(--w-navy); font-weight: 500; }
+.project__fig-of { color: var(--w-muted); font-weight: 400; }
 
-/* The video slide stays a slide; a play mark says it opens the film */
+/* Video slide play badge: matte navy circle with white die-cut ring */
 .project__slide--video .project__zoom { cursor: pointer; }
 .project__slide--video .project__zoom::after {
   content: '';
   position: absolute; left: 50%; top: 50%;
-  width: 56px; height: 56px; margin: -28px 0 0 -28px;
-  border-radius: var(--r);
-  background: var(--ink);
-  transition: transform 160ms var(--ease-out);
+  width: 62px; height: 62px; margin: -31px 0 0 -31px;
+  border-radius: 50%;
+  border: 3px solid var(--w-vinyl);
+  background: var(--w-cobalt);
+  box-shadow: 0 10px 26px -10px rgba(14, 26, 79, 0.55);
+  transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
 }
 .project__slide--video .project__zoom::before {
   content: '';
   position: absolute; left: 50%; top: 50%; z-index: 1;
-  width: 0; height: 0; margin: -8px 0 0 -5px;
+  width: 0; height: 0; margin: -8px 0 0 -4px;
   border-style: solid; border-width: 8px 0 8px 14px;
-  border-color: transparent transparent transparent var(--orange);
+  border-color: transparent transparent transparent #FFFFFF;
 }
 @media (hover: hover) and (pointer: fine) {
-  .project__slide--video .project__zoom:hover::after { transform: scale(1.06); }
+  .project__slide--video .project__zoom:hover::after { transform: scale(1.08); background: var(--w-navy); }
 }
 
-/* View cursor (scripts/design/work.js): replaces the zoom cursor over screenshots on a mouse */
-.view-cursor { position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none; display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .view-cursor { display: block; }
-  html.has-view-cursor #work .project__zoom { cursor: none; }
-}
-.view-cursor__box {
-  position: absolute; left: 0; top: 0;
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 12px;
-  background: var(--ink); color: var(--bg);
-  border-radius: var(--r);
-  font-family: var(--mono); font-size: 0.75rem; font-weight: 500; line-height: 1; letter-spacing: 0.02em;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.6);
-  transition: opacity 120ms ease-out, transform 160ms var(--ease-out);
-}
-.view-cursor.is-on .view-cursor__box { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.view-cursor__mark { flex: none; width: 6px; height: 6px; background: var(--orange); }
-@media (prefers-reduced-motion: reduce) {
-  .view-cursor__box { transform: translate(-50%, -50%); transition: opacity 120ms ease-out; }
-}
-
-/* Slide-change flourish parts (made by scripts/design/work.js) */
+/* Slide-change wipe flourish (scripts/design/work.js) */
 .project__ghost, .project__scan { position: absolute; pointer-events: none; display: none; }
-.project__ghost { background: var(--bg-2) center / cover no-repeat; border-radius: var(--r); z-index: 0; }
-.project__slides { position: relative; z-index: 1; }
-.project__scan { z-index: 2; width: 2px; margin-left: -1px; background: var(--orange); }
+.project__ghost { background: var(--w-sky) center / cover no-repeat; border-radius: 4px; z-index: 0; }
+.project__scan { z-index: 2; width: 2px; margin-left: -1px; background: var(--w-cobalt); }
 .project__plate.is-wiping .project__ghost,
 .project__plate.is-wiping .project__scan { display: block; }
 
-/* Controls: ticks, counter, prev / next / expand */
+/* Gallery controls: cobalt ticks, counter, prev / next / expand */
 .project__nav { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 .project__dots { flex: 1 1 auto; display: flex; gap: 4px; min-width: 0; }
-.project__dots [data-gallery-dot] { position: relative; flex: 1 1 0; height: 44px; min-width: 24px; }
+.project__dots [data-gallery-dot] { position: relative; flex: 1 1 0; height: 44px; min-width: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .project__dots [data-gallery-dot]::before {
   content: '';
-  position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px;
-  background: var(--rule);
-  transition: background-color 160ms ease-out;
+  position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px;
+  border-radius: 2px;
+  background: rgba(14, 26, 79, 0.14);
+  transition: background-color var(--dur-1) ease-out;
 }
-.project__dots [data-gallery-dot].is-past::before { background: var(--ink-3); }
-.project__dots [data-gallery-dot][aria-current='true']::before { background: var(--orange); }
-.project__dots [data-gallery-dot]:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.project__dots [data-gallery-dot].is-past::before { background: rgba(14, 26, 79, 0.42); }
+.project__dots [data-gallery-dot][aria-current='true']::before { background: var(--w-cobalt); }
+.project__dots [data-gallery-dot]:focus-visible { outline: 2px solid var(--w-cobalt); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .project__dots [data-gallery-dot] { height: 32px; }
-  .project__dots [data-gallery-dot]:hover::before { background: var(--ink); }
-  .project__dots [data-gallery-dot][aria-current='true']:hover::before { background: var(--orange); }
+  .project__dots [data-gallery-dot]:hover::before { background: var(--w-navy); }
+  .project__dots [data-gallery-dot][aria-current='true']:hover::before { background: var(--w-cobalt); }
 }
-.project__count { flex: none; min-width: 5ch; text-align: right; margin-right: 4px; }
-.project__nav .btn--icon { flex: none; }
+.project__count { flex: none; min-width: 5ch; text-align: right; margin-right: 4px; color: var(--w-navy); font-weight: 500; }
+.project__nav .btn--icon {
+  flex: none;
+  background: var(--w-paper-2);
+  color: var(--w-navy);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--w-rule), 0 3px 8px -5px rgba(14, 26, 79, 0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project__nav .btn--icon:hover {
+    background: var(--w-cobalt);
+    color: #FFFFFF;
+  }
+}
 
-/* ---------- Desktop (wide enough for two columns): side by side, about one viewport per project ---------- */
+/* View cursor (work.js): a matte navy die-cut sticker label replacing the pointer over screenshots and the ribbon */
+.view-cursor { position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none; display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .view-cursor { display: block; }
+  html.has-view-cursor .work__sheet .project__zoom { cursor: none; }
+}
+.view-cursor__box {
+  position: absolute; left: 0; top: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 12px;
+  background: var(--w-navy);
+  color: #FFFFFF;
+  border: 2.5px solid var(--w-vinyl);
+  border-radius: 4px;
+  box-shadow: var(--w-stk-shadow);
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 500; line-height: 1; letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-3deg) scale(0.65);
+  transition: opacity 120ms ease-out, transform var(--dur-1) var(--ease-out);
+}
+.view-cursor.is-on .view-cursor__box { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+
+/* Sheet layout: wide screens put the spec beside the gallery, one screen per project */
 @media (min-width: 961px) {
-  .project__grid { min-height: calc(100svh - var(--nav-h)); }
-  .project__spec { grid-column: 1 / 6; grid-row: 1; }
-  .project__gallery { grid-column: 6 / 13; grid-row: 1; }
-  .project--flip .project__gallery { grid-column: 1 / 8; }
-  .project--flip .project__spec { grid-column: 8 / 13; }
-  /* Keep the plate inside the screen on short desktop windows */
-  .project__gallery { max-width: calc((100svh - var(--nav-h) - 260px) * 16 / 9 + 32px); width: 100%; justify-self: end; }
-  .project--flip .project__gallery { justify-self: start; }
+  .project__grid { min-height: calc(100svh - 64px); }
+  .project__spec { grid-column: 1 / 5; grid-row: 1; }
+  .project__gallery { grid-column: 5 / 13; grid-row: 1; width: 100%; justify-self: end; max-width: calc((100svh - 64px - 230px) * 16 / 9 + 24px); }
 }
 @media (min-width: 961px) and (max-width: 1180px) {
+  .project__spec { grid-column: 1 / 6; }
+  .project__gallery { grid-column: 6 / 13; }
   .project__table > div { grid-template-columns: 96px minmax(0, 1fr); }
 }
-
-/* ---------- Phones, tablets, iPhone Duo: plate first, then a compact spec sheet; nothing pinned ---------- */
 @media (max-width: 960px) {
-  .project__grid { padding-block: 40px 56px; row-gap: 28px; }
+  .sheet__tape { display: none; }   /* on stacked sheets the gallery plate's own corner tapes sit right below the bar */
+  .project__grid { padding-block: 28px 48px; row-gap: 28px; }
   .project__gallery, .project__spec { grid-column: 1 / -1; }
   .project__gallery { grid-row: 1; }
   .project__spec { grid-row: 2; }
   .project__summary { margin-top: 16px; max-width: 60ch; }
 }
-/* Short landscape (Duo unfolded sideways, tablets sideways): keep the screenshot within the screen height */
-@media (max-width: 960px) and (orientation: landscape) {
-  .project__gallery { width: 100%; max-width: max(320px, calc((100svh - var(--nav-h) - 250px) * 16 / 9 + 28px)); justify-self: center; }
-}
-/* Duo unfolded landscape (820–960px wide, landscape): side-by-side spec + plate, one screen per project */
+/* Short landscape (the Duo unfolded sideways, tablets sideways): side by side, compact */
 @media (min-width: 820px) and (max-width: 960px) and (orientation: landscape) {
-  .project__grid {
-    min-height: calc(100svh - var(--nav-h));
-    padding-block: 24px;
-    row-gap: 0;
-  }
+  .project__grid { min-height: calc(100svh - 64px); padding-block: 20px; row-gap: 0; }
   .project__spec { grid-column: 1 / 6; grid-row: 1; }
-  .project__gallery {
-    grid-column: 6 / 13;
-    grid-row: 1;
-    width: 100%;
-    max-width: calc((100svh - var(--nav-h) - 180px) * 16 / 9 + 24px);
-    justify-self: end;
-  }
-  .project--flip .project__gallery { grid-column: 1 / 8; justify-self: start; }
-  .project--flip .project__spec { grid-column: 8 / 13; }
+  .project__gallery { grid-column: 6 / 13; grid-row: 1; width: 100%; max-width: calc((100svh - 64px - 170px) * 16 / 9 + 24px); justify-self: end; }
   .project__head { padding-bottom: 10px; gap: 12px; }
   .project__title { font-size: clamp(1.875rem, 3.6vw, 2.375rem); }
   .project__summary { margin-top: 12px; font-size: 0.9375rem; line-height: 1.45; }
   .project__table { margin-top: 14px; }
-  .project__table > div {
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 10px;
-    padding: 6px 0 7px;
-    font-size: 0.875rem;
-    line-height: 1.35;
-  }
+  .project__table > div { grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 6px 0 7px; font-size: 0.875rem; line-height: 1.35; }
   .project__actions { margin-top: 14px; }
   .project__actions .btn { padding-inline: 14px; font-size: 0.875rem; }
   .project__caption { margin-top: 10px; font-size: 0.875rem; line-height: 1.45; }
@@ -257,16 +1116,16 @@
   .project__dots { flex: 1 0 100%; }
   .project__count { margin-right: auto; text-align: left; min-width: 0; }
 }
+@media (max-width: 960px) and (orientation: landscape) and (max-width: 819px) {
+  .project__gallery { width: 100%; max-width: max(320px, calc((100svh - 64px - 230px) * 16 / 9 + 28px)); justify-self: center; }
+}
 @media (max-width: 720px) {
-  .work__table thead { display: none; }
-  .work__table tr { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 4px; }
-  .work__table tbody tr { padding: 14px 0; }
-  .work__table tbody tr:first-child { border-top: 1px solid var(--ink); }
-  .work__table :is(th, td):nth-child(1) { grid-column: 1 / 2; grid-row: 1 / 3; }
-  .work__table :is(th, td):nth-child(2) { grid-column: 2 / 5; grid-row: 1; }
-  .work__table :is(th, td):nth-child(3) { grid-column: 2 / 4; grid-row: 2; color: var(--ink-2); font-size: 0.875rem; }
-  .work__table :is(th, td):nth-child(4) { grid-column: 4 / 5; grid-row: 2; text-align: right; color: var(--ink-2); font-size: 0.875rem; }
-  .work__table :is(th, td):nth-child(5) { display: none; }
+  .sheet__bar { min-height: 56px; padding-block: 6px; }
+  .sheet__tape { --tape-w: 60px; --tape-h: 17px; top: 62px; }
+  .sheet__crumb { grid-column: 1 / 3; white-space: nowrap; }
+  .sheet__actions { grid-column: 3 / -1; gap: 6px; }
+  .sheet__step { width: var(--btn-h); padding: 0; }
+  .sheet__step-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .project__head { gap: 12px; }
   .project__title { font-size: clamp(2rem, 9vw, 2.5rem); }
   .project__summary { font-size: 1rem; }
@@ -274,32 +1133,39 @@
   .project__table > div { grid-template-columns: 88px minmax(0, 1fr); font-size: 0.875rem; padding: 8px 0 9px; }
   .project__caption { font-size: 0.875rem; }
   .project__actions .btn { white-space: normal; }
-  /* Ticks get their own row so each keeps a 24px+ tap width; counter and buttons below */
   .project__nav { flex-wrap: wrap; row-gap: 2px; }
   .project__dots { flex: 1 0 100%; }
   .project__count { margin-right: auto; text-align: left; min-width: 0; }
+  .project__plate::before, .project__plate::after { width: 56px; height: 16px; top: -8px; }
+  .project__plate::before { inset: -8px auto auto 8px; }
+  .project__plate::after  { right: 8px; }
 }
 @media (max-width: 380px) {
-  .project__dots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
-    gap: 2px;
-  }
+  .project__dots { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 2px; }
   .project__dots [data-gallery-dot] { min-width: 44px; }
-  .project__actions .btn {
-    flex-wrap: wrap;
-    height: auto;
-    min-height: var(--btn-h);
-    padding-block: 10px;
-    row-gap: 4px;
-  }
+  .project__actions .btn { flex-wrap: wrap; height: auto; min-height: var(--btn-h); padding-block: 10px; row-gap: 4px; }
   .project__dur { white-space: nowrap; }
 }
 @media (max-width: 360px) {
   .project__link .project__dur { display: none; }
 }
 
-/* ---------- More on GitHub: the closing tertiary link (a .btn--ghost, see base.css) ---------- */
-.work__end { padding-top: clamp(24px, 4vw, 48px); }
-.work__end > .work__more { justify-self: start; }
-.work__more-url { color: var(--ink-3); }
+/* ---------- Without JS the sheet is ordinary page content (the inline <head> script sets is-intro / is-ready) ---------- */
+html:not(.is-intro):not(.is-ready) dialog.work__sheet {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  margin-top: clamp(48px, 6vw, 96px);
+  overflow: visible;
+}
+html:not(.is-intro):not(.is-ready) .sheet__panel { position: static; background: none; }
+html:not(.is-intro):not(.is-ready) .sheet__bar,
+html:not(.is-intro):not(.is-ready) .sheet__tape { display: none; }
+html:not(.is-intro):not(.is-ready) .sheet__scroll { overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rcard, .rcard *, .rcard *::after, .view-cursor__box, .work__ticks i::after { transition: none !important; }
+  .view-cursor__box { transform: translate(-50%, -50%) rotate(-3deg); }
+  .work .rcard__tape, .work .rcard__tbadge { opacity: 1 !important; transform: none !important; scale: 1 !important; }
+}

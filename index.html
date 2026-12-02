@@ -498,387 +498,480 @@
       </div>
     </section>
 
-    <section class="work" id="work" aria-labelledby="work-title">
-      <header class="section-head container">
-        <p class="label" data-reveal="fade">01 / Work</p>
-        <h2 id="work-title" data-reveal="rise" data-reveal-delay="60">Things I’ve built.</h2>
-      </header>
+    <section class="work" id="work" aria-labelledby="work-title" data-work>
+      <!-- v7 Sticker Work ribbon (styles/work.css, scripts/design/work.js). Five taped printed label cards on a 3D arc;
+           the full spec sheets live in the dialog below (shown in the page flow when JS is off). -->
+      <div class="work__pin" data-work-pin>
+        <header class="section-head container work__head">
+          <p class="section-head__eyebrow stk stk--sm stk--label" style="--r: -2deg" data-reveal="fade">Work</p>
+          <h2 id="work-title" data-reveal="up" data-reveal-delay="60">Things I’ve <span class="cut cut--cobalt cut--peel" data-stk-slap style="--r: -2.2deg"><span class="cut__body tx-peel" style="--tx-peel: .32"><span class="cut__txt tx-worn" style="--tx-x: .4em; --tx-y: -.3em">built.</span></span></span></h2>
+          <div class="work__decals" aria-hidden="true">
+            <span class="deco deco--md deco--round work__decal work__decal--a" data-stk-peel="bl" style="--r: -8deg" data-stk-slap data-stk-toss>
+              <img src="/assets/stickers/deco/starburst.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </span>
+            <span class="deco deco--md work__decal work__decal--b" data-stk-peel="bl" style="--r: 7deg" data-stk-slap data-stk-toss>
+              <img src="/assets/stickers/deco/paper-plane.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </span>
+          </div>
+        </header>
 
-      <div class="container work__index">
-        <table class="work__table" role="table" aria-label="All five projects">
-          <thead role="rowgroup">
-            <tr class="label" role="row"><th role="columnheader" scope="col">No.</th><th role="columnheader" scope="col">Project</th><th role="columnheader" scope="col">Field</th><th role="columnheader" scope="col">Year</th><th role="columnheader" scope="col" class="work__col-stack">Stack</th></tr>
-          </thead>
-          <tbody role="rowgroup" data-reveal-stagger>
-            <tr role="row" data-reveal="rise"><td role="cell" class="label num">01</td><th role="rowheader" scope="row"><a href="#advancare">AdvanCare</a></th><td role="cell">Community healthcare</td><td role="cell" class="num">2026</td><td role="cell" class="work__col-stack">React, Capacitor, Hono on Workers, Neon Postgres, Drizzle, Gemini assistant</td></tr>
-            <tr role="row" data-reveal="rise"><td role="cell" class="label num">02</td><th role="rowheader" scope="row"><a href="#medcore">MedCore</a></th><td role="cell">Hospital billing</td><td role="cell" class="num">2026</td><td role="cell" class="work__col-stack">Vercel dashboard, Expo, Hono on Workers, Neon Postgres</td></tr>
-            <tr role="row" data-reveal="rise"><td role="cell" class="label num">03</td><th role="rowheader" scope="row"><a href="#servio">SERVIO</a></th><td role="cell">Local services</td><td role="cell" class="num">2026</td><td role="cell" class="work__col-stack">Ionic, Angular, Capacitor, Hono on Workers, Drizzle, Postgres, Durable Objects</td></tr>
-            <tr role="row" data-reveal="rise"><td role="cell" class="label num">04</td><th role="rowheader" scope="row"><a href="#medrec">MedRec</a></th><td role="cell">Personal health records</td><td role="cell" class="num">2026</td><td role="cell" class="work__col-stack">Expo, Cloudflare Workers, Neon Postgres, R2 storage, Gemini</td></tr>
-            <tr role="row" data-reveal="rise"><td role="cell" class="label num">05</td><th role="rowheader" scope="row"><a href="#mulat">Mulat Media</a></th><td role="cell">Student publishing</td><td role="cell" class="num">2026</td><td role="cell" class="work__col-stack">HTML / CSS / JS, Supabase Postgres, Auth + RLS, Storage</td></tr>
-          </tbody>
-        </table>
+        <div class="work__stage" data-work-stage>
+          <ol class="ribbon" data-ribbon aria-label="Projects">
+            <li class="ribbon__item" data-ribbon-item style="--i: 0">
+              <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-advancare">
+                <span class="tape tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
+                <span class="tape tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/advancare-1-1600.webp" srcset="/assets/images/projects/intro-advancare.webp 520w, /assets/images/projects/advancare-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__body">
+                  <p class="rcard__meta label"><span class="rcard__no"><span class="num">01</span>/05</span><span class="num">2026</span></p>
+                  <h3 class="rcard__title" id="rcard-advancare">AdvanCare</h3>
+                  <p class="rcard__role">Community healthcare<span class="rcard__sep" aria-hidden="true"> · </span><span class="rcard__plat">Web, Android, iOS</span></p>
+                  <ul class="rcard__chips" aria-label="Built with"><li>React</li><li>Capacitor</li><li>Hono on Workers</li><li>Neon Postgres</li><li>Drizzle</li><li>Gemini assistant</li></ul>
+                  <a class="btn btn--primary rcard__open" href="#advancare" data-work-open>View project<span class="sr-only">: AdvanCare</span></a>
+                </div>
+              </article>
+            </li>
+            <li class="ribbon__item" data-ribbon-item style="--i: 1">
+              <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-medcore">
+                <span class="tape tape--cobalt tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
+                <span class="tape tape--cobalt tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/medcore-1-1600.webp" srcset="/assets/images/projects/intro-medcore.webp 520w, /assets/images/projects/medcore-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__body">
+                  <p class="rcard__meta label"><span class="rcard__no"><span class="num">02</span>/05</span><span class="num">2026</span></p>
+                  <h3 class="rcard__title" id="rcard-medcore">MedCore</h3>
+                  <p class="rcard__role">Hospital billing<span class="rcard__sep" aria-hidden="true"> · </span><span class="rcard__plat">Web, Android, iOS</span></p>
+                  <ul class="rcard__chips" aria-label="Built with"><li>Vercel dashboard</li><li>Expo</li><li>Hono on Workers</li><li>Neon Postgres</li></ul>
+                  <a class="btn btn--primary rcard__open" href="#medcore" data-work-open>View project<span class="sr-only">: MedCore</span></a>
+                </div>
+              </article>
+            </li>
+            <li class="ribbon__item" data-ribbon-item style="--i: 2">
+              <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-servio">
+                <span class="tape tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
+                <span class="tape tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/servio-1-1600.webp" srcset="/assets/images/projects/intro-servio.webp 520w, /assets/images/projects/servio-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__body">
+                  <p class="rcard__meta label"><span class="rcard__no"><span class="num">03</span>/05</span><span class="num">2026</span></p>
+                  <h3 class="rcard__title" id="rcard-servio">SERVIO</h3>
+                  <p class="rcard__role">Local services<span class="rcard__sep" aria-hidden="true"> · </span><span class="rcard__plat">Web, Android, iOS</span></p>
+                  <ul class="rcard__chips" aria-label="Built with"><li>Ionic</li><li>Angular</li><li>Capacitor</li><li>Hono on Workers</li><li>Drizzle</li><li>Postgres</li><li>Durable Objects</li></ul>
+                  <a class="btn btn--primary rcard__open" href="#servio" data-work-open>View project<span class="sr-only">: SERVIO</span></a>
+                </div>
+              </article>
+            </li>
+            <li class="ribbon__item" data-ribbon-item style="--i: 3">
+              <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-medrec">
+                <span class="tape tape--cobalt tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
+                <span class="tape tape--cobalt tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/medrec-1-1600.webp" srcset="/assets/images/projects/intro-medrec.webp 520w, /assets/images/projects/medrec-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__body">
+                  <p class="rcard__meta label"><span class="rcard__no"><span class="num">04</span>/05</span><span class="num">2026</span></p>
+                  <h3 class="rcard__title" id="rcard-medrec">MedRec</h3>
+                  <p class="rcard__role">Personal health records<span class="rcard__sep" aria-hidden="true"> · </span><span class="rcard__plat">Web, Android, iOS</span></p>
+                  <ul class="rcard__chips" aria-label="Built with"><li>Expo</li><li>Cloudflare Workers</li><li>Neon Postgres</li><li>R2 storage</li><li>Gemini</li></ul>
+                  <a class="btn btn--primary rcard__open" href="#medrec" data-work-open>View project<span class="sr-only">: MedRec</span></a>
+                </div>
+              </article>
+            </li>
+            <li class="ribbon__item" data-ribbon-item style="--i: 4">
+              <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-mulat">
+                <span class="tape tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
+                <span class="tape tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/mulat-1-1600.webp" srcset="/assets/images/projects/intro-mulat.webp 520w, /assets/images/projects/mulat-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__body">
+                  <p class="rcard__meta label"><span class="rcard__no"><span class="num">05</span>/05</span><span class="num">2026</span></p>
+                  <h3 class="rcard__title" id="rcard-mulat">Mulat Media</h3>
+                  <p class="rcard__role">Student publishing<span class="rcard__sep" aria-hidden="true"> · </span><span class="rcard__plat">Web</span></p>
+                  <ul class="rcard__chips" aria-label="Built with"><li>HTML / CSS / JS</li><li>Supabase Postgres</li><li>Auth + RLS</li><li>Storage</li></ul>
+                  <a class="btn btn--primary rcard__open" href="#mulat" data-work-open>View project<span class="sr-only">: Mulat Media</span></a>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </div>
+
+        <div class="container work__bar">
+          <p class="work__index label stk stk--sm stk--label stk--cobalt" style="--r: -2deg" aria-hidden="true"><span class="num" data-ribbon-current>01</span><span class="work__index-of">/05</span></p>
+          <div class="work__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="work__arrows">
+            <button class="btn btn--icon" type="button" data-ribbon-prev aria-label="Previous project"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="btn btn--icon" type="button" data-ribbon-next aria-label="Next project"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+          <a class="btn btn--ghost work__more" href="https://github.com/Mclein31?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub <span class="label work__more-url">github.com/Mclein31</span><span class="btn__arrow btn__arrow--ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <p class="sr-only" data-ribbon-status aria-live="polite"></p>
+        </div>
       </div>
 
-      <div class="work__projects">
-      <article class="work__project project" id="advancare" aria-labelledby="advancare-title">
-        <div class="container project__grid">
-          <div class="project__spec">
-            <div class="project__head" data-reveal="rise">
-              <h3 class="project__title" id="advancare-title">AdvanCare</h3>
-              <p class="label project__no" aria-hidden="true"><span class="num">01</span>/05</p>
+      <dialog class="work__sheet" data-work-sheet aria-labelledby="advancare-title" data-lenis-prevent>
+        <div class="sheet__panel" data-sheet-panel>
+          <span class="tape tape--tl sheet__tape sheet__tape--tl" aria-hidden="true"></span>
+          <span class="tape tape--tr sheet__tape sheet__tape--tr" aria-hidden="true"></span>
+          <header class="sheet__bar container">
+            <p class="sheet__crumb label stk stk--sm stk--label stk--paper" style="--r: -1.5deg">Work <span aria-hidden="true">/</span> <span class="num" data-sheet-index>01</span>/05</p>
+            <div class="sheet__actions">
+              <button class="btn btn--secondary sheet__step" type="button" data-sheet-prev><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sheet__step-text">Previous</span></button>
+              <button class="btn btn--secondary sheet__step" type="button" data-sheet-next><span class="sheet__step-text">Next</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+              <button class="btn btn--icon sheet__close" type="button" data-sheet-close aria-label="Close project"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
             </div>
-            <p class="project__summary" data-reveal="fade" data-reveal-delay="40">Affordable care plans, telehealth, non-emergency transport and caregiver booking for Cagayan barangays: a resident app, a staff console for LGU teams and an AI care assistant.</p>
-            <dl class="project__table" data-reveal="rise" data-reveal-delay="60">
-              <div><dt class="label">Field</dt><dd>Community healthcare</dd></div>
-              <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
-              <div><dt class="label">Platforms</dt><dd>Web, Android, iOS</dd></div>
-              <div><dt class="label">Built with</dt><dd>
-                <ul class="project__stack" aria-label="Built with">
-                  <li>React</li>
-                  <li>Capacitor</li>
-                  <li>Hono on Workers</li>
-                  <li>Neon Postgres</li>
-                  <li>Drizzle</li>
-                  <li>Gemini assistant</li>
-                </ul>
-              </dd></div>
-              <div><dt class="label">Recognition</dt><dd><p class="project__award">2nd place, Cagayan Innovation Hack 2026</p></dd></div>
-            </dl>
-            <p data-reveal="fade" data-reveal-delay="60" class="project__actions project__video"><button class="btn btn--secondary" type="button" data-video-open data-video-src="/assets/video/advancare-promo.mp4" data-video-poster="/assets/video/advancare-promo-poster.webp" data-video-title="AdvanCare">Watch the product video <span class="label project__dur" aria-hidden="true">0:30</span><span class="sr-only">, 30 seconds</span></button></p>
-          </div>
-          <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="AdvanCare screenshots">
-            <div class="plate project__plate" data-scan>
-              <div class="project__slides" data-gallery-track>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Staff console and resident app">
-                    <img src="/assets/images/projects/advancare-1-2400.webp" srcset="/assets/images/projects/advancare-1-1600.webp 1600w, /assets/images/projects/advancare-1-2400.webp 2400w, /assets/images/projects/advancare-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: staff console overview and resident app" width="3200" height="1800" loading="lazy" decoding="async" data-title="Staff console and resident app" data-desc="The LGU overview counts who is waiting for a caregiver, what is in progress, escalated and billed. Beside it, the resident app.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 1.1 <span class="project__fig-of">of 7</span></span> <strong>Staff console and resident app</strong> The LGU overview counts who is waiting for a caregiver, what is in progress, escalated and billed. Beside it, the resident app.</p>
+          </header>
+          <div class="sheet__scroll" data-sheet-scroll>
+          <article class="work__project project" id="advancare" aria-labelledby="advancare-title">
+            <div class="container project__grid">
+              <div class="project__spec">
+                <div class="project__head">
+                  <h2 class="project__title" id="advancare-title">AdvanCare</h2>
+                  <p class="label project__no" aria-hidden="true"><span class="num">01</span>/05</p>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Book a doctor from home">
-                    <img src="/assets/images/projects/advancare-2-2400.webp" srcset="/assets/images/projects/advancare-2-1600.webp 1600w, /assets/images/projects/advancare-2-2400.webp 2400w, /assets/images/projects/advancare-2-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: services, telehealth booking and doctor choice" width="3200" height="1800" loading="lazy" decoding="async" data-title="Book a doctor from home" data-desc="Residents pick a service, choose a day and time, and book any available telehealth doctor in Cagayan.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 1.2 <span class="project__fig-of">of 7</span></span> <strong>Book a doctor from home</strong> Residents pick a service, choose a day and time, and book any available telehealth doctor in Cagayan.</p>
+                <p class="project__summary">Affordable care plans, telehealth, non-emergency transport and caregiver booking for Cagayan barangays: a resident app, a staff console for LGU teams and an AI care assistant.</p>
+                <dl class="project__table">
+                  <div><dt class="label">Field</dt><dd>Community healthcare</dd></div>
+                  <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
+                  <div><dt class="label">Platforms</dt><dd>Web, Android, iOS</dd></div>
+                  <div><dt class="label">Built with</dt><dd>
+                    <ul class="project__stack" aria-label="Built with">
+                      <li>React</li>
+                      <li>Capacitor</li>
+                      <li>Hono on Workers</li>
+                      <li>Neon Postgres</li>
+                      <li>Drizzle</li>
+                      <li>Gemini assistant</li>
+                    </ul>
+                  </dd></div>
+                  <div><dt class="label">Recognition</dt><dd><p class="project__award stk stk--sm stk--pill stk--cobalt" style="--r: -1deg">2nd place, Cagayan Innovation Hack 2026</p></dd></div>
+                </dl>
+                <p class="project__actions project__video"><button class="btn btn--secondary" type="button" data-video-open data-video-src="/assets/video/advancare-promo.mp4" data-video-poster="/assets/video/advancare-promo-poster.webp" data-video-title="AdvanCare">Watch the product video <span class="label project__dur" aria-hidden="true">0:30</span><span class="sr-only">, 30 seconds</span></button></p>
+              </div>
+              <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="AdvanCare screenshots">
+                <div class="plate project__plate">
+                  <div class="project__slides" data-gallery-track>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Staff console and resident app">
+                        <img src="/assets/images/projects/advancare-1-2400.webp" srcset="/assets/images/projects/advancare-1-1600.webp 1600w, /assets/images/projects/advancare-1-2400.webp 2400w, /assets/images/projects/advancare-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: staff console overview and resident app" width="3200" height="1800" loading="lazy" decoding="async" data-title="Staff console and resident app" data-desc="The LGU overview counts who is waiting for a caregiver, what is in progress, escalated and billed. Beside it, the resident app.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 1.1 <span class="project__fig-of">of 7</span></span> <strong>Staff console and resident app</strong> The LGU overview counts who is waiting for a caregiver, what is in progress, escalated and billed. Beside it, the resident app.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Book a doctor from home">
+                        <img src="/assets/images/projects/advancare-2-2400.webp" srcset="/assets/images/projects/advancare-2-1600.webp 1600w, /assets/images/projects/advancare-2-2400.webp 2400w, /assets/images/projects/advancare-2-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: services, telehealth booking and doctor choice" width="3200" height="1800" loading="lazy" decoding="async" data-title="Book a doctor from home" data-desc="Residents pick a service, choose a day and time, and book any available telehealth doctor in Cagayan.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 1.2 <span class="project__fig-of">of 7</span></span> <strong>Book a doctor from home</strong> Residents pick a service, choose a day and time, and book any available telehealth doctor in Cagayan.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: RHU visits, triage and prescriptions">
+                        <img src="/assets/images/projects/advancare-3-2400.webp" srcset="/assets/images/projects/advancare-3-1600.webp 1600w, /assets/images/projects/advancare-3-2400.webp 2400w, /assets/images/projects/advancare-3-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: RHU services, triage and prescription refill" width="3200" height="1800" loading="lazy" decoding="async" data-title="RHU visits, triage and prescriptions" data-desc="Request a Rural Health Unit visit, describe symptoms for clinician triage, or refill a prescription.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 1.3 <span class="project__fig-of">of 7</span></span> <strong>RHU visits, triage and prescriptions</strong> Request a Rural Health Unit visit, describe symptoms for clinician triage, or refill a prescription.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Transport, medicines and help">
+                        <img src="/assets/images/projects/advancare-4-2400.webp" srcset="/assets/images/projects/advancare-4-1600.webp 1600w, /assets/images/projects/advancare-4-2400.webp 2400w, /assets/images/projects/advancare-4-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: transport, pharmacy and assistant" width="3200" height="1800" loading="lazy" decoding="async" data-title="Transport, medicines and help" data-desc="Book non-emergency transport to CVMC, order medicines at member prices and ask the care assistant.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 1.4 <span class="project__fig-of">of 7</span></span> <strong>Transport, medicines and help</strong> Book non-emergency transport to CVMC, order medicines at member prices and ask the care assistant.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Requests reach the staff queue">
+                        <img src="/assets/images/projects/advancare-5-2400.webp" srcset="/assets/images/projects/advancare-5-1600.webp 1600w, /assets/images/projects/advancare-5-2400.webp 2400w, /assets/images/projects/advancare-5-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: service request queue and triage form" width="3200" height="1800" loading="lazy" decoding="async" data-title="Requests reach the staff queue" data-desc="A resident’s triage request lands in the service request queue with who asked, when, and who is assigned.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 1.5 <span class="project__fig-of">of 7</span></span> <strong>Requests reach the staff queue</strong> A resident’s triage request lands in the service request queue with who asked, when, and who is assigned.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Shifts board">
+                        <img src="/assets/images/projects/advancare-6-2400.webp" srcset="/assets/images/projects/advancare-6-1600.webp 1600w, /assets/images/projects/advancare-6-2400.webp 2400w, /assets/images/projects/advancare-6-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: caregiver shifts board" width="3200" height="1800" loading="lazy" decoding="async" data-title="Shifts board" data-desc="Caregiver shifts for the day, from needing a caregiver to confirmed, in progress and completed, with clock-in times.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 1.6 <span class="project__fig-of">of 7</span></span> <strong>Shifts board</strong> Caregiver shifts for the day, from needing a caregiver to confirmed, in progress and completed, with clock-in times.</p>
+                    </div>
+                    <div class="project__slide project__slide--video">
+                      <button class="project__zoom" type="button" data-video-open data-video-src="/assets/video/advancare-promo.mp4" data-video-poster="/assets/video/advancare-promo-poster.webp" data-video-title="AdvanCare" aria-label="AdvanCare promo video, 30 seconds, with voiceover">
+                        <img src="/assets/video/advancare-promo-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 1.7 <span class="project__fig-of">of 7</span></span> <strong>AdvanCare promo video</strong> 0:30</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: RHU visits, triage and prescriptions">
-                    <img src="/assets/images/projects/advancare-3-2400.webp" srcset="/assets/images/projects/advancare-3-1600.webp 1600w, /assets/images/projects/advancare-3-2400.webp 2400w, /assets/images/projects/advancare-3-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: RHU services, triage and prescription refill" width="3200" height="1800" loading="lazy" decoding="async" data-title="RHU visits, triage and prescriptions" data-desc="Request a Rural Health Unit visit, describe symptoms for clinician triage, or refill a prescription.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 1.3 <span class="project__fig-of">of 7</span></span> <strong>RHU visits, triage and prescriptions</strong> Request a Rural Health Unit visit, describe symptoms for clinician triage, or refill a prescription.</p>
-                </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Transport, medicines and help">
-                    <img src="/assets/images/projects/advancare-4-2400.webp" srcset="/assets/images/projects/advancare-4-1600.webp 1600w, /assets/images/projects/advancare-4-2400.webp 2400w, /assets/images/projects/advancare-4-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: transport, pharmacy and assistant" width="3200" height="1800" loading="lazy" decoding="async" data-title="Transport, medicines and help" data-desc="Book non-emergency transport to CVMC, order medicines at member prices and ask the care assistant.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 1.4 <span class="project__fig-of">of 7</span></span> <strong>Transport, medicines and help</strong> Book non-emergency transport to CVMC, order medicines at member prices and ask the care assistant.</p>
-                </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Requests reach the staff queue">
-                    <img src="/assets/images/projects/advancare-5-2400.webp" srcset="/assets/images/projects/advancare-5-1600.webp 1600w, /assets/images/projects/advancare-5-2400.webp 2400w, /assets/images/projects/advancare-5-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: service request queue and triage form" width="3200" height="1800" loading="lazy" decoding="async" data-title="Requests reach the staff queue" data-desc="A resident’s triage request lands in the service request queue with who asked, when, and who is assigned.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 1.5 <span class="project__fig-of">of 7</span></span> <strong>Requests reach the staff queue</strong> A resident’s triage request lands in the service request queue with who asked, when, and who is assigned.</p>
-                </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Shifts board">
-                    <img src="/assets/images/projects/advancare-6-2400.webp" srcset="/assets/images/projects/advancare-6-1600.webp 1600w, /assets/images/projects/advancare-6-2400.webp 2400w, /assets/images/projects/advancare-6-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: caregiver shifts board" width="3200" height="1800" loading="lazy" decoding="async" data-title="Shifts board" data-desc="Caregiver shifts for the day, from needing a caregiver to confirmed, in progress and completed, with clock-in times.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 1.6 <span class="project__fig-of">of 7</span></span> <strong>Shifts board</strong> Caregiver shifts for the day, from needing a caregiver to confirmed, in progress and completed, with clock-in times.</p>
-                </div>
-                <div class="project__slide project__slide--video">
-                  <button class="project__zoom" type="button" data-video-open data-video-src="/assets/video/advancare-promo.mp4" data-video-poster="/assets/video/advancare-promo-poster.webp" data-video-title="AdvanCare" aria-label="AdvanCare promo video, 30 seconds, with voiceover">
-                    <img src="/assets/video/advancare-promo-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 1.7 <span class="project__fig-of">of 7</span></span> <strong>AdvanCare promo video</strong> 0:30</p>
+                <div class="project__nav">
+                  <div class="project__dots" data-gallery-dots></div>
+                  <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
+                  <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of AdvanCare"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of AdvanCare"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current AdvanCare slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
                 </div>
               </div>
             </div>
-            <div class="project__nav">
-              <div class="project__dots" data-gallery-dots></div>
-              <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
-              <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of AdvanCare"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of AdvanCare"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current AdvanCare slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="work__project project project--flip" id="medcore" aria-labelledby="medcore-title">
-        <div class="container project__grid">
-          <div class="project__spec">
-            <div class="project__head" data-reveal="rise">
-              <h3 class="project__title" id="medcore-title">MedCore</h3>
-              <p class="label project__no" aria-hidden="true"><span class="num">02</span>/05</p>
-            </div>
-            <p class="project__summary" data-reveal="fade" data-reveal-delay="40">Applies PhilHealth, HMO and senior/PWD deductions in order so cashiers and security see one final balance. A staff dashboard, a patient companion app and an AI concierge.</p>
-            <dl class="project__table" data-reveal="rise" data-reveal-delay="60">
-              <div><dt class="label">Field</dt><dd>Hospital billing</dd></div>
-              <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
-              <div><dt class="label">Platforms</dt><dd>Web, Android, iOS</dd></div>
-              <div><dt class="label">Built with</dt><dd>
-                <ul class="project__stack" aria-label="Built with">
-                  <li>Vercel dashboard</li>
-                  <li>Expo</li>
-                  <li>Hono on Workers</li>
-                  <li>Neon Postgres</li>
-                </ul>
-              </dd></div>
-              <div><dt class="label">Recognition</dt><dd>Pitch Perfect, DTI Youth Entrepreneurship Program</dd></div>
-            </dl>
-            <p data-reveal="fade" data-reveal-delay="60" class="project__actions project__video"><button class="btn btn--secondary" type="button" data-video-open data-video-src="/assets/video/medcore-promo.mp4" data-video-poster="/assets/video/medcore-promo-poster.webp" data-video-title="MedCore">Watch the product video <span class="label project__dur" aria-hidden="true">0:32</span><span class="sr-only">, 32 seconds</span></button></p>
-          </div>
-          <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="MedCore screenshots">
-            <div class="plate project__plate" data-scan>
-              <div class="project__slides" data-gallery-track>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: Hospital dashboard and patient app">
-                    <img src="/assets/images/projects/medcore-1-2400.webp" srcset="/assets/images/projects/medcore-1-1600.webp 1600w, /assets/images/projects/medcore-1-2400.webp 2400w, /assets/images/projects/medcore-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: hospital overview dashboard and patient app home" width="3200" height="1800" loading="lazy" decoding="async" data-title="Hospital dashboard and patient app" data-desc="Billing staff see discharge holds, pending HMO authorizations, bed census and receivables at a glance. The patient sees the balance left after coverage.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 2.1 <span class="project__fig-of">of 7</span></span> <strong>Hospital dashboard and patient app</strong> Billing staff see discharge holds, pending HMO authorizations, bed census and receivables at a glance. The patient sees the balance left after coverage.</p>
+          </article>
+          <article class="work__project project" id="medcore" aria-labelledby="medcore-title">
+            <div class="container project__grid">
+              <div class="project__spec">
+                <div class="project__head">
+                  <h2 class="project__title" id="medcore-title">MedCore</h2>
+                  <p class="label project__no" aria-hidden="true"><span class="num">02</span>/05</p>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: Discharge clearance">
-                    <img src="/assets/images/projects/medcore-2-2400.webp" srcset="/assets/images/projects/medcore-2-1600.webp 1600w, /assets/images/projects/medcore-2-2400.webp 2400w, /assets/images/projects/medcore-2-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: discharge clearance board" width="3200" height="1800" loading="lazy" decoding="async" data-title="Discharge clearance" data-desc="Every discharge moves through six stages, from the doctor’s order to the gate pass, with the current blocker and the time elapsed against the 45-minute target.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 2.2 <span class="project__fig-of">of 7</span></span> <strong>Discharge clearance</strong> Every discharge moves through six stages, from the doctor’s order to the gate pass, with the current blocker and the time elapsed against the 45-minute target.</p>
+                <p class="project__summary">Applies PhilHealth, HMO and senior/PWD deductions in order so cashiers and security see one final balance. A staff dashboard, a patient companion app and an AI concierge.</p>
+                <dl class="project__table">
+                  <div><dt class="label">Field</dt><dd>Hospital billing</dd></div>
+                  <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
+                  <div><dt class="label">Platforms</dt><dd>Web, Android, iOS</dd></div>
+                  <div><dt class="label">Built with</dt><dd>
+                    <ul class="project__stack" aria-label="Built with">
+                      <li>Vercel dashboard</li>
+                      <li>Expo</li>
+                      <li>Hono on Workers</li>
+                      <li>Neon Postgres</li>
+                    </ul>
+                  </dd></div>
+                  <div><dt class="label">Recognition</dt><dd>Pitch Perfect, DTI Youth Entrepreneurship Program</dd></div>
+                </dl>
+                <p class="project__actions project__video"><button class="btn btn--secondary" type="button" data-video-open data-video-src="/assets/video/medcore-promo.mp4" data-video-poster="/assets/video/medcore-promo-poster.webp" data-video-title="MedCore">Watch the product video <span class="label project__dur" aria-hidden="true">0:32</span><span class="sr-only">, 32 seconds</span></button></p>
+              </div>
+              <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="MedCore screenshots">
+                <div class="plate project__plate">
+                  <div class="project__slides" data-gallery-track>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: Hospital dashboard and patient app">
+                        <img src="/assets/images/projects/medcore-1-2400.webp" srcset="/assets/images/projects/medcore-1-1600.webp 1600w, /assets/images/projects/medcore-1-2400.webp 2400w, /assets/images/projects/medcore-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: hospital overview dashboard and patient app home" width="3200" height="1800" loading="lazy" decoding="async" data-title="Hospital dashboard and patient app" data-desc="Billing staff see discharge holds, pending HMO authorizations, bed census and receivables at a glance. The patient sees the balance left after coverage.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 2.1 <span class="project__fig-of">of 7</span></span> <strong>Hospital dashboard and patient app</strong> Billing staff see discharge holds, pending HMO authorizations, bed census and receivables at a glance. The patient sees the balance left after coverage.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: Discharge clearance">
+                        <img src="/assets/images/projects/medcore-2-2400.webp" srcset="/assets/images/projects/medcore-2-1600.webp 1600w, /assets/images/projects/medcore-2-2400.webp 2400w, /assets/images/projects/medcore-2-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: discharge clearance board" width="3200" height="1800" loading="lazy" decoding="async" data-title="Discharge clearance" data-desc="Every discharge moves through six stages, from the doctor’s order to the gate pass, with the current blocker and the time elapsed against the 45-minute target.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 2.2 <span class="project__fig-of">of 7</span></span> <strong>Discharge clearance</strong> Every discharge moves through six stages, from the doctor’s order to the gate pass, with the current blocker and the time elapsed against the 45-minute target.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: One bill, every deduction in order">
+                        <img src="/assets/images/projects/medcore-3-2400.webp" srcset="/assets/images/projects/medcore-3-1600.webp 1600w, /assets/images/projects/medcore-3-2400.webp 2400w, /assets/images/projects/medcore-3-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: encounter ledger and patient bill breakdown" width="3200" height="1800" loading="lazy" decoding="async" data-title="One bill, every deduction in order" data-desc="Staff see each charge and how VAT exemption, senior or PWD discount, PhilHealth and HMO are applied. The patient sees the same breakdown on their phone.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 2.3 <span class="project__fig-of">of 7</span></span> <strong>One bill, every deduction in order</strong> Staff see each charge and how VAT exemption, senior or PWD discount, PhilHealth and HMO are applied. The patient sees the same breakdown on their phone.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: A bill patients can understand">
+                        <img src="/assets/images/projects/medcore-4-2400.webp" srcset="/assets/images/projects/medcore-4-1600.webp 1600w, /assets/images/projects/medcore-4-2400.webp 2400w, /assets/images/projects/medcore-4-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: patient bill, Cora AI explanation and coverage" width="3200" height="1800" loading="lazy" decoding="async" data-title="A bill patients can understand" data-desc="Patients check their bill and coverage, and Cora AI explains the balance in Taglish, English, Tagalog or Ilokano.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 2.4 <span class="project__fig-of">of 7</span></span> <strong>A bill patients can understand</strong> Patients check their bill and coverage, and Cora AI explains the balance in Taglish, English, Tagalog or Ilokano.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: Claims checked before they are filed">
+                        <img src="/assets/images/projects/medcore-5-2400.webp" srcset="/assets/images/projects/medcore-5-1600.webp 1600w, /assets/images/projects/medcore-5-2400.webp 2400w, /assets/images/projects/medcore-5-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: claims scrubber and patient payment" width="3200" height="1800" loading="lazy" decoding="async" data-title="Claims checked before they are filed" data-desc="A pre-flight scrubber checks PhilHealth claims before submission. Patients can settle the balance in full or in part from the app.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 2.5 <span class="project__fig-of">of 7</span></span> <strong>Claims checked before they are filed</strong> A pre-flight scrubber checks PhilHealth claims before submission. Patients can settle the balance in full or in part from the app.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: Revenue cycle analytics">
+                        <img src="/assets/images/projects/medcore-6-2400.webp" srcset="/assets/images/projects/medcore-6-1600.webp 1600w, /assets/images/projects/medcore-6-2400.webp 2400w, /assets/images/projects/medcore-6-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: revenue cycle analytics dashboard" width="3200" height="1800" loading="lazy" decoding="async" data-title="Revenue cycle analytics" data-desc="Average discharge time, trapped capital and the main bottleneck, with an AI briefing on what to fix first.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 2.6 <span class="project__fig-of">of 7</span></span> <strong>Revenue cycle analytics</strong> Average discharge time, trapped capital and the main bottleneck, with an AI briefing on what to fix first.</p>
+                    </div>
+                    <div class="project__slide project__slide--video">
+                      <button class="project__zoom" type="button" data-video-open data-video-src="/assets/video/medcore-promo.mp4" data-video-poster="/assets/video/medcore-promo-poster.webp" data-video-title="MedCore" aria-label="MedCore promo video, 32 seconds, with voiceover">
+                        <img src="/assets/video/medcore-promo-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 2.7 <span class="project__fig-of">of 7</span></span> <strong>MedCore promo video</strong> 0:32</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: One bill, every deduction in order">
-                    <img src="/assets/images/projects/medcore-3-2400.webp" srcset="/assets/images/projects/medcore-3-1600.webp 1600w, /assets/images/projects/medcore-3-2400.webp 2400w, /assets/images/projects/medcore-3-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: encounter ledger and patient bill breakdown" width="3200" height="1800" loading="lazy" decoding="async" data-title="One bill, every deduction in order" data-desc="Staff see each charge and how VAT exemption, senior or PWD discount, PhilHealth and HMO are applied. The patient sees the same breakdown on their phone.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 2.3 <span class="project__fig-of">of 7</span></span> <strong>One bill, every deduction in order</strong> Staff see each charge and how VAT exemption, senior or PWD discount, PhilHealth and HMO are applied. The patient sees the same breakdown on their phone.</p>
-                </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: A bill patients can understand">
-                    <img src="/assets/images/projects/medcore-4-2400.webp" srcset="/assets/images/projects/medcore-4-1600.webp 1600w, /assets/images/projects/medcore-4-2400.webp 2400w, /assets/images/projects/medcore-4-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: patient bill, Cora AI explanation and coverage" width="3200" height="1800" loading="lazy" decoding="async" data-title="A bill patients can understand" data-desc="Patients check their bill and coverage, and Cora AI explains the balance in Taglish, English, Tagalog or Ilokano.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 2.4 <span class="project__fig-of">of 7</span></span> <strong>A bill patients can understand</strong> Patients check their bill and coverage, and Cora AI explains the balance in Taglish, English, Tagalog or Ilokano.</p>
-                </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: Claims checked before they are filed">
-                    <img src="/assets/images/projects/medcore-5-2400.webp" srcset="/assets/images/projects/medcore-5-1600.webp 1600w, /assets/images/projects/medcore-5-2400.webp 2400w, /assets/images/projects/medcore-5-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: claims scrubber and patient payment" width="3200" height="1800" loading="lazy" decoding="async" data-title="Claims checked before they are filed" data-desc="A pre-flight scrubber checks PhilHealth claims before submission. Patients can settle the balance in full or in part from the app.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 2.5 <span class="project__fig-of">of 7</span></span> <strong>Claims checked before they are filed</strong> A pre-flight scrubber checks PhilHealth claims before submission. Patients can settle the balance in full or in part from the app.</p>
-                </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: Revenue cycle analytics">
-                    <img src="/assets/images/projects/medcore-6-2400.webp" srcset="/assets/images/projects/medcore-6-1600.webp 1600w, /assets/images/projects/medcore-6-2400.webp 2400w, /assets/images/projects/medcore-6-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: revenue cycle analytics dashboard" width="3200" height="1800" loading="lazy" decoding="async" data-title="Revenue cycle analytics" data-desc="Average discharge time, trapped capital and the main bottleneck, with an AI briefing on what to fix first.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 2.6 <span class="project__fig-of">of 7</span></span> <strong>Revenue cycle analytics</strong> Average discharge time, trapped capital and the main bottleneck, with an AI briefing on what to fix first.</p>
-                </div>
-                <div class="project__slide project__slide--video">
-                  <button class="project__zoom" type="button" data-video-open data-video-src="/assets/video/medcore-promo.mp4" data-video-poster="/assets/video/medcore-promo-poster.webp" data-video-title="MedCore" aria-label="MedCore promo video, 32 seconds, with voiceover">
-                    <img src="/assets/video/medcore-promo-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 2.7 <span class="project__fig-of">of 7</span></span> <strong>MedCore promo video</strong> 0:32</p>
+                <div class="project__nav">
+                  <div class="project__dots" data-gallery-dots></div>
+                  <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
+                  <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of MedCore"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of MedCore"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current MedCore slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
                 </div>
               </div>
             </div>
-            <div class="project__nav">
-              <div class="project__dots" data-gallery-dots></div>
-              <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
-              <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of MedCore"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of MedCore"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current MedCore slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="work__project project" id="servio" aria-labelledby="servio-title">
-        <div class="container project__grid">
-          <div class="project__spec">
-            <div class="project__head" data-reveal="rise">
-              <h3 class="project__title" id="servio-title">SERVIO</h3>
-              <p class="label project__no" aria-hidden="true"><span class="num">03</span>/05</p>
-            </div>
-            <p class="project__summary" data-reveal="fade" data-reveal-delay="40">Services sold like catalog items: upfront prices, instant technician matching, live on-the-way tracking and in-app escrow. Launching in Tuguegarao City.</p>
-            <dl class="project__table" data-reveal="rise" data-reveal-delay="60">
-              <div><dt class="label">Field</dt><dd>Local services</dd></div>
-              <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
-              <div><dt class="label">Platforms</dt><dd>Web, Android, iOS</dd></div>
-              <div><dt class="label">Built with</dt><dd>
-                <ul class="project__stack" aria-label="Built with">
-                  <li>Ionic</li>
-                  <li>Angular</li>
-                  <li>Capacitor</li>
-                  <li>Hono on Workers</li>
-                  <li>Drizzle</li>
-                  <li>Postgres</li>
-                  <li>Durable Objects</li>
-                </ul>
-              </dd></div>
-            </dl>
-            <p data-reveal="fade" data-reveal-delay="60" class="project__actions project__video"><button class="btn btn--secondary" type="button" data-video-open data-video-src="/assets/video/servio-promo.mp4" data-video-poster="/assets/video/servio-promo-poster.webp" data-video-title="SERVIO">Watch the product video <span class="label project__dur" aria-hidden="true">0:39</span><span class="sr-only">, 39 seconds</span></button></p>
-          </div>
-          <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="SERVIO screenshots">
-            <div class="plate project__plate" data-scan>
-              <div class="project__slides" data-gallery-track>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="servio" aria-label="View larger: Home and live tracking">
-                    <img src="/assets/images/projects/servio-1-2400.webp" srcset="/assets/images/projects/servio-1-1600.webp 1600w, /assets/images/projects/servio-1-2400.webp 2400w, /assets/images/projects/servio-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: home, live tracking map and chat" width="3200" height="1800" loading="lazy" decoding="async" data-title="Home and live tracking" data-desc="Book a verified helper, then follow them on a real street map of Tuguegarao from accepted to arrived, and message them in the app.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 3.1 <span class="project__fig-of">of 5</span></span> <strong>Home and live tracking</strong> Book a verified helper, then follow them on a real street map of Tuguegarao from accepted to arrived, and message them in the app.</p>
+          </article>
+          <article class="work__project project" id="servio" aria-labelledby="servio-title">
+            <div class="container project__grid">
+              <div class="project__spec">
+                <div class="project__head">
+                  <h2 class="project__title" id="servio-title">SERVIO</h2>
+                  <p class="label project__no" aria-hidden="true"><span class="num">03</span>/05</p>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="servio" aria-label="View larger: Verified pros, upfront prices">
-                    <img src="/assets/images/projects/servio-2-2400.webp" srcset="/assets/images/projects/servio-2-1600.webp 1600w, /assets/images/projects/servio-2-2400.webp 2400w, /assets/images/projects/servio-2-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: helper profile, checkout and add-on approval" width="3200" height="1800" loading="lazy" decoding="async" data-title="Verified pros, upfront prices" data-desc="Profiles show NBI clearance and TESDA credentials. Checkout shows the fixed price held in escrow, and any extra part needs your approval with photo evidence.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 3.2 <span class="project__fig-of">of 5</span></span> <strong>Verified pros, upfront prices</strong> Profiles show NBI clearance and TESDA credentials. Checkout shows the fixed price held in escrow, and any extra part needs your approval with photo evidence.</p>
+                <p class="project__summary">Services sold like catalog items: upfront prices, instant technician matching, live on-the-way tracking and in-app escrow. Launching in Tuguegarao City.</p>
+                <dl class="project__table">
+                  <div><dt class="label">Field</dt><dd>Local services</dd></div>
+                  <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
+                  <div><dt class="label">Platforms</dt><dd>Web, Android, iOS</dd></div>
+                  <div><dt class="label">Built with</dt><dd>
+                    <ul class="project__stack" aria-label="Built with">
+                      <li>Ionic</li>
+                      <li>Angular</li>
+                      <li>Capacitor</li>
+                      <li>Hono on Workers</li>
+                      <li>Drizzle</li>
+                      <li>Postgres</li>
+                      <li>Durable Objects</li>
+                    </ul>
+                  </dd></div>
+                </dl>
+                <p class="project__actions project__video"><button class="btn btn--secondary" type="button" data-video-open data-video-src="/assets/video/servio-promo.mp4" data-video-poster="/assets/video/servio-promo-poster.webp" data-video-title="SERVIO">Watch the product video <span class="label project__dur" aria-hidden="true">0:39</span><span class="sr-only">, 39 seconds</span></button></p>
+              </div>
+              <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="SERVIO screenshots">
+                <div class="plate project__plate">
+                  <div class="project__slides" data-gallery-track>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="servio" aria-label="View larger: Home and live tracking">
+                        <img src="/assets/images/projects/servio-1-2400.webp" srcset="/assets/images/projects/servio-1-1600.webp 1600w, /assets/images/projects/servio-1-2400.webp 2400w, /assets/images/projects/servio-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: home, live tracking map and chat" width="3200" height="1800" loading="lazy" decoding="async" data-title="Home and live tracking" data-desc="Book a verified helper, then follow them on a real street map of Tuguegarao from accepted to arrived, and message them in the app.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 3.1 <span class="project__fig-of">of 5</span></span> <strong>Home and live tracking</strong> Book a verified helper, then follow them on a real street map of Tuguegarao from accepted to arrived, and message them in the app.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="servio" aria-label="View larger: Verified pros, upfront prices">
+                        <img src="/assets/images/projects/servio-2-2400.webp" srcset="/assets/images/projects/servio-2-1600.webp 1600w, /assets/images/projects/servio-2-2400.webp 2400w, /assets/images/projects/servio-2-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: helper profile, checkout and add-on approval" width="3200" height="1800" loading="lazy" decoding="async" data-title="Verified pros, upfront prices" data-desc="Profiles show NBI clearance and TESDA credentials. Checkout shows the fixed price held in escrow, and any extra part needs your approval with photo evidence.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 3.2 <span class="project__fig-of">of 5</span></span> <strong>Verified pros, upfront prices</strong> Profiles show NBI clearance and TESDA credentials. Checkout shows the fixed price held in escrow, and any extra part needs your approval with photo evidence.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="servio" aria-label="View larger: Paid only when the job is done">
+                        <img src="/assets/images/projects/servio-3-2400.webp" srcset="/assets/images/projects/servio-3-1600.webp 1600w, /assets/images/projects/servio-3-2400.webp 2400w, /assets/images/projects/servio-3-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: completion PIN and review" width="3200" height="1800" loading="lazy" decoding="async" data-title="Paid only when the job is done" data-desc="Escrow is released only when you share your completion PIN after inspecting the work. Then rate the helper and leave a tip.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 3.3 <span class="project__fig-of">of 5</span></span> <strong>Paid only when the job is done</strong> Escrow is released only when you share your completion PIN after inspecting the work. Then rate the helper and leave a tip.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="servio" aria-label="View larger: Neighbors helping neighbors">
+                        <img src="/assets/images/projects/servio-4-2400.webp" srcset="/assets/images/projects/servio-4-1600.webp 1600w, /assets/images/projects/servio-4-2400.webp 2400w, /assets/images/projects/servio-4-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: bulletin, directory and profile" width="3200" height="1800" loading="lazy" decoding="async" data-title="Neighbors helping neighbors" data-desc="Neighbors post requests to the bulletin, browse helpers by skill and offer their own services at clear rates.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 3.4 <span class="project__fig-of">of 5</span></span> <strong>Neighbors helping neighbors</strong> Neighbors post requests to the bulletin, browse helpers by skill and offer their own services at clear rates.</p>
+                    </div>
+                    <div class="project__slide project__slide--video">
+                      <button class="project__zoom" type="button" data-video-open data-video-src="/assets/video/servio-promo.mp4" data-video-poster="/assets/video/servio-promo-poster.webp" data-video-title="SERVIO" aria-label="SERVIO promo video, 39 seconds, with voiceover">
+                        <img src="/assets/video/servio-promo-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 3.5 <span class="project__fig-of">of 5</span></span> <strong>SERVIO promo video</strong> 0:39</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="servio" aria-label="View larger: Paid only when the job is done">
-                    <img src="/assets/images/projects/servio-3-2400.webp" srcset="/assets/images/projects/servio-3-1600.webp 1600w, /assets/images/projects/servio-3-2400.webp 2400w, /assets/images/projects/servio-3-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: completion PIN and review" width="3200" height="1800" loading="lazy" decoding="async" data-title="Paid only when the job is done" data-desc="Escrow is released only when you share your completion PIN after inspecting the work. Then rate the helper and leave a tip.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 3.3 <span class="project__fig-of">of 5</span></span> <strong>Paid only when the job is done</strong> Escrow is released only when you share your completion PIN after inspecting the work. Then rate the helper and leave a tip.</p>
-                </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="servio" aria-label="View larger: Neighbors helping neighbors">
-                    <img src="/assets/images/projects/servio-4-2400.webp" srcset="/assets/images/projects/servio-4-1600.webp 1600w, /assets/images/projects/servio-4-2400.webp 2400w, /assets/images/projects/servio-4-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: bulletin, directory and profile" width="3200" height="1800" loading="lazy" decoding="async" data-title="Neighbors helping neighbors" data-desc="Neighbors post requests to the bulletin, browse helpers by skill and offer their own services at clear rates.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 3.4 <span class="project__fig-of">of 5</span></span> <strong>Neighbors helping neighbors</strong> Neighbors post requests to the bulletin, browse helpers by skill and offer their own services at clear rates.</p>
-                </div>
-                <div class="project__slide project__slide--video">
-                  <button class="project__zoom" type="button" data-video-open data-video-src="/assets/video/servio-promo.mp4" data-video-poster="/assets/video/servio-promo-poster.webp" data-video-title="SERVIO" aria-label="SERVIO promo video, 39 seconds, with voiceover">
-                    <img src="/assets/video/servio-promo-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 3.5 <span class="project__fig-of">of 5</span></span> <strong>SERVIO promo video</strong> 0:39</p>
+                <div class="project__nav">
+                  <div class="project__dots" data-gallery-dots></div>
+                  <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
+                  <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of SERVIO"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of SERVIO"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current SERVIO slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
                 </div>
               </div>
             </div>
-            <div class="project__nav">
-              <div class="project__dots" data-gallery-dots></div>
-              <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
-              <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of SERVIO"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of SERVIO"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current SERVIO slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="work__project project project--flip" id="medrec" aria-labelledby="medrec-title">
-        <div class="container project__grid">
-          <div class="project__spec">
-            <div class="project__head" data-reveal="rise">
-              <h3 class="project__title" id="medrec-title">MedRec</h3>
-              <p class="label project__no" aria-hidden="true"><span class="num">04</span>/05</p>
-            </div>
-            <p class="project__summary" data-reveal="fade" data-reveal-delay="40">Upload records, get plain-language AI readings, share them by QR and keep a Medical ID, rebuilt for v2 on a serverless stack.</p>
-            <dl class="project__table" data-reveal="rise" data-reveal-delay="60">
-              <div><dt class="label">Field</dt><dd>Personal health records</dd></div>
-              <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
-              <div><dt class="label">Platforms</dt><dd>Web, Android, iOS</dd></div>
-              <div><dt class="label">Built with</dt><dd>
-                <ul class="project__stack" aria-label="Built with">
-                  <li>Expo</li>
-                  <li>Cloudflare Workers</li>
-                  <li>Neon Postgres</li>
-                  <li>R2 storage</li>
-                  <li>Gemini</li>
-                </ul>
-              </dd></div>
-            </dl>
-            <p data-reveal="fade" data-reveal-delay="60" class="project__actions project__video"><button class="btn btn--secondary" type="button" data-video-open data-video-src="/assets/video/medrec-promo.mp4" data-video-poster="/assets/video/medrec-promo-poster.webp" data-video-title="MedRec">Watch the product video <span class="label project__dur" aria-hidden="true">0:30</span><span class="sr-only">, 30 seconds</span></button></p>
-          </div>
-          <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="MedRec screenshots">
-            <div class="plate project__plate" data-scan>
-              <div class="project__slides" data-gallery-track>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="medrec" aria-label="View larger: Medical ID, records and a share pass">
-                    <img src="/assets/images/projects/medrec-1-1600.webp" srcset="/assets/images/projects/medrec-1-800.webp 800w, /assets/images/projects/medrec-1-1600.webp 1600w, /assets/images/projects/medrec-1.webp 2000w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedRec: Medical ID, records list and a QR share pass" width="2000" height="1125" loading="lazy" decoding="async" data-title="Medical ID, records and a share pass" data-desc="The Medical ID keeps blood type, allergies, conditions and an emergency contact. Records list newest first, and a timed QR pass shares only the records you pick.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 4.1 <span class="project__fig-of">of 4</span></span> <strong>Medical ID, records and a share pass</strong> The Medical ID keeps blood type, allergies, conditions and an emergency contact. Records list newest first, and a timed QR pass shares only the records you pick.</p>
+          </article>
+          <article class="work__project project" id="medrec" aria-labelledby="medrec-title">
+            <div class="container project__grid">
+              <div class="project__spec">
+                <div class="project__head">
+                  <h2 class="project__title" id="medrec-title">MedRec</h2>
+                  <p class="label project__no" aria-hidden="true"><span class="num">04</span>/05</p>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="medrec" aria-label="View larger: Ask Remy and a health summary">
-                    <img src="/assets/images/projects/medrec-2-1600.webp" srcset="/assets/images/projects/medrec-2-800.webp 800w, /assets/images/projects/medrec-2-1600.webp 1600w, /assets/images/projects/medrec-2.webp 2000w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedRec: Ask Remy finding a blood test, and a plain-language health summary" width="2000" height="1125" loading="lazy" decoding="async" data-title="Ask Remy and a health summary" data-desc="Ask Remy finds records in plain language, here the latest blood test. The health summary turns conditions, medications and recent results into one short page.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 4.2 <span class="project__fig-of">of 4</span></span> <strong>Ask Remy and a health summary</strong> Ask Remy finds records in plain language, here the latest blood test. The health summary turns conditions, medications and recent results into one short page.</p>
+                <p class="project__summary">Upload records, get plain-language AI readings, share them by QR and keep a Medical ID, rebuilt for v2 on a serverless stack.</p>
+                <dl class="project__table">
+                  <div><dt class="label">Field</dt><dd>Personal health records</dd></div>
+                  <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
+                  <div><dt class="label">Platforms</dt><dd>Web, Android, iOS</dd></div>
+                  <div><dt class="label">Built with</dt><dd>
+                    <ul class="project__stack" aria-label="Built with">
+                      <li>Expo</li>
+                      <li>Cloudflare Workers</li>
+                      <li>Neon Postgres</li>
+                      <li>R2 storage</li>
+                      <li>Gemini</li>
+                    </ul>
+                  </dd></div>
+                </dl>
+                <p class="project__actions project__video"><button class="btn btn--secondary" type="button" data-video-open data-video-src="/assets/video/medrec-promo.mp4" data-video-poster="/assets/video/medrec-promo-poster.webp" data-video-title="MedRec">Watch the product video <span class="label project__dur" aria-hidden="true">0:30</span><span class="sr-only">, 30 seconds</span></button></p>
+              </div>
+              <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="MedRec screenshots">
+                <div class="plate project__plate">
+                  <div class="project__slides" data-gallery-track>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="medrec" aria-label="View larger: Medical ID, records and a share pass">
+                        <img src="/assets/images/projects/medrec-1-1600.webp" srcset="/assets/images/projects/medrec-1-800.webp 800w, /assets/images/projects/medrec-1-1600.webp 1600w, /assets/images/projects/medrec-1.webp 2000w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedRec: Medical ID, records list and a QR share pass" width="2000" height="1125" loading="lazy" decoding="async" data-title="Medical ID, records and a share pass" data-desc="The Medical ID keeps blood type, allergies, conditions and an emergency contact. Records list newest first, and a timed QR pass shares only the records you pick.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 4.1 <span class="project__fig-of">of 4</span></span> <strong>Medical ID, records and a share pass</strong> The Medical ID keeps blood type, allergies, conditions and an emergency contact. Records list newest first, and a timed QR pass shares only the records you pick.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="medrec" aria-label="View larger: Ask Remy and a health summary">
+                        <img src="/assets/images/projects/medrec-2-1600.webp" srcset="/assets/images/projects/medrec-2-800.webp 800w, /assets/images/projects/medrec-2-1600.webp 1600w, /assets/images/projects/medrec-2.webp 2000w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedRec: Ask Remy finding a blood test, and a plain-language health summary" width="2000" height="1125" loading="lazy" decoding="async" data-title="Ask Remy and a health summary" data-desc="Ask Remy finds records in plain language, here the latest blood test. The health summary turns conditions, medications and recent results into one short page.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 4.2 <span class="project__fig-of">of 4</span></span> <strong>Ask Remy and a health summary</strong> Ask Remy finds records in plain language, here the latest blood test. The health summary turns conditions, medications and recent results into one short page.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="medrec" aria-label="View larger: Sharing and profile">
+                        <img src="/assets/images/projects/medrec-3-1600.webp" srcset="/assets/images/projects/medrec-3-800.webp 800w, /assets/images/projects/medrec-3-1600.webp 1600w, /assets/images/projects/medrec-3.webp 2000w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedRec: Sharing with a doctor, and profile settings" width="2000" height="1125" loading="lazy" decoding="async" data-title="Sharing and profile" data-desc="Pick records, set a time limit and send a link; active and past shares stay listed. The profile holds health details, privacy settings and record exports.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 4.3 <span class="project__fig-of">of 4</span></span> <strong>Sharing and profile</strong> Pick records, set a time limit and send a link; active and past shares stay listed. The profile holds health details, privacy settings and record exports.</p>
+                    </div>
+                    <div class="project__slide project__slide--video">
+                      <button class="project__zoom" type="button" data-video-open data-video-src="/assets/video/medrec-promo.mp4" data-video-poster="/assets/video/medrec-promo-poster.webp" data-video-title="MedRec" aria-label="MedRec promo video, 30 seconds">
+                        <img src="/assets/video/medrec-promo-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 4.4 <span class="project__fig-of">of 4</span></span> <strong>MedRec promo video</strong> 0:30</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="medrec" aria-label="View larger: Sharing and profile">
-                    <img src="/assets/images/projects/medrec-3-1600.webp" srcset="/assets/images/projects/medrec-3-800.webp 800w, /assets/images/projects/medrec-3-1600.webp 1600w, /assets/images/projects/medrec-3.webp 2000w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedRec: Sharing with a doctor, and profile settings" width="2000" height="1125" loading="lazy" decoding="async" data-title="Sharing and profile" data-desc="Pick records, set a time limit and send a link; active and past shares stay listed. The profile holds health details, privacy settings and record exports.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 4.3 <span class="project__fig-of">of 4</span></span> <strong>Sharing and profile</strong> Pick records, set a time limit and send a link; active and past shares stay listed. The profile holds health details, privacy settings and record exports.</p>
-                </div>
-                <div class="project__slide project__slide--video">
-                  <button class="project__zoom" type="button" data-video-open data-video-src="/assets/video/medrec-promo.mp4" data-video-poster="/assets/video/medrec-promo-poster.webp" data-video-title="MedRec" aria-label="MedRec promo video, 30 seconds">
-                    <img src="/assets/video/medrec-promo-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 4.4 <span class="project__fig-of">of 4</span></span> <strong>MedRec promo video</strong> 0:30</p>
+                <div class="project__nav">
+                  <div class="project__dots" data-gallery-dots></div>
+                  <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
+                  <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of MedRec"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of MedRec"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current MedRec slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
                 </div>
               </div>
             </div>
-            <div class="project__nav">
-              <div class="project__dots" data-gallery-dots></div>
-              <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
-              <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of MedRec"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of MedRec"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current MedRec slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="work__project project" id="mulat" aria-labelledby="mulat-title">
-        <div class="container project__grid">
-          <div class="project__spec">
-            <div class="project__head" data-reveal="rise">
-              <h3 class="project__title" id="mulat-title">Mulat Media</h3>
-              <p class="label project__no" aria-hidden="true"><span class="num">05</span>/05</p>
-            </div>
-            <p class="project__summary" data-reveal="fade" data-reveal-delay="40">A multi-page publication platform with article submission workflows, category hierarchies and role-based editorial access, backed by Supabase with row-level security.</p>
-            <dl class="project__table" data-reveal="rise" data-reveal-delay="60">
-              <div><dt class="label">Field</dt><dd>Student publishing</dd></div>
-              <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
-              <div><dt class="label">Platforms</dt><dd>Web</dd></div>
-              <div><dt class="label">Built with</dt><dd>
-                <ul class="project__stack" aria-label="Built with">
-                  <li>HTML / CSS / JS</li>
-                  <li>Supabase Postgres</li>
-                  <li>Auth + RLS</li>
-                  <li>Storage</li>
-                </ul>
-              </dd></div>
-            </dl>
-            <p data-reveal="fade" data-reveal-delay="60" class="project__actions project__link"><a class="btn btn--secondary" href="https://mulat-media.vercel.app/" target="_blank" rel="noopener noreferrer">Open live site <span class="label project__dur">mulat-media.vercel.app</span><span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-          </div>
-          <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="Mulat Media screenshots">
-            <div class="plate project__plate" data-scan>
-              <div class="project__slides" data-gallery-track>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="mulat" aria-label="View larger: Front page on every screen">
-                    <img src="/assets/images/projects/mulat-1-2400.webp" srcset="/assets/images/projects/mulat-1-1600.webp 1600w, /assets/images/projects/mulat-1-2400.webp 2400w, /assets/images/projects/mulat-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="Mulat Media: front page on laptop, tablet and phone" width="3200" height="1800" loading="lazy" decoding="async" data-title="Front page on every screen" data-desc="The student newsroom front page on laptop, tablet and phone: masthead, featured story and newsroom photo, laid out for each screen.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 5.1 <span class="project__fig-of">of 3</span></span> <strong>Front page on every screen</strong> The student newsroom front page on laptop, tablet and phone: masthead, featured story and newsroom photo, laid out for each screen.</p>
+          </article>
+          <article class="work__project project" id="mulat" aria-labelledby="mulat-title">
+            <div class="container project__grid">
+              <div class="project__spec">
+                <div class="project__head">
+                  <h2 class="project__title" id="mulat-title">Mulat Media</h2>
+                  <p class="label project__no" aria-hidden="true"><span class="num">05</span>/05</p>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="mulat" aria-label="View larger: The people behind each issue">
-                    <img src="/assets/images/projects/mulat-2-2400.webp" srcset="/assets/images/projects/mulat-2-1600.webp 1600w, /assets/images/projects/mulat-2-2400.webp 2400w, /assets/images/projects/mulat-2-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="Mulat Media: members directory on laptop and About page on phone" width="3200" height="1800" loading="lazy" decoding="async" data-title="The people behind each issue" data-desc="The members directory introduces every writer, editor and photographer. On phones, the About page tells how the newsroom started.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 5.2 <span class="project__fig-of">of 3</span></span> <strong>The people behind each issue</strong> The members directory introduces every writer, editor and photographer. On phones, the About page tells how the newsroom started.</p>
+                <p class="project__summary">A multi-page publication platform with article submission workflows, category hierarchies and role-based editorial access, backed by Supabase with row-level security.</p>
+                <dl class="project__table">
+                  <div><dt class="label">Field</dt><dd>Student publishing</dd></div>
+                  <div><dt class="label">Year</dt><dd class="num">2026</dd></div>
+                  <div><dt class="label">Platforms</dt><dd>Web</dd></div>
+                  <div><dt class="label">Built with</dt><dd>
+                    <ul class="project__stack" aria-label="Built with">
+                      <li>HTML / CSS / JS</li>
+                      <li>Supabase Postgres</li>
+                      <li>Auth + RLS</li>
+                      <li>Storage</li>
+                    </ul>
+                  </dd></div>
+                </dl>
+                <p class="project__actions project__link"><a class="btn btn--secondary" href="https://mulat-media.vercel.app/" target="_blank" rel="noopener noreferrer">Open live site <span class="label project__dur">mulat-media.vercel.app</span><span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+              </div>
+              <div class="project__gallery" data-gallery role="group" aria-roledescription="carousel" aria-label="Mulat Media screenshots">
+                <div class="plate project__plate">
+                  <div class="project__slides" data-gallery-track>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="mulat" aria-label="View larger: Front page on every screen">
+                        <img src="/assets/images/projects/mulat-1-2400.webp" srcset="/assets/images/projects/mulat-1-1600.webp 1600w, /assets/images/projects/mulat-1-2400.webp 2400w, /assets/images/projects/mulat-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="Mulat Media: front page on laptop, tablet and phone" width="3200" height="1800" loading="lazy" decoding="async" data-title="Front page on every screen" data-desc="The student newsroom front page on laptop, tablet and phone: masthead, featured story and newsroom photo, laid out for each screen.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 5.1 <span class="project__fig-of">of 3</span></span> <strong>Front page on every screen</strong> The student newsroom front page on laptop, tablet and phone: masthead, featured story and newsroom photo, laid out for each screen.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="mulat" aria-label="View larger: The people behind each issue">
+                        <img src="/assets/images/projects/mulat-2-2400.webp" srcset="/assets/images/projects/mulat-2-1600.webp 1600w, /assets/images/projects/mulat-2-2400.webp 2400w, /assets/images/projects/mulat-2-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="Mulat Media: members directory on laptop and About page on phone" width="3200" height="1800" loading="lazy" decoding="async" data-title="The people behind each issue" data-desc="The members directory introduces every writer, editor and photographer. On phones, the About page tells how the newsroom started.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 5.2 <span class="project__fig-of">of 3</span></span> <strong>The people behind each issue</strong> The members directory introduces every writer, editor and photographer. On phones, the About page tells how the newsroom started.</p>
+                    </div>
+                    <div class="project__slide">
+                      <button class="project__zoom" type="button" data-lightbox="mulat" aria-label="View larger: Every story, by category">
+                        <img src="/assets/images/projects/mulat-3-2400.webp" srcset="/assets/images/projects/mulat-3-1600.webp 1600w, /assets/images/projects/mulat-3-2400.webp 2400w, /assets/images/projects/mulat-3-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="Mulat Media: article sections on laptop and phone" width="3200" height="1800" loading="lazy" decoding="async" data-title="Every story, by category" data-desc="Articles are grouped into six sections, from opinion and news to sports and campus press, with a newsroom login for publishing.">
+                      </button>
+                      <p class="project__caption"><span class="label project__fig">Fig. 5.3 <span class="project__fig-of">of 3</span></span> <strong>Every story, by category</strong> Articles are grouped into six sections, from opinion and news to sports and campus press, with a newsroom login for publishing.</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="project__slide">
-                  <button class="project__zoom" type="button" data-lightbox="mulat" aria-label="View larger: Every story, by category">
-                    <img src="/assets/images/projects/mulat-3-2400.webp" srcset="/assets/images/projects/mulat-3-1600.webp 1600w, /assets/images/projects/mulat-3-2400.webp 2400w, /assets/images/projects/mulat-3-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="Mulat Media: article sections on laptop and phone" width="3200" height="1800" loading="lazy" decoding="async" data-title="Every story, by category" data-desc="Articles are grouped into six sections, from opinion and news to sports and campus press, with a newsroom login for publishing.">
-                  </button>
-                  <p class="project__caption"><span class="label project__fig">Fig. 5.3 <span class="project__fig-of">of 3</span></span> <strong>Every story, by category</strong> Articles are grouped into six sections, from opinion and news to sports and campus press, with a newsroom login for publishing.</p>
+                <div class="project__nav">
+                  <div class="project__dots" data-gallery-dots></div>
+                  <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
+                  <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of Mulat Media"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of Mulat Media"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                  <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current Mulat Media slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
                 </div>
               </div>
             </div>
-            <div class="project__nav">
-              <div class="project__dots" data-gallery-dots></div>
-              <span class="label num project__count" data-gallery-count aria-hidden="true"><span data-gallery-current>1</span> / <span data-gallery-total>1</span></span>
-              <button class="btn btn--icon" type="button" data-gallery-prev aria-label="Previous screenshot of Mulat Media"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-next aria-label="Next screenshot of Mulat Media"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-              <button class="btn btn--icon" type="button" data-gallery-zoom aria-label="View the current Mulat Media slide larger"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-            </div>
+          </article>
           </div>
         </div>
-      </article>
-      </div>
-
-      <div class="container work__end">
-        <a class="btn btn--ghost work__more" href="https://github.com/Mclein31?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub <span class="label work__more-url">github.com/Mclein31</span><span class="btn__arrow btn__arrow--ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-      </div>
+      </dialog>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title" data-about>
