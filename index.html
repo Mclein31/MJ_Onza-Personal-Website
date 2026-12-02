@@ -976,41 +976,68 @@
 
     <section class="about" id="about" aria-labelledby="about-title" data-about>
       <div class="container about__inner">
-        <span class="rule about__top-rule" aria-hidden="true" data-reveal="draw"></span>
+        <span class="rule about__top-rule" aria-hidden="true" data-reveal="clip"></span>
         <header class="section-head about__head">
-          <p class="label" data-reveal="fade">02 / About</p>
-          <h2 class="section-head__title about__title" id="about-title" data-about-title>Student first, builder always, now learning <span class="about__highlight">how data flows.</span></h2>
+          <p class="section-head__eyebrow stk stk--sm stk--label tx-fade" style="--r: -2.5deg" data-reveal="fade">About</p>
+          <h2 class="section-head__title about__title" id="about-title" data-about-title><span class="about__cut about__cut--navy" data-about-cut style="--r: -2.5deg"><span class="about__cut-body"><span class="about__cut-txt tx-fade tx-chip" style="--tx-x: .3em; --tx-y: -.4em">Student</span></span></span> first, <span class="about__cut about__cut--paper" data-about-cut style="--r: 2.1deg"><span class="about__cut-body"><span class="about__cut-txt tx-scratch tx-fade" style="--tx-x: -1.1em; --tx-y: .6em">builder</span></span></span> always, now learning <span class="about__cut about__cut--hero" data-about-cut="hero" data-about-highlight style="--r: -1.5deg"><span class="about__cut-body tx-peel tx-peel--tr" style="--tx-peel: .34"><span class="about__cut-txt tx-worn" style="--tx-x: .8em; --tx-y: -.2em">how data flows.</span></span></span></h2>
         </header>
 
-        <div class="about__overview">
-          <div class="about__body" data-reveal-stagger="rise">
-            <p>I’m McLein Jei Onza, a CS student at Cagayan State University, headed for data engineering.</p>
-            <p>I write Python, model tables in PostgreSQL and ship apps people use. Have an opening? <a class="about__link" href="#contact">Let’s talk</a>.</p>
+        <div class="about__overview about__desk">
+          <div class="about__mat" data-about-mat aria-hidden="true">
+            <span class="tape tape--cobalt about__tape about__tape--mat" aria-hidden="true"></span>
           </div>
-          <dl class="about__facts" aria-label="Profile" data-reveal-stagger="rise">
-            <div class="about__fact"><dt class="label">Program</dt><dd>BS Computer Science, 2024 to 2028</dd></div>
-            <div class="about__fact"><dt class="label">Shipped</dt><dd><span class="num" data-countup="7" data-tick>7</span>+ projects</dd></div>
-            <div class="about__fact"><dt class="label">Off the clock</dt><dd>Tennis and a long manhwa list</dd></div>
-          </dl>
+          <span class="about__deco-slot" data-deco-slot="about" aria-hidden="true"></span>
+
+          <div class="about__scrap-wrap about__scrap-wrap--bio">
+            <span class="tape tape--tl about__tape about__tape--bio-l" aria-hidden="true"></span>
+            <span class="tape tape--cobalt tape--tr about__tape about__tape--bio-r" aria-hidden="true"></span>
+            <div class="about__body about__notebook" data-about-scrap="bio" style="--r: -1.1deg">
+              <p>I’m McLein Jei Onza, a CS student at Cagayan State University, headed for data engineering.</p>
+              <p>I write Python, model tables in PostgreSQL and ship apps people use. Have an opening? <span class="about__link-cta"><a class="about__link" href="#contact">Let’s talk</a>.<span class="about__arrow" data-about-arrow style="--r: -5deg" aria-hidden="true"><svg viewBox="0 0 64 30" width="64" height="30" focusable="false"><path class="about__arrow-cut" d="M58 21 C 42 26, 25 22, 10 12 M19 6 L 8 11.5 L 16 21" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="about__arrow-ink" d="M58 21 C 42 26, 25 22, 10 12 M19 6 L 8 11.5 L 16 21" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></p>
+            </div>
+          </div>
+
+          <div class="about__scrap-wrap about__scrap-wrap--facts">
+            <span class="tape tape--top about__tape about__tape--facts-t" aria-hidden="true"></span>
+            <span class="tape tape--br about__tape about__tape--facts-b" aria-hidden="true"></span>
+            <dl class="about__facts scrap scrap--grid" data-about-scrap="facts" aria-label="Profile" style="--r: 1.5deg">
+              <div class="about__fact" data-about-fact style="--fr: -0.9deg"><dt class="about__dymo about__dymo--navy">Program</dt><dd>BS Computer Science, <span class="about__mono-val">2024 to 2028</span></dd></div>
+              <div class="about__fact" data-about-fact style="--fr: 0.8deg"><dt class="about__dymo about__dymo--cobalt">Shipped</dt><dd><span class="about__mono-val"><span class="num about__shipped-num" data-countup="7" data-tick>7</span>+</span> projects</dd></div>
+              <div class="about__fact" data-about-fact style="--fr: -0.6deg"><dt class="about__dymo about__dymo--navy">Off the clock</dt><dd>Tennis and a long manhwa list</dd></div>
+            </dl>
+          </div>
         </div>
 
-        <span class="rule about__rule" aria-hidden="true" data-reveal="draw"></span>
+        <span class="about__rule" aria-hidden="true" data-reveal="clip"></span>
 
         <div class="about__does" data-accordion>
-          <div class="about__does-head" data-reveal="rise">
-            <h3 class="about__does-heading">What I do.</h3>
-            <p class="label about__does-count">03 DISCIPLINES</p>
+          <div class="about__does-head" data-reveal="up">
+            <h3 class="about__does-heading stk stk--navy stk--label" style="--r: -2deg"><span class="tx-fade tx-scratch">What I do.</span></h3>
+            <div class="about__stamp tx-fade tx-chip" data-about-stamp style="--r: -10deg; --tx-x: .5em; --tx-y: -.4em" aria-hidden="true">
+              <span class="about__stamp-top">EST. 2024</span>
+              <span class="about__stamp-rule"></span>
+              <span class="about__stamp-sub">BSCS · CSU</span>
+            </div>
+            <aside class="about__sticky" data-about-sticky style="--r: 2.3deg" aria-label="Note">
+              <span class="tape about__sticky-tape" aria-hidden="true"></span>
+              <p class="about__sticky-text">Python, PostgreSQL &amp; shipped apps — open any card.</p>
+              <svg class="about__sticky-arrow" viewBox="0 0 84 36" width="84" height="36" aria-hidden="true" focusable="false">
+                <path d="M6 12 C 26 28, 52 28, 76 16 M66 10 L 78 15.5 L 69 25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </aside>
           </div>
-          <div class="about__does-list" data-reveal-stagger="fade">
-            <details class="about__does-item" name="does" open>
-              <summary class="about__does-summary">
-                <span class="label num about__does-idx" aria-hidden="true">01</span>
-                <h4 class="about__does-title">Build</h4>
-                <span class="about__does-sub">Full-stack · Mobile · APIs · Deploys</span>
-                <span class="about__does-icon" aria-hidden="true"></span>
+          <div class="about__does-list">
+            <details class="about__card about__card--ruled" data-about-card style="--r: -1.2deg; --stagger-x: 0px;" name="does" open>
+              <summary class="about__card-summary">
+                <span class="about__folder-tab about__folder-tab--1" aria-hidden="true">01 · BUILD</span>
+                <span class="tape about__card-tape about__card-tape--1" aria-hidden="true"></span>
+                <span class="about__card-num about__card-num--cobalt" style="--nr: -7deg" aria-hidden="true"><span class="tx-fade">01</span></span>
+                <h4 class="about__card-title">Build</h4>
+                <span class="about__card-sub">Full-stack · Mobile · APIs · Deploys</span>
+                <span class="about__card-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M5 9.5 L12 16 L19 9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </summary>
-              <div class="about__does-panel">
-                <ul class="about__does-points">
+              <div class="about__card-panel">
+                <ul class="about__card-checklist">
                   <li>Full-stack web apps</li>
                   <li>Mobile apps with Expo and Capacitor</li>
                   <li>APIs with Hono on Workers</li>
@@ -1018,15 +1045,17 @@
                 </ul>
               </div>
             </details>
-            <details class="about__does-item" name="does">
-              <summary class="about__does-summary">
-                <span class="label num about__does-idx" aria-hidden="true">02</span>
-                <h4 class="about__does-title">Model</h4>
-                <span class="about__does-sub">Schemas · SQL · PostgreSQL</span>
-                <span class="about__does-icon" aria-hidden="true"></span>
+            <details class="about__card about__card--grid" data-about-card style="--r: 1.1deg; --stagger-x: 16px;" name="does">
+              <summary class="about__card-summary">
+                <span class="about__folder-tab about__folder-tab--2" aria-hidden="true">02 · MODEL</span>
+                <span class="tape tape--cobalt about__card-tape about__card-tape--2" aria-hidden="true"></span>
+                <span class="about__card-num about__card-num--navy" style="--nr: 6deg" aria-hidden="true"><span class="tx-scratch">02</span></span>
+                <h4 class="about__card-title">Model</h4>
+                <span class="about__card-sub">Schemas · SQL · PostgreSQL</span>
+                <span class="about__card-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M5 9.5 L12 16 L19 9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </summary>
-              <div class="about__does-panel">
-                <ul class="about__does-points">
+              <div class="about__card-panel">
+                <ul class="about__card-checklist">
                   <li>Schema design and normalization</li>
                   <li>PostgreSQL, Neon and SQLite</li>
                   <li>SQL queries and migrations with Drizzle</li>
@@ -1034,15 +1063,17 @@
                 </ul>
               </div>
             </details>
-            <details class="about__does-item" name="does">
-              <summary class="about__does-summary">
-                <span class="label num about__does-idx" aria-hidden="true">03</span>
-                <h4 class="about__does-title">Automate</h4>
-                <span class="about__does-sub">Python · OCR · AI workflows</span>
-                <span class="about__does-icon" aria-hidden="true"></span>
+            <details class="about__card about__card--manila" data-about-card style="--r: -0.8deg; --stagger-x: 8px;" name="does">
+              <summary class="about__card-summary">
+                <span class="about__folder-tab about__folder-tab--3" aria-hidden="true">03 · AUTOMATE</span>
+                <span class="tape about__card-tape about__card-tape--3" aria-hidden="true"></span>
+                <span class="about__card-num about__card-num--outline" style="--nr: -5deg" aria-hidden="true"><span class="tx-chip">03</span></span>
+                <h4 class="about__card-title">Automate</h4>
+                <span class="about__card-sub">Python · OCR · AI workflows</span>
+                <span class="about__card-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M5 9.5 L12 16 L19 9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </summary>
-              <div class="about__does-panel">
-                <ul class="about__does-points">
+              <div class="about__card-panel">
+                <ul class="about__card-checklist">
                   <li>Python scripting and automation</li>
                   <li>OCR extraction</li>
                   <li>Claude and OpenAI APIs</li>
