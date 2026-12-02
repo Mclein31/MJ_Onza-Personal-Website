@@ -1395,81 +1395,311 @@
     </section>
 
     <section class="stack" id="stack" aria-labelledby="stack-title">
-      <header class="section-head container">
-        <p class="label" data-reveal="fade">05 / Stack</p>
-        <h2 id="stack-title" data-reveal="rise" data-reveal-delay="60">Five tables, one schema.</h2>
-        <p class="section-head__lede stack__intro" data-reveal="fade" data-reveal-delay="120">Point at a row to see what it joins across the stack.</p>
-      </header>
-      <div class="container">
-        <div class="stack__bar">
-          <span class="rule" data-reveal="draw" aria-hidden="true"></span>
-          <p class="stack__status label" data-schema-status role="status" aria-live="polite"></p>
-        </div>
-        <div class="stack__tables" data-schema data-reveal-stagger="rise">
-          <article class="stack__table">
-            <h3 class="stack__name" id="stack-python_scripting">python_scripting</h3>
-            <table aria-labelledby="stack-python_scripting">
-              <thead><tr><th scope="col">PK</th><th scope="col"><span class="sr-only">Skill</span></th><th scope="col"><span class="sr-only">Category</span></th></tr></thead>
-              <tbody>
-                <tr data-join="data py" tabindex="0"><th scope="row">1</th><td>Python 3</td><td>lang</td></tr>
-                <tr data-join="cs" tabindex="0"><th scope="row">2</th><td>Algorithms</td><td>core</td></tr>
-                <tr data-join="data py" tabindex="0"><th scope="row">3</th><td>OCR extraction</td><td>data</td></tr>
-                <tr data-join="cs" tabindex="0"><th scope="row">4</th><td>OOP &amp; logic</td><td>core</td></tr>
-                <tr data-join="data py ai" tabindex="0"><th scope="row">5</th><td>Automation</td><td>data</td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="stack__table">
-            <h3 class="stack__name" id="stack-sql_databases">sql_databases</h3>
-            <table aria-labelledby="stack-sql_databases">
-              <thead><tr><th scope="col">PK</th><th scope="col"><span class="sr-only">Skill</span></th><th scope="col"><span class="sr-only">Category</span></th></tr></thead>
-              <tbody>
-                <tr data-join="data db" tabindex="0"><th scope="row">1</th><td>PostgreSQL</td><td>db</td></tr>
-                <tr data-join="data db" tabindex="0"><th scope="row">2</th><td>SQL queries</td><td>db</td></tr>
-                <tr data-join="db" tabindex="0"><th scope="row">3</th><td>SQLite</td><td>db</td></tr>
-                <tr data-join="data db cs" tabindex="0"><th scope="row">4</th><td>Schema design</td><td>model</td></tr>
-                <tr data-join="data db cs" tabindex="0"><th scope="row">5</th><td>Normalization</td><td>model</td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="stack__table">
-            <h3 class="stack__name" id="stack-web_fullstack">web_fullstack</h3>
-            <table aria-labelledby="stack-web_fullstack">
-              <thead><tr><th scope="col">PK</th><th scope="col"><span class="sr-only">Skill</span></th><th scope="col"><span class="sr-only">Category</span></th></tr></thead>
-              <tbody>
-                <tr data-join="web" tabindex="0"><th scope="row">1</th><td>JavaScript (ES6+)</td><td>lang</td></tr>
-                <tr data-join="web" tabindex="0"><th scope="row">2</th><td>HTML5 / CSS3</td><td>web</td></tr>
-                <tr data-join="web" tabindex="0"><th scope="row">3</th><td>CSS custom tokens</td><td>web</td></tr>
-                <tr data-join="web" tabindex="0"><th scope="row">4</th><td>Responsive UI/UX</td><td>web</td></tr>
-                <tr data-join="web ship" tabindex="0"><th scope="row">5</th><td>Vercel</td><td>deploy</td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="stack__table">
-            <h3 class="stack__name" id="stack-ai_workflows">ai_workflows</h3>
-            <table aria-labelledby="stack-ai_workflows">
-              <thead><tr><th scope="col">PK</th><th scope="col"><span class="sr-only">Skill</span></th><th scope="col"><span class="sr-only">Category</span></th></tr></thead>
-              <tbody>
-                <tr data-join="ai" tabindex="0"><th scope="row">1</th><td>Google Antigravity</td><td>agent</td></tr>
-                <tr data-join="ai py" tabindex="0"><th scope="row">2</th><td>Local LLMs (Ollama)</td><td>model</td></tr>
-                <tr data-join="ai web" tabindex="0"><th scope="row">3</th><td>Claude &amp; OpenAI APIs</td><td>api</td></tr>
-                <tr data-join="ai ship" tabindex="0"><th scope="row">4</th><td>Agentic workflows</td><td>agent</td></tr>
-                <tr data-join="ai" tabindex="0"><th scope="row">5</th><td>Prompt engineering</td><td>craft</td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="stack__table">
-            <h3 class="stack__name" id="stack-toolchain">toolchain</h3>
-            <table aria-labelledby="stack-toolchain">
-              <thead><tr><th scope="col">PK</th><th scope="col"><span class="sr-only">Skill</span></th><th scope="col"><span class="sr-only">Category</span></th></tr></thead>
-              <tbody>
-                <tr data-join="ship" tabindex="0"><th scope="row">1</th><td>Git &amp; GitHub</td><td>vcs</td></tr>
-                <tr data-join="ship ai" tabindex="0"><th scope="row">2</th><td>VS Code / Cursor</td><td>editor</td></tr>
-                <tr data-join="ship py" tabindex="0"><th scope="row">3</th><td>Unix terminal</td><td>shell</td></tr>
-                <tr data-join="web" tabindex="0"><th scope="row">4</th><td>Browser DevTools</td><td>debug</td></tr>
-              </tbody>
-            </table>
-          </article>
+      <div class="container stack__layout">
+        <div class="stack__board" data-stack-board>
+          <div class="stack__cork" id="stack-board" data-stack-cork>
+            <svg class="stack__yarn" aria-hidden="true" focusable="false" data-stack-yarn></svg>
+            <div class="stack__tip" aria-hidden="true" data-stack-tip></div>
+            <span class="stack__spare stack__spare--a" aria-hidden="true"></span>
+            <span class="stack__spare stack__spare--b" aria-hidden="true"></span>
+
+            <header class="stack__header">
+              <h2 class="stack__title" id="stack-title">
+                <span class="sr-only">My Stack</span>
+                <span class="stack__letters" aria-hidden="true">
+                  <span class="stack__word">
+                    <span class="stack__letter stack__letter--cobalt tx-ink tx-fade" data-ch="M" style="--r:-3.6deg;--dy:.015em;--tx-x:.2em;--tx-y:-.4em">M</span>
+                    <span class="stack__letter stack__letter--navy tx-ink tx-scratch" data-ch="Y" style="--r:2.8deg;--dy:-.02em;--tx-x:-.9em;--tx-y:.5em">Y</span>
+                  </span>
+                  <span class="stack__word">
+                    <span class="stack__letter stack__letter--cobalt tx-ink tx-chip" data-ch="S" style="--r:-2.4deg;--dy:.018em;--tx-x:.7em;--tx-y:.9em">S</span>
+                    <span class="stack__letter stack__letter--outline" style="--r:3.2deg;--dy:-.014em">T</span>
+                    <span class="stack__letter stack__letter--navy tx-ink tx-fade" data-ch="A" style="--r:-3deg;--dy:.012em;--tx-x:-1.3em;--tx-y:-.7em">A<i class="tape tape--cobalt stack__title-tape"></i></span>
+                    <span class="stack__letter stack__letter--cobalt tx-ink tx-scratch" data-ch="C" style="--r:2.4deg;--dy:-.018em;--tx-x:1.1em;--tx-y:.3em">C</span>
+                    <span class="stack__letter stack__letter--navy tx-ink tx-peel tx-fade" data-ch="K" style="--r:-2.2deg;--dy:.014em;--tx-x:-.5em;--tx-y:1.4em">K</span>
+                    <span class="stack__letter stack__letter--dot" style="--r:-5deg"></span>
+                  </span>
+                </span>
+              </h2>
+
+              <div class="stack__meta" data-stack-note>
+                <span class="stack__pin stack__pin--tack stack__pin--brass" aria-hidden="true"></span>
+                <div class="stack__meta-body">
+                  <p class="stack__status" data-schema-status role="status" aria-live="polite"></p>
+                  <button class="stack__tidy" type="button" aria-controls="stack-board" aria-disabled="true" data-stack-tidy>Tidy</button>
+                </div>
+              </div>
+            </header>
+
+            <div class="stack__canvas" data-schema>
+              <div class="stack__zone stack__zone--tools">
+                <h3 class="stack__tag stack__tag--tools" id="stack-tools-label">
+                  <span>Languages &amp; Tools</span>
+                  <span class="stack__tag-count num">28</span>
+                </h3>
+                <ul class="stack__tools" aria-labelledby="stack-tools-label" data-stack-group="tools">
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="Python" data-join="data py ai" aria-label="Python" style="--r:-3.2deg;--st:0px">
+                      <span class="stack__pin stack__pin--push stack__pin--red" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/python.svg" alt="Python" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round" data-stack-item data-name="PostgreSQL" data-join="data db" aria-label="PostgreSQL" style="--r:2.6deg;--st:4px">
+                      <span class="stack__pin stack__pin--push stack__pin--cobalt" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/postgresql.svg" alt="PostgreSQL" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="SQLite" data-join="data db" aria-label="SQLite" style="--r:-2.1deg;--st:1px">
+                      <span class="stack__pin stack__pin--tack stack__pin--brass" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/sqlite.svg" alt="SQLite" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq stack__tool--dark" data-stack-item data-name="Neon" data-join="data db edge" aria-label="Neon" style="--r:3.1deg;--st:5px">
+                      <span class="stack__pin stack__pin--tape stack__pin--tape-sky" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/neon.svg" alt="Neon" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round stack__tool--dark" data-stack-item data-name="Supabase" data-join="data db web" aria-label="Supabase" style="--r:-2.8deg;--st:2px">
+                      <span class="stack__pin stack__pin--push stack__pin--green" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/supabase.svg" alt="Supabase" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq stack__tool--dark" data-stack-item data-name="Drizzle ORM" data-join="data db web" aria-label="Drizzle ORM" style="--r:1.9deg;--st:4px">
+                      <span class="stack__pin stack__pin--push stack__pin--white" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/drizzle.svg" alt="Drizzle ORM" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="TypeScript" data-join="web mobile edge" aria-label="TypeScript" style="--r:-2.5deg;--st:0px">
+                      <span class="stack__pin stack__pin--clip" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/typescript.svg" alt="TypeScript" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq stack__tool--dark" data-stack-item data-name="JavaScript" data-join="web" aria-label="JavaScript" style="--r:2.9deg;--st:3px">
+                      <span class="stack__pin stack__pin--push stack__pin--gold" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/javascript.svg" alt="JavaScript" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--squircle" data-stack-item data-name="HTML5" data-join="web" aria-label="HTML5" style="--r:-1.8deg;--st:0px">
+                      <span class="stack__pin stack__pin--tape stack__pin--tape-kraft" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/html5.svg" alt="HTML5" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round" data-stack-item data-name="CSS3" data-join="web" aria-label="CSS3" style="--r:3.4deg;--st:4px">
+                      <span class="stack__pin stack__pin--tack stack__pin--steel" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/css.svg" alt="CSS3" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round stack__tool--dark" data-stack-item data-name="React" data-join="web mobile" aria-label="React" style="--r:-3.1deg;--st:1px">
+                      <span class="stack__pin stack__pin--push stack__pin--red" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/react.svg" alt="React" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="Angular" data-join="web mobile" aria-label="Angular" style="--r:2.2deg;--st:5px">
+                      <span class="stack__pin stack__pin--push stack__pin--red" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/angular.svg" alt="Angular" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round" data-stack-item data-name="Ionic" data-join="web mobile" aria-label="Ionic" style="--r:-2.4deg;--st:2px">
+                      <span class="stack__pin stack__pin--push stack__pin--white" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/ionic.svg" alt="Ionic" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="Capacitor" data-join="mobile web" aria-label="Capacitor" style="--r:2.7deg;--st:3px">
+                      <span class="stack__pin stack__pin--clip stack__pin--clip-r" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/capacitor.svg" alt="Capacitor" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="Expo" data-join="mobile web" aria-label="Expo" style="--r:-2.9deg;--st:2px">
+                      <span class="stack__pin stack__pin--binder" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/expo.svg" alt="Expo" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round" data-stack-item data-name="Node.js" data-join="web edge ship" aria-label="Node.js" style="--r:2.4deg;--st:5px">
+                      <span class="stack__pin stack__pin--push stack__pin--green" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/nodejs.svg" alt="Node.js" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--squircle" data-stack-item data-name="Hono" data-join="edge web db" aria-label="Hono" style="--r:-1.9deg;--st:0px">
+                      <span class="stack__pin stack__pin--tack stack__pin--brass" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/hono.svg" alt="Hono" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="Cloudflare Workers" data-join="edge ship" aria-label="Cloudflare Workers" style="--r:3.2deg;--st:4px">
+                      <span class="stack__pin stack__pin--push stack__pin--cobalt" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/cloudflare.svg" alt="Cloudflare Workers" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round" data-stack-item data-name="Vercel" data-join="web ship" aria-label="Vercel" style="--r:-2.6deg;--st:1px">
+                      <span class="stack__pin stack__pin--tape stack__pin--tape-sky" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/vercel.svg" alt="Vercel" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="Git" data-join="ship" aria-label="Git" style="--r:2.1deg;--st:4px">
+                      <span class="stack__pin stack__pin--push stack__pin--red" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/git.svg" alt="Git" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round" data-stack-item data-name="GitHub" data-join="ship" aria-label="GitHub" style="--r:-3.3deg;--st:0px">
+                      <span class="stack__pin stack__pin--push stack__pin--navy" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/github.svg" alt="GitHub" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="VS Code" data-join="ship web py" aria-label="VS Code" style="--r:2.5deg;--st:3px">
+                      <span class="stack__pin stack__pin--tack stack__pin--steel" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/vscode.webp" alt="VS Code" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="Cursor" data-join="ship ai" aria-label="Cursor" style="--r:-2.2deg;--st:0px">
+                      <span class="stack__pin stack__pin--binder" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/cursor.svg" alt="Cursor" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--squircle" data-stack-item data-name="Bash / Unix terminal" data-join="ship py data" aria-label="Bash / Unix terminal" style="--r:3deg;--st:4px">
+                      <span class="stack__pin stack__pin--push stack__pin--gold" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/bash.svg" alt="Bash / Unix terminal" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round" data-stack-item data-name="Chrome DevTools" data-join="web ship" aria-label="Chrome DevTools" style="--r:-2.7deg;--st:2px">
+                      <span class="stack__pin stack__pin--clip" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/chrome.svg" alt="Chrome DevTools" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="Claude" data-join="ai ship" aria-label="Claude" style="--r:2.3deg;--st:5px">
+                      <span class="stack__pin stack__pin--tape stack__pin--tape-kraft" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/claude.svg" alt="Claude" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--round" data-stack-item data-name="Google Gemini" data-join="ai web" aria-label="Google Gemini" style="--r:-2deg;--st:1px">
+                      <span class="stack__pin stack__pin--push stack__pin--white" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/gemini.svg" alt="Google Gemini" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__tool stack__tool--sq" data-stack-item data-name="Ollama" data-join="ai py" aria-label="Ollama" style="--r:2.8deg;--st:3px">
+                      <span class="stack__pin stack__pin--push stack__pin--green" aria-hidden="true"></span>
+                      <img src="/assets/stickers/tools/ollama.svg" alt="Ollama" width="40" height="40" loading="lazy" decoding="async">
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="stack__zone stack__zone--skills">
+                <h3 class="stack__tag stack__tag--skills" id="stack-skills-label">
+                  <span>Skills &amp; Craft</span>
+                  <span class="stack__tag-count num">9</span>
+                </h3>
+                <ul class="stack__skills" aria-labelledby="stack-skills-label" data-stack-group="skills">
+                  <li>
+                    <button type="button" class="stack__item stack__postit stack__postit--yellow is-curl-br" data-stack-item data-name="Schema design" data-join="data db cs" aria-label="Schema design: data modelling" style="--r:-2.4deg;--st:0px">
+                      <span class="stack__pin stack__pin--push stack__pin--red" aria-hidden="true"></span>
+                      <span class="stack__postit-face">
+                        <span class="stack__postit-title">Schema design</span>
+                        <span class="stack__postit-note">Tables &amp; keys</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__postit stack__postit--mint is-curl-bl" data-stack-item data-name="SQL &amp; normalization" data-join="data db cs" aria-label="SQL and normalization: queries and relational structure" style="--r:1.9deg;--st:5px">
+                      <span class="stack__pin stack__pin--binder" aria-hidden="true"></span>
+                      <span class="stack__postit-face">
+                        <span class="stack__postit-title">SQL &amp; normalization</span>
+                        <span class="stack__postit-note">Queries &amp; 3NF</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__postit stack__postit--sky is-curl-br is-fold" data-stack-item data-name="Automation" data-join="data py ai" aria-label="Automation: scripting workflows" style="--r:-1.7deg;--st:2px">
+                      <span class="stack__pin stack__pin--tape stack__pin--tape-kraft" aria-hidden="true"></span>
+                      <span class="stack__postit-face">
+                        <span class="stack__postit-title">Automation</span>
+                        <span class="stack__postit-note">Scripts &amp; pipelines</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__postit stack__postit--peach is-curl-br is-fold" data-stack-item data-name="OCR extraction" data-join="data py" aria-label="OCR extraction: parsing documents into data" style="--r:2.5deg;--st:3px">
+                      <span class="stack__pin stack__pin--tack stack__pin--brass" aria-hidden="true"></span>
+                      <span class="stack__postit-face">
+                        <span class="stack__postit-title">OCR extraction</span>
+                        <span class="stack__postit-note">Docs to rows</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__postit stack__postit--pink is-curl-bl" data-stack-item data-name="Algorithms &amp; OOP" data-join="cs py" aria-label="Algorithms and OOP: core CS fundamentals" style="--r:-2.2deg;--st:0px">
+                      <span class="stack__pin stack__pin--clip stack__pin--clip-r" aria-hidden="true"></span>
+                      <span class="stack__postit-face">
+                        <span class="stack__postit-title">Algorithms &amp; OOP</span>
+                        <span class="stack__postit-note">Core CS logic</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__postit stack__postit--lilac is-curl-br" data-stack-item data-name="Responsive UI/UX" data-join="web" aria-label="Responsive UI and UX: tokens and layouts" style="--r:1.6deg;--st:4px">
+                      <span class="stack__pin stack__pin--push stack__pin--cobalt" aria-hidden="true"></span>
+                      <span class="stack__postit-face">
+                        <span class="stack__postit-title">Responsive UI/UX</span>
+                        <span class="stack__postit-note">Tokens &amp; layout</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__postit stack__postit--butter is-curl-br" data-stack-item data-name="API design &amp; RLS" data-join="edge db web" aria-label="API design and row-level security" style="--r:-2.6deg;--st:1px">
+                      <span class="stack__pin stack__pin--push stack__pin--green" aria-hidden="true"></span>
+                      <span class="stack__postit-face">
+                        <span class="stack__postit-title">API design &amp; RLS</span>
+                        <span class="stack__postit-note">Edge routes &amp; auth</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__postit stack__postit--seafoam is-curl-bl" data-stack-item data-name="Agentic workflows" data-join="ai ship" aria-label="Agentic workflows: multi-step AI tooling" style="--r:2.1deg;--st:5px">
+                      <span class="stack__pin stack__pin--tape stack__pin--tape-sky" aria-hidden="true"></span>
+                      <span class="stack__postit-face">
+                        <span class="stack__postit-title">Agentic workflows</span>
+                        <span class="stack__postit-note">Tool-driven AI</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="stack__item stack__postit stack__postit--blush is-curl-br is-fold" data-stack-item data-name="Prompt engineering" data-join="ai" aria-label="Prompt engineering: structured model outputs" style="--r:-1.5deg;--st:2px">
+                      <span class="stack__pin stack__pin--push stack__pin--navy" aria-hidden="true"></span>
+                      <span class="stack__postit-face">
+                        <span class="stack__postit-title">Prompt engineering</span>
+                        <span class="stack__postit-note">Reliable outputs</span>
+                      </span>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
