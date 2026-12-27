@@ -72,24 +72,30 @@
   position: relative;
   z-index: 2;
   grid-column: 1;
+  grid-row: 1;
   align-self: stretch;
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 .contact__side {
+  --card-w: clamp(216px, 16.2vw, 248px);
   position: relative;
   z-index: 4;                 /* the card hangs in front of everything when it swings */
   grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   align-items: center;
+  row-gap: clamp(28px, 3.2vw, 46px);
   min-width: 0;
 }
 .contact__post {
   position: relative;
   z-index: 3;
   grid-column: 3;
+  grid-row: 1;
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -449,265 +455,361 @@
 /* magnetic hover uses the individual translate property so :active scale stays independent */
 [data-magnetic] { translate: var(--mag-x, 0px) var(--mag-y, 0px); }
 
-/* ---- Lanyard + floating ID card ------------------------------------------------------------------------------
-   The nail is the pivot (top centre of .contact__lanyard), pinned near the mat's top edge. .lanyard__swing carries
-   the JS spring (transform), .lanyard__idle a slow compositor sway that only runs while the section is on screen
-   (.is-inview), and the card gets its own small secondary wobble about its slot. Sized in em off --card-w. */
+/* ---- Over-and-behind full-length satin ID lace + true CR80 (53.98 × 85.6 mm) Student ID card ----------------
+   No pin or nail, and zero multi-element split seams: ONE continuous SVG draws the center satin lace (the back leg
+   clips cleanly at y=46, the exact top border of .contact__mat, while contact.js smoothly flexes the hanging cloth
+   down to the swinging D-ring during drag), and ONE continuous SVG draws the top-left draped neck-loop end. */
+.contact__lace-loop {
+  --loop-w: clamp(110px, 8.6vw, 136px);
+  position: absolute;
+  top: calc(var(--loop-w) * (-40 / 150));
+  left: clamp(114px, 13%, 206px);
+  z-index: 3;
+  width: var(--loop-w);
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgb(14 26 79 / .24));
+}
+.contact__lace-loop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
 .contact__lanyard {
-  --card-w: clamp(220px, 16.6vw, 292px);
-  --strap-len: clamp(78px, 6.6vw, 124px);
   position: relative;
   width: var(--card-w);
-  margin-top: calc(16px - var(--bp) - var(--ruler));
-  font-size: calc(var(--card-w) * 0.0593);
+  /* y=46/240 inside .lanyard__strap aligns pixel-for-pixel with .contact__mat's top border */
+  margin-top: calc(-1 * var(--bp) - var(--ruler) - var(--card-w) * (46 / 240));
+  font-size: calc(var(--card-w) * 0.055);
 }
-.lanyard__nail {
+/* Invisible pivot marker on the mat's top edge (x=104/240, y=46/240) where the ribbon bends onto the front of the board */
+.lanyard__pivot {
   position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 4;
-  width: 1.15em;
-  height: 1.15em;
+  left: 43.33%;
+  top: calc(var(--card-w) * (46 / 240));
+  width: 2px;
+  height: 2px;
   translate: -50% -50%;
-  border: 3px solid #FFFFFF;
-  border-radius: 50%;
-  background: var(--cobalt);
-  box-shadow: 0 0 0 1px rgb(14 26 79 / .08), 0 4px 7px -3px rgb(14 26 79 / .45);
+  pointer-events: none;
 }
-.lanyard__swing,
-.lanyard__idle {
-  position: relative;
-  transform-origin: 50% 0;
-}
-.lanyard__swing { will-change: transform; }
-.lanyard__idle { animation: lanyard-idle 6.4s var(--ease-in-out) infinite; animation-play-state: paused; }
-.contact__lanyard.is-inview:not(.is-held) .lanyard__idle { animation-play-state: running; }
-@keyframes lanyard-idle {
-  0%, 100% { transform: rotate(-0.9deg); }
-  50% { transform: rotate(0.9deg); }
-}
-/* woven strap: two strands over the nail (a loop on top), converging into the crimp */
 .lanyard__strap {
-  position: relative;
-  display: block;
-  width: 2.6em;
-  height: var(--strap-len);
-  margin: -0.8em auto 0;
-  filter: drop-shadow(0 3px 3px rgb(14 26 79 / .22));
-}
-.lanyard__strap::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1.5em;
-  box-sizing: border-box;
-  border: 0.95em solid #16225E;
-  border-bottom: 0;
-  border-radius: 1.3em 1.3em 0 0;
-}
-.lanyard__strap::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2em;
-  background: var(--navy);
-  clip-path: polygon(0 0, 100% 0, 68% 100%, 32% 100%);
-}
-.lanyard__strand {
-  position: absolute;
-  top: 1.45em;
-  bottom: 1.95em;
-  width: 0.95em;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  background-color: var(--navy);
-  background-image:
-    linear-gradient(90deg, rgb(0 0 0 / .26), transparent 22%, transparent 78%, rgb(0 0 0 / .26)),
-    repeating-linear-gradient(0deg, rgb(255 255 255 / .07) 0 1px, transparent 1px 3px);
-}
-.lanyard__strand--back { left: 0; background-color: #0A1340; }
-.lanyard__strand--front { right: 0; }
-.lanyard__print {
-  padding-top: 0.6em;
-  writing-mode: vertical-rl;
-  color: rgb(221 229 255 / .82);
-  font-family: var(--display);
-  font-size: 0.5em;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  white-space: nowrap;
-}
-.lanyard__strand--back .lanyard__print { color: rgb(221 229 255 / .42); padding-top: 3.4em; }
-.lanyard__clip {
   position: relative;
   z-index: 3;
   display: block;
-  width: 2.5em;
-  height: 3.875em;
-  margin: -0.1em auto 0;
-  filter: drop-shadow(0 2px 2px rgb(14 26 79 / .3));
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 5px 8px rgb(14 26 79 / .24));
 }
-/* the card: a white die-cut edge, a cobalt side band, photo, name, program and a decorative barcode */
-.idcard {
+.lanyard__swing {
   position: relative;
   z-index: 2;
+  /* pivots about (104/240, 46/240), accounting for .lanyard__clip's -0.042 overlap onto the 206/240 strap */
+  transform-origin: 43.33% calc(var(--card-w) * (-150 / 240));
+  will-change: transform;
+}
+.lanyard__idle {
+  position: relative;
+  transform-origin: 50% 4%;
+  animation: lanyard-idle 6.8s var(--ease-in-out) infinite;
+  animation-play-state: paused;
+}
+.contact__lanyard.is-inview:not(.is-held) .lanyard__idle { animation-play-state: running; }
+@keyframes lanyard-idle {
+  0%, 100% { transform: rotate(-0.45deg); }
+  50% { transform: rotate(0.45deg); }
+}
+.lanyard__clip {
+  position: relative;
+  z-index: 2;
+  display: block;
+  /* 20mm chrome D-ring + knurled swivel collar + teardrop lobster trigger clasp */
+  width: calc(var(--card-w) * 0.245);
+  height: auto;
+  margin: calc(var(--card-w) * -0.042) auto 0;
+  filter: drop-shadow(0 2.5px 3px rgb(14 26 79 / .32));
+}
+
+/* ---- True CR80 (53.98 × 85.60 mm, 3.18 mm corner radius, 13.5 × 3.0 mm slot) PVC Student ID card ----------- */
+.idcard {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 2.6em minmax(0, 1fr);
+  grid-template-columns: 2.24em minmax(0, 1fr);
   width: 100%;
-  margin-top: -1.15em;
+  /* 53.45/85.6 on the content box yields exact 53.98/85.6 (1 : 1.5858) outer border-box dimensions with the 0.3em rim */
+  aspect-ratio: 53.45 / 85.6;
+  margin-top: calc(var(--card-w) * -0.105);
   box-sizing: border-box;
-  border: 0.44em solid #FFFFFF;
-  border-radius: 1em;
-  background-color: #FCFCFD;
-  background-image: linear-gradient(rgb(252 252 253 / .95), rgb(252 252 253 / .95)), var(--grain);
+  border: 0.3em solid #FFFFFF;
+  border-radius: calc(var(--card-w) * 0.059);
+  background-color: #FCFCFE;
+  background-image:
+    linear-gradient(180deg, rgb(253 254 255 / .96) 0%, rgb(246 248 253 / .95) 100%),
+    var(--grain);
   background-size: auto, var(--grain-size) var(--grain-size);
   box-shadow:
-    0 0 0 1px rgb(14 26 79 / .07),
-    0 2px 3px rgb(14 26 79 / .08),
-    0 26px 40px -18px rgb(14 26 79 / .42);
+    inset 0 1px 0 rgb(255 255 255 / .98),
+    inset 0 -1.5px 0 rgb(14 26 79 / .12),
+    0 0 0 1px rgb(14 26 79 / .11),
+    0 2px 4px rgb(14 26 79 / .1),
+    0 24px 38px -16px rgb(14 26 79 / .44);
   color: var(--navy);
-  transform-origin: 50% 0;
+  transform-origin: 50% 4%;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   touch-action: pan-y;
 }
 .idcard img { -webkit-user-drag: none; }
+/* Real 13.5 × 3.0 mm CR80 badge punch slot (25% × 5.56% of card width) */
 .idcard__slot {
   position: absolute;
-  top: 0.55em;
+  top: calc(var(--card-w) * 0.036);
   left: 50%;
-  z-index: 2;
-  width: 2.9em;
-  height: 0.62em;
+  z-index: 4;
+  width: 25%;
+  height: calc(var(--card-w) * 0.055);
   translate: -50% 0;
-  border-radius: 1em;
-  background: var(--paper-3);
-  box-shadow: inset 0 1px 2px rgb(14 26 79 / .35), 0 1px 0 rgb(255 255 255 / .9);
+  border-radius: 999px;
+  background: #DCE3F3;
+  box-shadow:
+    inset 0 2px 3px rgb(14 26 79 / .44),
+    inset 0 -0.8px 0.8px rgb(255 255 255 / .65),
+    0 0 0 1.5px rgb(14 26 79 / .09),
+    0 1.5px 0 rgb(255 255 255 / .95);
 }
 .idcard__band {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  padding: 0.65em 0.12em 0.6em;
   overflow: hidden;
-  border-radius: 0.6em 0 0 0.6em;
+  border-radius: calc(var(--card-w) * 0.043) 0 0 calc(var(--card-w) * 0.043);
   background-color: var(--cobalt);
   background-image:
-    repeating-linear-gradient(-45deg, rgb(255 255 255 / .06) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / .07) 0 2px, transparent 2px 6.5px),
+    linear-gradient(180deg, rgb(14 26 79 / .14) 0%, transparent 18%, transparent 82%, rgb(14 26 79 / .22) 100%),
     linear-gradient(color-mix(in srgb, var(--cobalt) 92%, transparent), color-mix(in srgb, var(--cobalt) 92%, transparent)),
     var(--grain);
-  background-size: auto, auto, var(--grain-size) var(--grain-size);
+  background-size: auto, auto, auto, var(--grain-size) var(--grain-size);
+  box-shadow: inset -1px 0 0 rgb(14 26 79 / .18);
+  color: #FFFFFF;
+}
+.idcard__crest {
+  width: 1.38em;
+  height: auto;
+  flex: none;
+  color: rgb(255 255 255 / .92);
 }
 .idcard__band-txt {
   writing-mode: vertical-rl;
   rotate: 180deg;
   color: #FFFFFF;
   font-family: var(--display);
-  font-size: 1.7em;
+  font-size: 1.46em;
   font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.085em;
   text-transform: uppercase;
   white-space: nowrap;
 }
+.idcard__band-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  color: rgb(221 229 255 / .84);
+}
+.idcard__nfc {
+  width: 1em;
+  height: auto;
+}
+.idcard__band-yr {
+  font-family: var(--mono);
+  font-size: 0.43em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
 .idcard__body {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 1.75em 0.95em 0.9em 1em;
+  padding: 1.78em 0.85em 0.78em 0.86em;
+  border-radius: 0 calc(var(--card-w) * 0.043) calc(var(--card-w) * 0.043) 0;
+  /* subtle guilloché security wave pattern printed onto the PVC card body */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24' viewBox='0 0 60 24'%3E%3Cpath d='M0 12 Q15 2 30 12 T60 12 M0 18 Q15 8 30 18 T60 18 M0 6 Q15 -4 30 6 T60 6' fill='none' stroke='%232448D8' stroke-opacity='0.055' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-size: 3.4em 1.35em;
+}
+.idcard__head {
+  padding-bottom: 0.38em;
+  border-bottom: 1.5px solid var(--cobalt);
+  box-shadow: 0 2.5px 0 -1px rgb(14 26 79 / .16);
 }
 .idcard__school {
   color: var(--navy);
-  font-size: 0.6em;
+  font-size: 0.56em;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.18;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.idcard__dept {
+  margin-top: 0.15em;
+  color: var(--muted);
+  font-size: 0.44em;
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.idcard__photo-wrap {
+  position: relative;
+  margin-top: 0.54em;
+}
 .idcard__photo {
+  position: relative;
   display: block;
-  margin-top: 0.65em;
   padding: 0.18em;
-  border-radius: 0.45em;
-  background: var(--sky);
-  box-shadow: inset 0 0 0 1px rgb(36 72 216 / .22);
+  border-radius: 0.4em;
+  background: #FFFFFF;
+  box-shadow:
+    inset 0 0 0 1px rgb(36 72 216 / .22),
+    0 0 0 1.5px var(--sky),
+    0 2px 5px -2px rgb(14 26 79 / .18);
+}
+/* photo corner registration marks */
+.idcard__photo::before,
+.idcard__photo::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 0.52em;
+  height: 0.52em;
+  pointer-events: none;
+}
+.idcard__photo::before {
+  top: 0.34em;
+  left: 0.34em;
+  border-top: 1.5px solid rgb(36 72 216 / .42);
+  border-left: 1.5px solid rgb(36 72 216 / .42);
+}
+.idcard__photo::after {
+  top: 0.34em;
+  right: 0.34em;
+  border-top: 1.5px solid rgb(36 72 216 / .42);
+  border-right: 1.5px solid rgb(36 72 216 / .42);
 }
 .idcard__photo img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 0.96;
+  aspect-ratio: 1 / 1.02;
   object-fit: cover;
-  object-position: 50% 30%;
-  border-radius: 0.3em;
+  object-position: 50% 27%;
+  border-radius: 0.25em;
   background: #FFFFFF;
+  box-shadow: inset 0 1px 4px rgb(14 26 79 / .14);
+}
+/* matte institutional stamp seal overlapping the photo corner */
+.idcard__seal {
+  position: absolute;
+  right: -0.28em;
+  bottom: -0.38em;
+  z-index: 3;
+  width: 3em;
+  height: 3em;
+  color: rgb(36 72 216 / .82);
+  rotate: -12deg;
+  pointer-events: none;
 }
 .idcard__name {
-  margin-top: 0.42em;
+  margin-top: 0.56em;
   color: var(--navy);
   font-family: var(--display);
-  font-size: 1.78em;
+  font-size: 1.42em;
   font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.012em;
+  letter-spacing: 0.014em;
   text-transform: uppercase;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 .idcard__dot { color: var(--orange); }
 .idcard__role {
-  margin-top: 0.4em;
-  color: var(--cobalt);
-  font-size: 0.8em;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.idcard__sep { color: var(--navy); opacity: .5; }
-.idcard__fields {
   display: flex;
-  margin-top: 0.7em;
-  padding-top: 0.6em;
-  border-top: 1px dashed rgb(14 26 79 / .22);
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin-top: 0.36em;
+  color: var(--cobalt);
+  font-size: 0.72em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.idcard__tag {
+  display: inline-block;
+  padding: 0.09em 0.4em 0.07em;
+  border: 1px solid rgb(36 72 216 / .28);
+  border-radius: 0.26em;
+  background: var(--sky);
+  color: var(--navy);
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
+.idcard__sep { color: var(--navy); opacity: .45; }
+.idcard__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45em;
+  margin-top: auto;
+  padding-top: 0.58em;
+  border-top: 1px dashed rgb(14 26 79 / .2);
+}
+.idcard__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  gap: 0.38em 0.78em;
+  margin: 0;
+  min-width: 0;
 }
 .idcard__field {
   display: flex;
-  align-items: baseline;
-  gap: 0.6em;
+  flex-direction: column;
+  gap: 0.08em;
+  min-width: 0;
 }
 .idcard__field dt {
   color: var(--muted);
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 0.46em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 .idcard__field dd {
   margin: 0;
   color: var(--navy);
-  font-size: 0.85em;
-  font-weight: 600;
+  font-size: 0.7em;
+  font-weight: 500;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 .idcard__val { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.idcard__code {
-  display: block;
-  height: 1.75em;
-  margin-top: 0.7em;
-  opacity: .85;
-  background:
-    linear-gradient(90deg,
-      var(--navy) 0 2px, transparent 2px 4px, var(--navy) 4px 5px, transparent 5px 8px, var(--navy) 8px 11px,
-      transparent 11px 12px, var(--navy) 12px 13px, transparent 13px 16px, var(--navy) 16px 17px, transparent 17px 18px,
-      var(--navy) 18px 21px, transparent 21px 23px, var(--navy) 23px 24px, transparent 24px 27px, var(--navy) 27px 29px,
-      transparent 29px 30px, var(--navy) 30px 31px, transparent 31px 34px, var(--navy) 34px 37px, transparent 37px 38px,
-      var(--navy) 38px 39px, transparent 39px 41px, var(--navy) 41px 42px, transparent 42px 45px, var(--navy) 45px 47px,
-      transparent 47px 48px) 0 0 / 48px 100% repeat-x;
-  -webkit-mask-image: linear-gradient(90deg, #000 0 78%, transparent 78%);
-  mask-image: linear-gradient(90deg, #000 0 78%, transparent 78%);
+/* matte brushed-pewter smart-card EMV contact chip */
+.idcard__chip {
+  width: 2.35em;
+  height: auto;
+  flex: none;
+  filter: drop-shadow(0 1px 1px rgb(14 26 79 / .16));
 }
 @media (hover: hover) and (pointer: fine) {
   .idcard { cursor: grab; }
@@ -715,14 +817,15 @@
 }
 html.is-lanyard-dragging, html.is-lanyard-dragging * { cursor: grabbing !important; user-select: none; }
 
-/* ---- Site stats: two strips of label-maker tape stuck under the card ----------------------------------------- */
+/* ---- Site stats: two strips of label-maker tape stuck lower down near the mat's bottom edge ------------------ */
 .contact__stats {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 10px 12px;
-  margin-top: clamp(16px, 1.8vw, 28px);
+  margin-top: auto;
+  padding-bottom: 2px;
 }
 .contact__tape {
   --tape-c: var(--navy);
@@ -1275,7 +1378,8 @@ html.is-lanyard-dragging, html.is-lanyard-dragging * { cursor: grabbing !importa
   .contact__side { grid-area: side; }
   .contact__post { grid-area: post; }
   .contact__title { font-size: var(--t-h2); }
-  .contact__lanyard { --card-w: clamp(196px, 25vw, 252px); --strap-len: clamp(64px, 8vw, 96px); }
+  .contact__side { --card-w: clamp(198px, 24vw, 236px); }
+  .contact__lace-loop { left: clamp(104px, 15%, 168px); }
   .contact__envelope.stk { --env-h: clamp(124px, 15vw, 156px); }
   .contact__ticket-dock { margin-top: 0; }
 }
@@ -1299,7 +1403,13 @@ html.is-lanyard-dragging, html.is-lanyard-dragging * { cursor: grabbing !importa
   .contact__mat { border-radius: 14px; background-size: 48px 8px, 8px 4px, 8px 48px, 4px 8px, 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
   .contact__title { font-size: var(--t-h2); }
   .contact__desk { padding-top: 0; }
-  .contact__lanyard { --card-w: min(236px, 64vw); --strap-len: 72px; }
+  .contact__side { --card-w: min(232px, 64vw); }
+  .contact__lanyard .lanyard__back-arch { display: none; }
+  .contact__lace-loop { left: auto; right: 18px; --loop-w: 88px; }
+  /* On single-column phones ("side" sits below "desk"), tuck the top of the strap cleanly under the desk row above */
+  .contact__desk { position: relative; z-index: 5; }
+  .contact__side { z-index: 3; row-gap: 24px; }
+  .contact__lanyard { margin-top: -54px; }
   .contact__desk { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); column-gap: 12px; }
   .contact__envelope.stk { --env-h: 118px; }
   .contact__want--main dd { font-size: 1.3rem; }

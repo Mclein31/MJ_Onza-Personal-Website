@@ -5,12 +5,18 @@ project: Personal Website
 tags:
   - changelog
   - history
-last_updated: 2026-12-02
+last_updated: 2026-12-27
 ---
 
 # 📜 Personal Website — Changelog
 
 Newest first. Entries dated 2026-10-31 and older (including the versioned 1.0.0–3.0.0 releases) are archived verbatim in [archive/CHANGELOG_ARCHIVE.md](archive/CHANGELOG_ARCHIVE.md).
+
+## 2026-12-27 — Contact: realistic CR80 student ID card and seamless over-mat satin ID lace
+- **Student ID card** (`index.html`, `styles/contact.css`): locked `.idcard` to true portrait CR80 (`53.98 × 85.60 mm`, `1 : 1.586`) proportions with `3.18 mm` corner radius and `13.5 × 3.0 mm` recessed badge punch slot; added cobalt guilloché security wave background, academic shield crest + contactless RFID icon + `24–28` on the side band, double-ruled `Cagayan State University` / `BS Computer Science` header, portrait registration marks + circular `CSU · BSCS · 2028` validation stamp, single-line `MCLEIN JEI ONZA.`, `BSCS` pill tag, 2×2 metadata (`Card No. MJO-2428`, `Class of 2028`, `Term 2024–2028`, `Campus Carig`), and a matte EMV smart-card chip (no signature, barcode, or QR/DataMatrix).
+- **Over-and-behind satin ID lace**: removed `.lanyard__nail`; built the center 20 mm-scale continuous satin-polyester ribbon and top-left draped neck-loop end as single unbroken SVGs (clipping only the back-going leg at the mat's top border so zero multi-element seams or stripe divisions appear), complete with `MCLEIN JEI ONZA · CSU` / `CAGAYAN STATE` / `CSU · BSCS` print, single domed silver rivet, and polished chrome D-ring + double-ringed swivel collar + teardrop lobster-claw clasp. `initLanyard` (`scripts/design/contact.js`) smoothly flexes the hanging cloth down to the swinging D-ring on pointer drag.
+- **Stats placement**: stretched `.contact__side` and pushed `.contact__stats` (`margin-top: auto`) to the bottom baseline of the cutting mat (~45 px below the ID card).
+- **Verified**: desktop (`1440×900`), tablet (`900×1024`), and phone (`390×844`) renders — 0 horizontal overflow, 0 page errors, 0 `axe-core` violations, smooth drag-flex and spring return.
 
 ## 2026-12-02 — Scroll performance, one preloader peel, paper-plane back to top
 - **Scroll jank (phones/tablets)**, measured with Playwright + CDP traces (synthesized touch scroll over the whole page, 4x CPU throttle):

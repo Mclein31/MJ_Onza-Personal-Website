@@ -414,16 +414,25 @@ function initLanyard(section) {
   const root = section.querySelector('[data-lanyard]');
   const swing = root?.querySelector('[data-lanyard-swing]');
   const card = root?.querySelector('[data-lanyard-card]');
-  const nail = root?.querySelector('.lanyard__nail');
+  const nail = root?.querySelector('[data-lanyard-pivot], .lanyard__nail');
   if (!root || !swing || !card) return null;
+
+  // Dynamic cloth paths inside the single unbroken SVG strap so flexing never splits or lifts the top arch off the mat
+  const frontClipPath = root.querySelector('[data-lace-front]');
+  const underClipPath = root.querySelector('[data-lace-under]');
+  const textGuidePath = root.querySelector('[data-lace-text]');
+  const sheenPath = root.querySelector('[data-lace-sheen]');
+  const rivetOuter = root.querySelector('[data-lace-rivet-shadow]');
+  const rivetBody = root.querySelector('[data-lace-rivet]');
+  const rivetSpec = root.querySelector('[data-lace-rivet-spec]');
 
   const K = 30;          // strap stiffness (1/s^2): about a 1.15 s swing
   const C = 3.4;         // strap damping (1/s): settles in under two seconds
   const K2 = 150;        // card wobble stiffness
   const C2 = 10;         // card wobble damping
   const COUPLE = 0.28;   // how much the strap's angular acceleration kicks the card
-  const MAX = 32;        // largest swing, deg
-  const VMAX = 420;      // fastest release, deg/s
+  const MAX = 26;        // largest swing, deg
+  const VMAX = 380;      // fastest release, deg/s
 
   let theta = 0;
   let omega = 0;
@@ -436,9 +445,69 @@ function initLanyard(section) {
   let lastNudge = 0;
 
   const RAD = 180 / Math.PI;
+  const DEG = Math.PI / 180;
+
+  const updateCloth = (deg) => {
+    if (!frontClipPath) return;
+    const r = deg * DEG;
+    const c = Math.cos(r);
+    const s = Math.sin(r);
+    // Pivot on the mat's top edge is (104, 46); rest D-ring centre is (120, 198) -> offset (16, 152)
+    const bx = 104 + 16 * c - 152 * s;
+    const by = 46 + 16 * s + 152 * c;
+    const hw = 22;
+    const lx = (bx - hw * c).toFixed(2);
+    const ly = (by - hw * s).toFixed(2);
+    const rx = (bx + hw * c).toFixed(2);
+    const ry = (by + hw * s).toFixed(2);
+    // Mid-control shift (halfway flex so top arch stays planted over y=46 while lower cloth curves naturally)
+    const mx = (-58 * s).toFixed(2);
+    const my = (58 * (c - 1)).toFixed(2);
+    const rcx = (138 + Number(mx) * 0.72).toFixed(2);
+    const rcy = (132 + Number(my) * 0.72).toFixed(2);
+    const lcx = (96 + Number(mx) * 0.72).toFixed(2);
+    const lcy = (134 + Number(my) * 0.72).toFixed(2);
+
+    frontClipPath.setAttribute(
+      'd',
+      `M66 11 C88 6, 108 18, 118 40 C128 64, ${rcx} ${rcy}, ${rx} ${ry} L${lx} ${ly} C${lcx} ${lcy}, 91 74, 88 46 C86 27, 78 14, 66 11 Z`,
+    );
+    if (underClipPath) {
+      const ulx = (bx - 18 * c).toFixed(2);
+      const uly = (by - 18 * s - 8).toFixed(2);
+      const urx = (bx + 14 * c).toFixed(2);
+      const ury = (by + 14 * s - 8).toFixed(2);
+      const ucx = (78 + Number(mx) * 0.65).toFixed(2);
+      underClipPath.setAttribute(
+        'd',
+        `M73 34 C68 58, ${ucx} 122, ${ulx} ${uly} L${urx} ${ury} C${rcx} 120, 102 58, 90 26 Z`,
+      );
+    }
+    if (textGuidePath) {
+      const tx = (104 + 16 * c - 124 * s).toFixed(2);
+      const ty = (46 + 16 * s + 124 * c).toFixed(2);
+      const tcx = (118 + Number(mx) * 0.52).toFixed(2);
+      textGuidePath.setAttribute('d', `M98 25 C113 62, ${tcx} 112, ${tx} ${ty}`);
+    }
+    if (sheenPath) {
+      const sx = (104 + 16 * c - 148 * s).toFixed(2);
+      const sy = (46 + 16 * s + 148 * c).toFixed(2);
+      const scx = (118 + Number(mx) * 0.68).toFixed(2);
+      sheenPath.setAttribute('d', `M94 20 C112 54, ${scx} 118, ${sx} ${sy}`);
+    }
+    // Rivet sits at rest (120, 178) -> offset (16, 132) from (104, 46)
+    const rvx = (104 + 16 * c - 132 * s).toFixed(2);
+    const rvy = (46 + 16 * s + 132 * c).toFixed(2);
+    if (rivetOuter) { rivetOuter.setAttribute('cx', rvx); rivetOuter.setAttribute('cy', (Number(rvy) + 0.6).toFixed(2)); }
+    if (rivetBody) { rivetBody.setAttribute('cx', rvx); rivetBody.setAttribute('cy', rvy); }
+    if (rivetSpec) { rivetSpec.setAttribute('cx', (Number(rvx) - 1.3).toFixed(2)); rivetSpec.setAttribute('cy', (Number(rvy) - 1.3).toFixed(2)); }
+  };
+
   const apply = () => {
-    swing.style.transform = theta || omega ? `rotate(${theta.toFixed(3)}deg)` : '';
+    const moving = Boolean(theta || omega);
+    swing.style.transform = moving ? `rotate(${theta.toFixed(3)}deg)` : '';
     card.style.transform = psi || psiV ? `rotate(${psi.toFixed(3)}deg)` : '';
+    updateCloth(moving ? theta : 0);
   };
 
   const stop = () => {

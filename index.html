@@ -1814,6 +1814,70 @@
         <div class="contact__board" data-contact-desk>
           <span class="contact__mat" aria-hidden="true"></span>
 
+          <!-- Top-left neck-loop end of the full-length satin ID lace: ONE single continuous SVG (zero split elements or divisions) -->
+          <span class="contact__lace-loop" aria-hidden="true">
+            <svg viewBox="0 0 150 132" width="150" height="132" focusable="false">
+              <defs>
+                <!-- Clips ONLY the back-side portion below the mat's top border (y=40) so it disappears cleanly behind .contact__mat -->
+                <clipPath id="loop-above-mat">
+                  <rect x="0" y="-20" width="150" height="60"/>
+                </clipPath>
+                <!-- Inside/return wall of the smooth 3D satin ribbon loop -->
+                <clipPath id="loop-inner-clip">
+                  <path d="M80 14 C75 38, 66 76, 52 108 L76 111 C90 82, 99 42, 103 16 Z"/>
+                </clipPath>
+                <!-- Front continuous satin ribbon wall curving from behind the mat over the crest and into the rounded loop bottom -->
+                <clipPath id="loop-outer-clip">
+                  <path d="M70 13 C52 17, 35 54, 33 90 C32 106, 43 114, 60 113 L76 111 C61 111, 56 101, 58 87 C61 55, 76 22, 96 14 Z"/>
+                </clipPath>
+                <linearGradient id="loop-back-g" x1="0.5" y1="1" x2="0.5" y2="0">
+                  <stop offset="0%" stop-color="#0B1854"/>
+                  <stop offset="65%" stop-color="#1732A8"/>
+                  <stop offset="100%" stop-color="#274EE0"/>
+                </linearGradient>
+                <linearGradient id="loop-inner-g" x1="0.3" y1="0" x2="0.4" y2="1">
+                  <stop offset="0%" stop-color="#1834AD"/>
+                  <stop offset="45%" stop-color="#102278"/>
+                  <stop offset="100%" stop-color="#09144A"/>
+                </linearGradient>
+                <linearGradient id="loop-outer-g" x1="0.45" y1="0" x2="0.35" y2="1">
+                  <stop offset="0%" stop-color="#3159EE"/>
+                  <stop offset="18%" stop-color="#3862F6"/>
+                  <stop offset="52%" stop-color="#2448D8"/>
+                  <stop offset="86%" stop-color="#1936B0"/>
+                  <stop offset="100%" stop-color="#11247E"/>
+                </linearGradient>
+                <linearGradient id="loop-satin-roll" x1="0" y1="0" x2="1" y2="0.15">
+                  <stop offset="0%" stop-color="#091345" stop-opacity="0.22"/>
+                  <stop offset="16%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+                  <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#08113E" stop-opacity="0.24"/>
+                </linearGradient>
+                <path id="loop-front-text-p" d="M45 100 C49 70, 62 42, 79 19"/>
+              </defs>
+
+              <!-- Back ascending ribbon behind the mat (clipped strictly at y=40 mat edge) -->
+              <g clip-path="url(#loop-above-mat)">
+                <path d="M58 64 C60 40, 64 22, 70 13 L103 16 C99 26, 96 42, 94 64 Z" fill="url(#loop-back-g)"/>
+              </g>
+
+              <!-- Shaded inside wall of the open 3D satin loop -->
+              <g clip-path="url(#loop-inner-clip)">
+                <rect x="48" y="10" width="60" height="106" fill="url(#loop-inner-g)"/>
+                <path d="M96 14 C76 22, 61 55, 58 87 C56 101, 61 111, 76 111" fill="none" stroke="#040920" stroke-opacity="0.42" stroke-width="7" transform="translate(2.5 1)"/>
+              </g>
+
+              <!-- Smooth continuous front satin ribbon wall (zero stripe blocks, zero division lines) -->
+              <g clip-path="url(#loop-outer-clip)">
+                <rect x="28" y="8" width="74" height="110" fill="url(#loop-outer-g)"/>
+                <rect x="28" y="8" width="74" height="110" fill="url(#loop-satin-roll)"/>
+                <text dy="3.5" fill="#F6F8FF" font-family="var(--display)" font-size="10.4" letter-spacing="1.5" opacity="0.92">
+                  <textPath href="#loop-front-text-p" startOffset="14%">CSU · BSCS</textPath>
+                </text>
+              </g>
+            </svg>
+          </span>
+
           <div class="contact__talk">
             <header class="contact__head">
               <p class="section-head__eyebrow stk stk--sm stk--label contact__eyebrow" style="--r: -2deg" data-reveal="fade">Contact</p>
@@ -1857,33 +1921,210 @@
 
           <div class="contact__side">
             <div class="contact__lanyard" data-lanyard>
-              <span class="lanyard__nail" aria-hidden="true"></span>
+              <span class="lanyard__pivot" data-lanyard-pivot aria-hidden="true"></span>
+              <!-- Single unbroken SVG for the entire center satin ID lace: back leg clips cleanly at the mat's top border (y=46),
+                   front ribbon flows continuously from the top fold all the way around the chrome D-ring with zero seams or divisions -->
+              <svg class="lanyard__strap" viewBox="0 0 240 206" width="240" height="206" aria-hidden="true" focusable="false">
+                <defs>
+                  <!-- Clips ONLY the left back-going ribbon strictly at y=46 (the exact top border of .contact__mat) -->
+                  <clipPath id="lace-above-mat">
+                    <rect x="-60" y="-30" width="190" height="76"/>
+                  </clipPath>
+                  <clipPath id="lace-back-arch-clip">
+                    <path d="M66 11 C40 15, 16 32, 4 56 L38 56 C48 40, 68 34, 98 38 C94 20, 82 11, 66 11 Z"/>
+                  </clipPath>
+                  <clipPath id="lace-under-ply-clip">
+                    <path data-lace-under d="M73 34 C68 58, 78 122, 102 190 L134 190 C118 120, 102 58, 90 26 Z"/>
+                  </clipPath>
+                  <clipPath id="lace-front-ply-clip">
+                    <path data-lace-front d="M66 11 C88 6, 108 18, 118 40 C128 64, 138 132, 142 198 L98 198 C96 134, 91 74, 88 46 C86 27, 78 14, 66 11 Z"/>
+                  </clipPath>
+                  <!-- Smooth continuous satin gradients (zero color-block divisions; crest colors match seamlessly) -->
+                  <linearGradient id="lace-back-arch-g" x1="0.88" y1="0.08" x2="0.12" y2="0.95">
+                    <stop offset="0%" stop-color="#2E56EA"/>
+                    <stop offset="26%" stop-color="#2042CC"/>
+                    <stop offset="65%" stop-color="#142B96"/>
+                    <stop offset="100%" stop-color="#0B1754"/>
+                  </linearGradient>
+                  <linearGradient id="lace-under-g" x1="0.4" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stop-color="#0E1E68"/>
+                    <stop offset="45%" stop-color="#132784"/>
+                    <stop offset="100%" stop-color="#0B1752"/>
+                  </linearGradient>
+                  <linearGradient id="lace-front-g" x1="0.4" y1="0" x2="0.55" y2="1">
+                    <stop offset="0%" stop-color="#2E56EA"/>
+                    <stop offset="16%" stop-color="#3862F6"/>
+                    <stop offset="34%" stop-color="#264BE0"/>
+                    <stop offset="76%" stop-color="#1E3EC6"/>
+                    <stop offset="95%" stop-color="#162FA0"/>
+                    <stop offset="100%" stop-color="#10227A"/>
+                  </linearGradient>
+                  <radialGradient id="lace-rivet-g" cx="35%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="38%" stop-color="#DCE4F3"/>
+                    <stop offset="75%" stop-color="#8793B0"/>
+                    <stop offset="100%" stop-color="#485370"/>
+                  </radialGradient>
+                  <filter id="lace-sheen-blur" x="-30%" y="-10%" width="160%" height="120%">
+                    <feGaussianBlur stdDeviation="4"/>
+                  </filter>
+                  <filter id="lace-fold-blur" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="2.4"/>
+                  </filter>
+                  <path id="lace-under-text-p" d="M81 58 C87 100, 97 142, 109 182"/>
+                  <path id="lace-main-text-p" data-lace-text d="M98 25 C113 62, 118 112, 120 170"/>
+                </defs>
+
+                <!-- 1. Back ribbon arching smoothly down-left and tucking behind the top edge of .contact__mat (y=46) -->
+                <g class="lanyard__back-arch" clip-path="url(#lace-above-mat)">
+                  <g clip-path="url(#lace-back-arch-clip)">
+                    <rect x="0" y="6" width="94" height="54" fill="url(#lace-back-arch-g)"/>
+                    <!-- Soft blurred fold shadow strictly inside the back ribbon silhouette -->
+                    <path d="M66 11 C78 14, 86 27, 88 46" fill="none" stroke="#060D32" stroke-opacity="0.32" stroke-width="9" transform="translate(-3.5 1.5)" filter="url(#lace-fold-blur)"/>
+                  </g>
+                </g>
+
+                <!-- 2. Shaded inner/under ply hanging naturally behind the front satin strap -->
+                <g clip-path="url(#lace-under-ply-clip)">
+                  <rect x="64" y="22" width="76" height="172" fill="url(#lace-under-g)"/>
+                  <text dy="3.8" fill="rgb(225 233 255 / 0.38)" font-family="var(--display)" font-size="11.6" letter-spacing="1.6">
+                    <textPath href="#lace-under-text-p" startOffset="6%">CAGAYAN STATE</textPath>
+                  </text>
+                  <!-- Soft ambient occlusion along the overlap with the front ply -->
+                  <path d="M88 46 C91 74, 96 134, 98 190" fill="none" stroke="#040922" stroke-opacity="0.45" stroke-width="9" transform="translate(-2 1)" filter="url(#lace-fold-blur)"/>
+                </g>
+
+                <!-- 3. Continuous unbroken 20mm front satin-polyester ribbon (raw hem folded on the back so front has zero cut lines) -->
+                <g clip-path="url(#lace-front-ply-clip)">
+                  <rect x="62" y="4" width="90" height="200" fill="url(#lace-front-g)"/>
+                  <!-- Soft longitudinal satin fabric highlight down the center of the ribbon -->
+                  <path data-lace-sheen d="M94 20 C112 54, 118 118, 120 194" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="14" stroke-linecap="round" filter="url(#lace-sheen-blur)"/>
+                  <!-- Bold crisp sublimated lettering fitting cleanly above the silver rivet -->
+                  <text dy="4.2" fill="#FFFFFF" stroke="#0D1B5E" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill" font-family="var(--display)" font-size="12.5" letter-spacing="1.25">
+                    <textPath href="#lace-main-text-p" startOffset="4%">MCLEIN JEI ONZA · CSU</textPath>
+                  </text>
+                  <!-- Soft 3D rounded fabric wrap shadow right where the ribbon loops around the chrome D-ring wire -->
+                  <ellipse cx="120" cy="198" rx="24" ry="4" fill="#07103C" fill-opacity="0.38"/>
+                </g>
+
+                <!-- 4. Single round domed silver metal rivet above the D-ring -->
+                <circle data-lace-rivet-shadow cx="120" cy="178.6" r="4.8" fill="#07103A" fill-opacity="0.3"/>
+                <circle data-lace-rivet cx="120" cy="178" r="4.1" fill="url(#lace-rivet-g)" stroke="#4A5572" stroke-width="0.7"/>
+                <circle data-lace-rivet-spec cx="118.7" cy="176.7" r="1.15" fill="#FFFFFF" fill-opacity="0.85"/>
+              </svg>
+
               <div class="lanyard__swing" data-lanyard-swing>
-                <div class="lanyard__idle">
-                  <span class="lanyard__strap" aria-hidden="true">
-                    <span class="lanyard__strand lanyard__strand--back"><span class="lanyard__print">MCLEIN JEI ONZA · MCLEIN JEI ONZA · MCLEIN JEI ONZA · MCLEIN JEI ONZA · MCLEIN JEI ONZA ·</span></span>
-                    <span class="lanyard__strand lanyard__strand--front"><span class="lanyard__print">MCLEIN JEI ONZA · MCLEIN JEI ONZA · MCLEIN JEI ONZA · MCLEIN JEI ONZA · MCLEIN JEI ONZA ·</span></span>
-                  </span>
-                  <svg class="lanyard__clip" viewBox="0 0 40 62" width="40" height="62" aria-hidden="true" focusable="false">
-                    <rect x="10.5" y="0" width="19" height="15" rx="3" fill="#2B355C"/>
-                    <rect x="10.5" y="11" width="19" height="4" rx="1.5" fill="#1B244A"/>
-                    <circle cx="20" cy="25" r="8.2" fill="none" stroke="#8F98B2" stroke-width="3.4"/>
-                    <rect x="14.5" y="31.5" width="11" height="13" rx="2.5" fill="#9AA3BB"/>
-                    <rect x="14.5" y="40" width="11" height="4.5" rx="1.5" fill="#7C86A2"/>
-                    <rect x="17.4" y="43" width="5.2" height="19" rx="2.6" fill="#6F7995"/>
+                  <svg class="lanyard__clip" viewBox="0 0 64 92" width="64" height="92" aria-hidden="true" focusable="false">
+                    <defs>
+                      <linearGradient id="chrome-ring" x1="0" y1="0" x2="1" y2="0.4">
+                        <stop offset="0%" stop-color="#586380"/>
+                        <stop offset="18%" stop-color="#EEF3FC"/>
+                        <stop offset="42%" stop-color="#8A96B2"/>
+                        <stop offset="68%" stop-color="#FFFFFF"/>
+                        <stop offset="88%" stop-color="#697592"/>
+                        <stop offset="100%" stop-color="#3F4963"/>
+                      </linearGradient>
+                      <linearGradient id="chrome-body" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#4F5A76"/>
+                        <stop offset="24%" stop-color="#F2F6FD"/>
+                        <stop offset="46%" stop-color="#9AA5BF"/>
+                        <stop offset="62%" stop-color="#525D79"/>
+                        <stop offset="80%" stop-color="#E7EDF9"/>
+                        <stop offset="100%" stop-color="#414B66"/>
+                      </linearGradient>
+                      <linearGradient id="chrome-claw" x1="0.1" y1="0" x2="0.9" y2="1">
+                        <stop offset="0%" stop-color="#EFF4FC"/>
+                        <stop offset="32%" stop-color="#A6B1CA"/>
+                        <stop offset="62%" stop-color="#586380"/>
+                        <stop offset="84%" stop-color="#DDE5F4"/>
+                        <stop offset="100%" stop-color="#4B5672"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Polished chrome D-ring emerging from the folded satin ribbon -->
+                    <path d="M10 6 C7.5 17, 15.5 26.5, 32 26.5 C48.5 26.5, 56.5 17, 54 6" fill="none" stroke="url(#chrome-ring)" stroke-width="4.6" stroke-linecap="round"/>
+                    <path d="M10 6 C7.5 17, 15.5 26.5, 32 26.5 C48.5 26.5, 56.5 17, 54 6" fill="none" stroke="#36405A" stroke-opacity="0.4" stroke-width="0.85" stroke-linecap="round"/>
+                    <path d="M12.2 9 C11 17, 18 24.3, 32 24.3 C45 24.3, 51.5 17.5, 51.5 10" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1" stroke-linecap="round"/>
+
+                    <!-- Double-ringed cylindrical 360° swivel collar -->
+                    <rect x="25.5" y="24" width="13" height="4.4" rx="2.1" fill="url(#chrome-body)" stroke="#3E4863" stroke-width="0.8"/>
+                    <rect x="26.2" y="28.2" width="11.6" height="3.8" rx="1.7" fill="url(#chrome-body)" stroke="#3E4863" stroke-width="0.8"/>
+
+                    <!-- Tapered conical chrome lobster-clasp neck + angled left thumb-trigger spur -->
+                    <path d="M18.5 52 L24.5 47.5 L26.5 32 H37.5 L39.8 50.5 L25.5 54 Z" fill="url(#chrome-body)" stroke="#3E4863" stroke-width="0.85" stroke-linejoin="round"/>
+                    <line x1="29.4" y1="33.5" x2="28.3" y2="50.5" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="32.5" cy="46.5" r="1.4" fill="#47526E" stroke="#E5ECF8" stroke-width="0.5"/>
+
+                    <!-- Spring-loaded straight snap gate -->
+                    <path d="M25.6 52.5 L24.6 69.5" fill="none" stroke="url(#chrome-body)" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="25.1" y1="54" x2="24.3" y2="68" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="0.8" stroke-linecap="round"/>
+
+                    <!-- Curved teardrop chrome lobster claw hooking cleanly through the CR80 slot -->
+                    <path d="M38.2 49.2 C41.6 56.5, 42.2 67.5, 38.6 74.8 C36.2 79.6, 28.4 79.8, 25.6 74.8 C24.3 72.5, 24.2 70, 24.7 68" fill="none" stroke="url(#chrome-claw)" stroke-width="4.7" stroke-linecap="round"/>
+                    <path d="M38.2 49.2 C41.6 56.5, 42.2 67.5, 38.6 74.8 C36.2 79.6, 28.4 79.8, 25.6 74.8 C24.3 72.5, 24.2 70, 24.7 68" fill="none" stroke="#36405A" stroke-opacity="0.42" stroke-width="0.85" stroke-linecap="round"/>
+                    <path d="M38.8 52 C41.2 58.8, 41.2 67.5, 38 73.8 C36.2 77.2, 30.8 77.8, 27.6 75.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.05" stroke-linecap="round"/>
                   </svg>
+                <div class="lanyard__idle">
                   <div class="idcard" data-lanyard-card>
                     <span class="idcard__slot" aria-hidden="true"></span>
-                    <span class="idcard__band" aria-hidden="true"><span class="idcard__band-txt tx-fade tx-scratch" style="--tx-x: .3em; --tx-y: -.5em">ID card</span></span>
+                    <span class="idcard__band" aria-hidden="true">
+                      <svg class="idcard__crest" viewBox="0 0 28 32" width="28" height="32" focusable="false">
+                        <path d="M14 2 L25 6.2 V15.4 C25 22.1 20.3 27.3 14 29.8 C7.7 27.3 3 22.1 3 15.4 V6.2 Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                        <path d="M14 5.2 L22 8.2 V15.2 C22 20.2 18.5 24.2 14 26.2 C9.5 24.2 6 20.2 6 15.2 V8.2 Z" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M8.5 19.6 C10.4 18.4 12.2 18.4 14 19.8 C15.8 18.4 17.6 18.4 19.5 19.6 V13.2 C17.6 12 15.8 12 14 13.4 C12.2 12 10.4 12 8.5 13.2 Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                        <line x1="14" y1="13.4" x2="14" y2="19.8" stroke="currentColor" stroke-width="1.2"/>
+                        <circle cx="14" cy="9.2" r="1.2" fill="currentColor"/>
+                      </svg>
+                      <span class="idcard__band-txt tx-fade tx-scratch" style="--tx-x: .3em; --tx-y: -.5em">Student ID</span>
+                      <span class="idcard__band-foot">
+                        <svg class="idcard__nfc" viewBox="0 0 22 22" width="22" height="22" focusable="false">
+                          <circle cx="4.5" cy="11" r="1.35" fill="currentColor"/>
+                          <path d="M8 7.5 a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                          <path d="M11.6 5.1 a8.5 8.5 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                          <path d="M15.2 2.8 a12 12 0 0 1 0 16.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                        <span class="idcard__band-yr">24–28</span>
+                      </span>
+                    </span>
                     <div class="idcard__body">
-                      <p class="idcard__school">Cagayan State University</p>
-                      <span class="idcard__photo"><img src="/assets/images/portrait.webp" alt="ID photo" width="1000" height="874" loading="lazy" decoding="async" draggable="false"></span>
+                      <div class="idcard__head">
+                        <p class="idcard__school">Cagayan State University</p>
+                        <p class="idcard__dept">BS Computer Science</p>
+                      </div>
+                      <div class="idcard__photo-wrap">
+                        <span class="idcard__photo">
+                          <img src="/assets/images/portrait.webp" alt="ID photo" width="1000" height="874" loading="lazy" decoding="async" draggable="false">
+                        </span>
+                        <svg class="idcard__seal" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                          <circle cx="36" cy="36" r="32" fill="rgb(252 253 255 / 0.72)" stroke="currentColor" stroke-width="2"/>
+                          <circle cx="36" cy="36" r="27.5" fill="none" stroke="currentColor" stroke-width="0.95" stroke-dasharray="2.4 1.8"/>
+                          <circle cx="36" cy="36" r="19.5" fill="none" stroke="currentColor" stroke-width="1.15"/>
+                          <text x="36" y="29" text-anchor="middle" fill="currentColor" font-family="var(--sans)" font-size="7" font-weight="800" letter-spacing="1.2">CSU</text>
+                          <text x="36" y="39" text-anchor="middle" fill="currentColor" font-family="var(--mono)" font-size="7.4" font-weight="500" letter-spacing="0.8">BSCS</text>
+                          <text x="36" y="48.5" text-anchor="middle" fill="currentColor" font-family="var(--mono)" font-size="6.4" font-weight="500" letter-spacing="0.7">2028</text>
+                        </svg>
+                      </div>
                       <p class="idcard__name">MCLEIN JEI ONZA<span class="idcard__dot" aria-hidden="true">.</span></p>
-                      <p class="idcard__role">BSCS <span class="idcard__sep" aria-hidden="true">·</span> Data engineering</p>
-                      <dl class="idcard__fields">
-                        <div class="idcard__field"><dt>Class of</dt><dd class="idcard__val">2028</dd></div>
-                      </dl>
-                      <span class="idcard__code" aria-hidden="true"></span>
+                      <p class="idcard__role"><span class="idcard__tag">BSCS</span><span class="idcard__sep" aria-hidden="true">·</span><span>Data engineering</span></p>
+                      <div class="idcard__meta-row">
+                        <dl class="idcard__fields">
+                          <div class="idcard__field"><dt>Card No.</dt><dd class="idcard__val">MJO-2428</dd></div>
+                          <div class="idcard__field"><dt>Class of</dt><dd class="idcard__val">2028</dd></div>
+                          <div class="idcard__field"><dt>Term</dt><dd class="idcard__val">2024–2028</dd></div>
+                          <div class="idcard__field"><dt>Campus</dt><dd>Carig</dd></div>
+                        </dl>
+                        <svg class="idcard__chip" viewBox="0 0 38 28" width="38" height="28" aria-hidden="true" focusable="false">
+                          <defs>
+                            <linearGradient id="id-chip-bg" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#EEF2FA"/>
+                              <stop offset="48%" stop-color="#D2DAEC"/>
+                              <stop offset="100%" stop-color="#B6C3DE"/>
+                            </linearGradient>
+                          </defs>
+                          <rect x="0.75" y="0.75" width="36.5" height="26.5" rx="4.2" fill="url(#id-chip-bg)" stroke="#626F91" stroke-width="1.1"/>
+                          <path d="M13 1 v26 M25 1 v26 M1 10.2 h12 M25 10.2 h12 M1 17.8 h12 M25 17.8 h12 M13 14 h12" fill="none" stroke="#626F91" stroke-opacity="0.75" stroke-width="0.95"/>
+                          <rect x="13" y="8.2" width="12" height="11.6" rx="2.4" fill="none" stroke="#626F91" stroke-opacity="0.85" stroke-width="0.95"/>
+                        </svg>
+                      </div>
                     </div>
                   </div>
                 </div>
