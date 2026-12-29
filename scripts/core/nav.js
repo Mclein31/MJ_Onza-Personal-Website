@@ -270,7 +270,8 @@ export function initNav({ initialHash = true } = {}) {
       const hh = headerHeight();
       const r = el.getBoundingClientRect();
       const top = r.top + window.scrollY;
-      if (el.classList.contains('is-ribbon') && !el.classList.contains('is-list')) return top;
+      const willPinWork = el.id === 'work' && root.classList.contains('has-reveal') && innerHeight >= 520;
+      if ((el.classList.contains('is-ribbon') || willPinWork) && !el.classList.contains('is-list')) return top;
       const cs = getComputedStyle(el);
       const cTop = top + (parseFloat(cs.paddingTop) || 0);
       const ch = Math.max(0, r.height - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0));

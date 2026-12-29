@@ -36,6 +36,14 @@ export function init() {
     const prints = [...document.querySelectorAll('#recognition [data-proof-print], #training [data-proof-print]')];
     if (!prints.length) return;
     initialized = true;
+    const failsafeElapsed = typeof performance !== 'undefined' && performance.now() > 4050;
+    if (failsafeElapsed) {
+      const vh = window.innerHeight || 800;
+      for (const p of prints) {
+        const r = p.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) p.classList.add('is-proof-in');
+      }
+    }
     document.documentElement.classList.add('proof-live');
 
     let io = null;

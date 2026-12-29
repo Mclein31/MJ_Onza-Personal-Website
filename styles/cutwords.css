@@ -45,6 +45,16 @@
       rgb(14 26 79 / calc(0.22 * var(--stk-sa, 1)))
     );
 }
+@media (pointer: coarse) {
+  .cut {
+    filter: drop-shadow(
+      0
+      calc(5px + 8px * var(--stk-lift, 0))
+      calc(10px + 8px * var(--stk-lift, 0))
+      rgb(14 26 79 / calc(0.25 * var(--stk-sa, 1)))
+    );
+  }
+}
 
 /* White die-cut vinyl backing (padding forms the cut edge; .tx-peel on .cut__body cuts vinyl + ink cleanly) */
 .cut__body {

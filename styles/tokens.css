@@ -100,6 +100,7 @@
   --g: clamp(12px, 1.6vw, 24px);   /* gutter */
   --container: 2400px;             /* .container max width */
   --nav-h: 56px;
+  --header-h: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
   --btn-h: 44px;                   /* 40px with a fine pointer at >= 1024px (below) */
   --section-gap: clamp(96px, 12vw, 192px);
   /* section rhythm (owner round 5: "make each section equal"): every section after Work starts the same distance

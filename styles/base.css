@@ -4,7 +4,8 @@
    dots of the name only). One theme only: there are no [data-theme] or prefers-color-scheme: dark rules anywhere. */
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+html::-webkit-scrollbar { width: 6px; height: 6px; }
 body {
   margin: 0;
   /* Paper: a barely visible large-scale mottle on the ground (studio light from the top left). Each blob fades out
@@ -45,6 +46,19 @@ body::after {
   /* the dial (--grain-level) is stepped once per section by material.js; the eased 600 ms change is this opacity
      transition (compositor-driven), never a per-frame script */
   transition: opacity 600ms var(--ease-in-out);
+}
+@media (pointer: coarse) {
+  body {
+    background-image:
+      radial-gradient(25% 20% at 25% 20%, rgb(255 255 255 / .34), transparent),
+      radial-gradient(22% 15% at 72% 15%, rgb(255 255 255 / .24), transparent),
+      radial-gradient(28% 30% at 70% 62%, rgb(14 26 79 / .03), transparent),
+      radial-gradient(22% 22% at 22% 76%, rgb(14 26 79 / .025), transparent),
+      linear-gradient(rgb(238 240 244 / .955), rgb(238 240 244 / .955)),
+      var(--grain);
+    background-size: 1400px 1800px, 1400px 1800px, 1400px 1800px, 1400px 1800px, auto, var(--grain-size) var(--grain-size);
+  }
+  body::after { display: none; }
 }
 @media print {
   body::after { display: none; }

@@ -22,6 +22,10 @@
  * zero gloss, zero sheen, zero live/status dots, font weights >= 400.
  */
 
+@property --w-shade { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --w-shade-dir { syntax: '<angle>'; inherits: false; initial-value: 90deg; }
+@property --w-fill { syntax: '<number>'; inherits: false; initial-value: 0; }
+
 .work,
 dialog.work__sheet,
 .view-cursor {
@@ -422,15 +426,15 @@ dialog.work__sheet,
    RIBBON / WHEEL (JS + motion on, at least 520px tall)
    ========================================================================== */
 @media (min-height: 520px) {
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) { padding-top: 0; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) { padding-top: 0; }
   /* The pin's scroll runway (4 steps), reserved before work.js pins the section so nothing below jumps when it does;
      once pinned (.is-pinned) ScrollTrigger's pin spacer holds exactly this length instead. */
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list):not(.is-pinned)::after {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list):not(.is-pinned)::after {
     content: '';
     display: block;
     height: calc(4 * var(--work-step));
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__pin {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__pin {
     position: relative;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
@@ -439,11 +443,11 @@ dialog.work__sheet,
     padding-bottom: clamp(12px, 2.4vh, 26px);
     overflow: clip;
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__head { margin-bottom: 0; align-items: end; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__head > h2 { font-size: min(var(--t-h2), 9.2svh); }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__head { margin-bottom: 0; align-items: end; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__head > h2 { font-size: min(var(--t-h2), 9.2svh); }
 
   /* The stage: perspective for the cylinder, soft edges where cards turn away */
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__stage {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__stage {
     --card-w: min(560px, 38vw);
     --persp: calc(var(--card-w) * 3);
     perspective: var(--persp);
@@ -454,7 +458,7 @@ dialog.work__sheet,
     user-select: none;
     mask-image: linear-gradient(to right, transparent, #000 clamp(16px, 3.5vw, 72px), #000 calc(100% - clamp(16px, 3.5vw, 72px)), transparent);
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon {
     position: absolute;
     inset: 0;
     display: grid;
@@ -468,7 +472,7 @@ dialog.work__sheet,
     transform-style: preserve-3d;
     transform: rotateX(-8deg);
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item {
     --d: calc(var(--i) - var(--pos, 0));
     grid-area: 1 / 1;
     display: block;
@@ -483,23 +487,23 @@ dialog.work__sheet,
       rotateY(calc(var(--d) * 30deg))
       translateZ(calc(var(--card-w) * 2.2));
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item:nth-child(n + 4) { visibility: hidden; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item:nth-child(n + 4) { visibility: hidden; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard {
     height: var(--card-h, auto);
     box-shadow: inset 0 0 0 1px var(--w-rule), var(--w-card-shadow);
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item.is-front .rcard {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item.is-front .rcard {
     box-shadow: inset 0 0 0 1px rgba(36, 72, 216, 0.16), var(--w-front-shadow);
   }
   /* Equal-height cards: the CTA button and tool sticker strip sit on the same lines across every card */
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__body { flex: 1 1 auto; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__chips { margin-bottom: 16px; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__open { margin-top: auto; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__body { flex: 1 1 auto; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__chips { margin-bottom: 16px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__open { margin-top: auto; }
 
   /* (owner round 5: no waiting states; every card shows its tape and tool stickers, nothing snaps in per step) */
   .work.is-ribbon:not(.is-list) .ribbon__item .rcard__tbadge { opacity: 1; scale: 1; }
 
-  /* Shade: a turned card darkens towards its far edge in cool deep navy (work.js writes --shade and --shade-dir) */
+  /* Shade: a turned card darkens towards its far edge in cool deep navy (work.js writes --w-shade and --w-shade-dir) */
   .work.is-ribbon:not(.is-list) .rcard::before {
     content: '';
     position: absolute;
@@ -507,8 +511,10 @@ dialog.work__sheet,
     z-index: 3;
     border-radius: var(--stk-radius, 10px);
     pointer-events: none;
-    background: linear-gradient(var(--shade-dir, 90deg), rgba(14, 26, 79, 0.20), rgba(14, 26, 79, 0.72));
-    opacity: var(--shade, 0);
+    --w-shade: inherit;
+    --w-shade-dir: inherit;
+    background: linear-gradient(var(--w-shade-dir, 90deg), rgba(14, 26, 79, 0.20), rgba(14, 26, 79, 0.72));
+    opacity: var(--w-shade, 0);
   }
 
   /* Contact shadow: a navy-tinted ring of shade on the paper floor under the cards */
@@ -568,26 +574,26 @@ dialog.work__sheet,
   }
 
   /* Details belong to the front card; side cards show cover, number and name */
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item :is(.rcard__role, .rcard__chips, .rcard__open) {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item :is(.rcard__role, .rcard__chips, .rcard__open) {
     transition: opacity var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out);
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item:not(.is-front) :is(.rcard__role, .rcard__chips, .rcard__open) {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item:not(.is-front) :is(.rcard__role, .rcard__chips, .rcard__open) {
     opacity: 0.2;
     translate: 0 6px;
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item:not(.is-front) .rcard__open { opacity: 0; pointer-events: none; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item:not(.is-front) .rcard__open:focus-visible { opacity: 1; translate: none; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item:not(.is-front) .rcard__open { opacity: 0; pointer-events: none; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item:not(.is-front) .rcard__open:focus-visible { opacity: 1; translate: none; }
   .work.is-ribbon:not(.is-list) .ribbon__item.is-front .rcard__open { transition-delay: 180ms; }
   .work.is-ribbon:not(.is-list) .ribbon__item:not(.is-front) { cursor: pointer; }
 
   /* Control bar: cobalt 01/05 label sticker, progress ticks, prev / next sticker buttons, GitHub link */
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__bar {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__bar {
     margin-top: 0;
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     column-gap: clamp(14px, 2vw, 32px);
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__bar > .work__more { grid-column: auto; justify-self: end; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) :is(.work__index, .work__ticks, .work__arrows) { display: flex; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__bar > .work__more { grid-column: auto; justify-self: end; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) :is(.work__index, .work__ticks, .work__arrows) { display: flex; }
   .work__index {
     align-items: baseline;
     gap: 1px;
@@ -621,7 +627,8 @@ dialog.work__sheet,
     inset: 0;
     background: rgba(14, 26, 79, 0.42);
     transform-origin: 0 50%;
-    transform: scaleX(var(--fill, 0));
+    --w-fill: inherit;
+    transform: scaleX(var(--w-fill, 0));
   }
   .work__ticks i.is-front::after { background: var(--w-cobalt); }
   .work__arrows { gap: 8px; }
@@ -642,27 +649,27 @@ dialog.work__sheet,
 
 /* Short desktop windows and the Duo unfolded sideways: a tighter card */
 @media (min-width: 721px) and (min-height: 520px) and (max-height: 760px) {
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard { --pad: 14px; --stk-cut: 6px; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__cover { margin: 6px 6px 0; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__title { font-size: clamp(1.375rem, 2vw, 1.75rem); margin-top: 6px; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__role { margin-top: 4px; font-size: 0.875rem; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__chips { flex-wrap: nowrap; overflow: hidden; margin: 8px 0 10px; mask-image: linear-gradient(to right, #000 82%, transparent); }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__strip { --stk-sz: 24px; padding-block: 6px 7px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard { --pad: 14px; --stk-cut: 6px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__cover { margin: 6px 6px 0; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__title { font-size: clamp(1.375rem, 2vw, 1.75rem); margin-top: 6px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__role { margin-top: 4px; font-size: 0.875rem; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__chips { flex-wrap: nowrap; overflow: hidden; margin: 8px 0 10px; mask-image: linear-gradient(to right, #000 82%, transparent); }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__strip { --stk-sz: 24px; padding-block: 6px 7px; }
 }
 
 /* WHEEL: phones and the Duo folded / unfolded portrait */
 @media (max-width: 720px) and (min-height: 520px) {
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__pin { padding-top: calc(var(--nav-h) + 10px); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__head { row-gap: 6px; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__head > h2 { font-size: min(var(--t-h2), 9vw); }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__stage {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__pin { padding-top: calc(var(--nav-h) + 10px); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__head { row-gap: 6px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__head > h2 { font-size: min(var(--t-h2), 9vw); }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__stage {
     --card-w: min(80vw, 400px);
     --persp: calc(var(--card-w) * 3.2);
     perspective-origin: 50% 50%;
     mask-image: linear-gradient(to bottom, transparent, #000 11%, #000 89%, transparent);
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon { transform: rotateY(-9deg) rotateZ(-2deg); }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .ribbon__item {
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon { transform: rotateY(-9deg) rotateZ(-2deg); }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item {
     transform:
       translateZ(calc(var(--card-w) * -1.35))
       rotateX(calc(var(--d) * -40deg))
@@ -681,19 +688,19 @@ dialog.work__sheet,
     pointer-events: none;
     background: radial-gradient(closest-side, rgba(14, 26, 79, 0.18), rgba(14, 26, 79, 0.06) 62%, transparent);
   }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard { --pad: 14px; --stk-cut: 6px; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__tape { --tape-w: 58px; --tape-h: 17px; top: -9px; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__cover { margin: 6px 6px 0; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__title { font-size: 1.5rem; margin-top: 6px; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__role { margin-top: 4px; font-size: 0.875rem; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__plat,
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__sep { display: none; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .rcard__chips { flex-wrap: nowrap; overflow: hidden; margin: 8px 0 10px; mask-image: linear-gradient(to right, #000 80%, transparent); }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__reader-tab { width: 34px; height: 13px; margin-left: -17px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard { --pad: 14px; --stk-cut: 6px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__tape { --tape-w: 58px; --tape-h: 17px; top: -9px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__cover { margin: 6px 6px 0; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__title { font-size: 1.5rem; margin-top: 6px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__role { margin-top: 4px; font-size: 0.875rem; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__plat,
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__sep { display: none; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__chips { flex-wrap: nowrap; overflow: hidden; margin: 8px 0 10px; mask-image: linear-gradient(to right, #000 80%, transparent); }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__reader-tab { width: 34px; height: 13px; margin-left: -17px; }
 
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__bar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__bar > .work__more { display: none; }
-  .work:is(.is-ribbon, .has-reveal *):not(.is-list) .work__ticks { max-width: none; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__bar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__bar > .work__more { display: none; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__ticks { max-width: none; }
 }
 
 /* LIST on phones: one card per row, compact */

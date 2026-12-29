@@ -5,7 +5,7 @@ project: Personal Website
 tags:
   - notes
   - reference
-last_updated: 2026-12-02
+last_updated: 2026-12-29
 ---
 
 # 📝 Personal Website — Technical Notes
@@ -88,8 +88,11 @@ Domain Change (2026-11-02): Production domain changed in Vercel to `mcleinjeionz
   (2026-11-15: MedRec now has 3 single-size slides; the "single image" wording is outdated.)
 - Student Leader was awarded at graduation, June 2022, the same date as With High Honors; both sit at the end of the newest→oldest order. The Student Journalist card was removed at the owner's request (2026-10-31); its team photo stays in the photo strip.
 
-## 🐢 Performance gotchas (2026-12-02)
-- Never set an inherited custom property on `:root` / `<body>` at scroll time: it restyles the whole page (~2,100 elements, ~70 ms on a throttled phone) and the next `scrollY` / `scrollHeight` read pays for it. Register it with `@property … inherits: false` and read it with `inherit` where needed (see `--grain-level`).
+## 🐢 Performance gotchas (2026-12-02, updated 2026-12-29)
+- Never set an inherited custom property on `:root` / `<body>` at scroll time: it restyles the whole page (~2,100 elements, ~70 ms on a throttled phone) and the next `scrollY` / `scrollHeight` read pays for it. Register it with `@property … inherits: false` and read it with `inherit` where needed (see `--grain-level`, and `--w-shade` / `--w-shade-dir` / `--w-fill` in `styles/work.css` — note `@property` is document-global, so `#work` must not register `--shade` as `<number>` because `styles/loader.css` uses `--shade` as a CSS `transform` string).
+- Do not replace `.work__stage`'s `mask-image` edge fade with a flat `var(--w-paper)` gradient overlay (`::after`) on `(pointer: coarse)`: because `body` carries paper grain, a grainless `#EEF0F4` gradient band produces a visible horizontal seam below `#work-title` (tested and reverted 2026-12-29).
+- When adding `800w` `srcset` thumbnails to `[data-lightbox]` triggers, keep `scripts/core/viewer.js` `bestSource()` floored at `1600w` (`Math.max(1600, ...)`); otherwise `innerWidth * 2` on `390px` phones (`780px`) selects the `800w` thumbnail inside the zoom lightbox.
+- Defer non-forced `ScrollTrigger.refresh()` calls while scrolling is active (`< 220 ms` since last `scroll` event in `scripts/core/motion.js`) and ignore `load` events on `<img>` elements that already declare `width` and `height`, preventing `200+ ms` mid-fling layout freezes when lazy sections/images arrive.
 - WAAPI `composite: 'add'` keeps an animation off the compositor in Chrome; prefer plain transform/opacity keyframes.
 - Profiling recipe: Playwright Chromium, `Emulation.setCPUThrottlingRate` 4, `Input.synthesizeScrollGesture` (touch), trace `devtools.timeline` + `disabled-by-default-devtools.timeline(.stack)`; the stack on big `UpdateLayoutTree` events names the forcing line. Set `sessionStorage['v6-intro'] = '1'` first or the intro gate blocks scrolling.
 

@@ -209,7 +209,6 @@ export function makePeelable(element, { corner = 'br', max = 0 } = {}) {
     const sx = C[1] === 'r' ? -1 : 1;   // inward direction of the corner, screen axes
     const sy = C[0] === 'b' ? -1 : 1;
 
-    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     const flap = document.createElement('span');
     flap.className = 'stk-peel__flap';
     flap.setAttribute('aria-hidden', 'true');
@@ -217,7 +216,7 @@ export function makePeelable(element, { corner = 'br', max = 0 } = {}) {
     face.className = 'stk-peel__face';
     flap.append(face);
     const grip = document.createElement('span');
-    grip.className = 'stk-peel__grip';
+    grip.className = `stk-peel__grip stk-peel__grip--${C}`;
     grip.setAttribute('aria-hidden', 'true');
     el.append(flap, grip);
     el.classList.add('is-peelable');
@@ -233,8 +232,18 @@ export function makePeelable(element, { corner = 'br', max = 0 } = {}) {
     let t0 = null;
     let down = null;
     let last = 0;
+    let ro = null;
+
+    const ensureObserver = () => {
+      if (ro) return;
+      try {
+        ro = new ResizeObserver(() => { if (dragging) return; geo = null; if (el.offsetWidth) measure(); });
+        ro.observe(el);
+      } catch {}
+    };
 
     const measure = () => {
+      ensureObserver();
       const W = el.offsetWidth;
       const H = el.offsetHeight;
       const poly = shapePolygon(el, W, H);
@@ -252,6 +261,8 @@ export function makePeelable(element, { corner = 'br', max = 0 } = {}) {
         : Math.round(Math.min(fineHover() ? 30 : 40, Math.max(12, Math.min(W, H) * 0.56)));
       grip.style.width = `${g}px`;
       grip.style.height = `${g}px`;
+      grip.style.right = 'auto';
+      grip.style.bottom = 'auto';
       const gx = sx > 0 ? K[0] : K[0] - g;
       const gy = sy > 0 ? K[1] : K[1] - g;
       grip.style.left = `${gx - geo.bx}px`;
@@ -424,8 +435,6 @@ export function makePeelable(element, { corner = 'br', max = 0 } = {}) {
     grip.addEventListener('pointercancel', onUp);
     grip.addEventListener('lostpointercapture', onUp);
     grip.addEventListener('dragstart', (e) => e.preventDefault());
-    let ro = null;
-    try { ro = new ResizeObserver(() => { if (dragging) return; geo = null; if (el.offsetWidth) measure(); }); ro.observe(el); } catch {}
 
     const ctl = {
       destroy() {
@@ -792,7 +801,7 @@ function scan(scope) {
       const m = parseFloat(el.getAttribute('data-stk-peel-max'));
       makePeelable(el, { corner: c || 'br', max: m > 0 ? m : 0 });
     });
-    pick('.rcard__tbadge').forEach((el) => makePeelable(el, { corner: 'tr' }));
+    if (fineHover()) pick('.rcard__tbadge').forEach((el) => makePeelable(el, { corner: 'tr' }));
     pick('[data-stk-toss]').forEach((el) => {
       const b = el.getAttribute('data-stk-bounds');
       makeTossable(el, b ? { bounds: b } : {});

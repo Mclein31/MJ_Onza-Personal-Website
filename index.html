@@ -44,6 +44,8 @@
     html.is-intro:not(.intro-armed) [data-intro-hold] { animation: intro-release 1ms linear 6s forwards }
     @keyframes intro-leave   { 1%, 100% { opacity: 0; visibility: hidden; pointer-events: none } }
     @keyframes intro-release { 1%, 100% { opacity: 1; transform: none; visibility: visible } }
+    dialog:not([open]) { display: none }
+    .toast:not(.is-visible) { position: fixed; opacity: 0; pointer-events: none }
   </style>
   <link rel="stylesheet" href="/vendor/lenis/lenis.css">
   <script type="module" src="/scripts/main.js"></script>
@@ -239,9 +241,14 @@
   <link rel="preload" href="/assets/fonts/geist-mono-v6-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/anton-v27-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="/scripts/core/intro.js">
+  <link rel="modulepreload" href="/scripts/core/motion.js">
+  <link rel="modulepreload" href="/vendor/gsap/index.js">
+  <link rel="modulepreload" href="/vendor/gsap/gsap-core.js">
+  <link rel="modulepreload" href="/vendor/gsap/ScrollTrigger.js">
+  <link rel="modulepreload" href="/scripts/design/stickers.js">
   <link rel="modulepreload" href="/scripts/design/reveal.js">
   <link rel="modulepreload" href="/scripts/design/hero.js">
-  <!-- Styles: tokens first, then base, then the shared sticker system (v7), then one file per area (owner in each file header). -->
+  <!-- Styles: above-the-fold + pinned Work runway load synchronously; below-the-fold sections load non-blockingly (synchronous on deep hash links and noscript). -->
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/stickers.css">
@@ -251,16 +258,29 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/hero.css">
   <link rel="stylesheet" href="/styles/work.css">
-  <link rel="stylesheet" href="/styles/about.css">
-  <link rel="stylesheet" href="/styles/journey.css">
-  <link rel="stylesheet" href="/styles/activity.css">
-  <link rel="stylesheet" href="/styles/stack.css">
-  <link rel="stylesheet" href="/styles/recognition.css">
-  <link rel="stylesheet" href="/styles/training.css">
-  <link rel="stylesheet" href="/styles/contact.css">
-  <link rel="stylesheet" href="/styles/footer.css">
-  <link rel="stylesheet" href="/styles/dialogs.css">
-  <link rel="stylesheet" href="/styles/scrollbar.css">
+  <link rel="stylesheet" href="/styles/about.css" media="print" onload="this.media='all'" data-defer-css>
+  <link rel="stylesheet" href="/styles/journey.css" media="print" onload="this.media='all'" data-defer-css>
+  <link rel="stylesheet" href="/styles/activity.css" media="print" onload="this.media='all'" data-defer-css>
+  <link rel="stylesheet" href="/styles/stack.css" media="print" onload="this.media='all'" data-defer-css>
+  <link rel="stylesheet" href="/styles/recognition.css" media="print" onload="this.media='all'" data-defer-css>
+  <link rel="stylesheet" href="/styles/training.css" media="print" onload="this.media='all'" data-defer-css>
+  <link rel="stylesheet" href="/styles/contact.css" media="print" onload="this.media='all'" data-defer-css>
+  <link rel="stylesheet" href="/styles/footer.css" media="print" onload="this.media='all'" data-defer-css>
+  <link rel="stylesheet" href="/styles/dialogs.css" media="print" onload="this.media='all'" data-defer-css>
+  <link rel="stylesheet" href="/styles/scrollbar.css" media="print" onload="this.media='all'" data-defer-css>
+  <script>if(location.hash.length>1)document.querySelectorAll('link[data-defer-css]').forEach(function(l){l.media='all'});</script>
+  <noscript>
+    <link rel="stylesheet" href="/styles/about.css">
+    <link rel="stylesheet" href="/styles/journey.css">
+    <link rel="stylesheet" href="/styles/activity.css">
+    <link rel="stylesheet" href="/styles/stack.css">
+    <link rel="stylesheet" href="/styles/recognition.css">
+    <link rel="stylesheet" href="/styles/training.css">
+    <link rel="stylesheet" href="/styles/contact.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/dialogs.css">
+    <link rel="stylesheet" href="/styles/scrollbar.css">
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -522,7 +542,7 @@
               <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-advancare">
                 <span class="tape tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
                 <span class="tape tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
-                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/advancare-1-1600.webp" srcset="/assets/images/projects/intro-advancare.webp 520w, /assets/images/projects/advancare-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/advancare-1-800.webp" srcset="/assets/images/projects/intro-advancare.webp 520w, /assets/images/projects/advancare-1-800.webp 800w, /assets/images/projects/advancare-1-1600.webp 1600w" sizes="(max-width: 500px) 260px, (max-width: 960px) 48vw, 480px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
                 <div class="rcard__body">
                   <p class="rcard__meta label"><span class="rcard__no"><span class="num">01</span>/05</span><span class="num">2026</span></p>
                   <h3 class="rcard__title" id="rcard-advancare">AdvanCare</h3>
@@ -536,7 +556,7 @@
               <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-medcore">
                 <span class="tape tape--cobalt tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
                 <span class="tape tape--cobalt tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
-                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/medcore-1-1600.webp" srcset="/assets/images/projects/intro-medcore.webp 520w, /assets/images/projects/medcore-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/medcore-1-800.webp" srcset="/assets/images/projects/intro-medcore.webp 520w, /assets/images/projects/medcore-1-800.webp 800w, /assets/images/projects/medcore-1-1600.webp 1600w" sizes="(max-width: 500px) 260px, (max-width: 960px) 48vw, 480px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
                 <div class="rcard__body">
                   <p class="rcard__meta label"><span class="rcard__no"><span class="num">02</span>/05</span><span class="num">2026</span></p>
                   <h3 class="rcard__title" id="rcard-medcore">MedCore</h3>
@@ -550,7 +570,7 @@
               <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-servio">
                 <span class="tape tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
                 <span class="tape tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
-                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/servio-1-1600.webp" srcset="/assets/images/projects/intro-servio.webp 520w, /assets/images/projects/servio-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/servio-1-800.webp" srcset="/assets/images/projects/intro-servio.webp 520w, /assets/images/projects/servio-1-800.webp 800w, /assets/images/projects/servio-1-1600.webp 1600w" sizes="(max-width: 500px) 260px, (max-width: 960px) 48vw, 480px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
                 <div class="rcard__body">
                   <p class="rcard__meta label"><span class="rcard__no"><span class="num">03</span>/05</span><span class="num">2026</span></p>
                   <h3 class="rcard__title" id="rcard-servio">SERVIO</h3>
@@ -564,7 +584,7 @@
               <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-medrec">
                 <span class="tape tape--cobalt tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
                 <span class="tape tape--cobalt tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
-                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/medrec-1-1600.webp" srcset="/assets/images/projects/intro-medrec.webp 520w, /assets/images/projects/medrec-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/medrec-1-800.webp" srcset="/assets/images/projects/intro-medrec.webp 520w, /assets/images/projects/medrec-1-800.webp 800w, /assets/images/projects/medrec-1-1600.webp 1600w" sizes="(max-width: 500px) 260px, (max-width: 960px) 48vw, 480px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
                 <div class="rcard__body">
                   <p class="rcard__meta label"><span class="rcard__no"><span class="num">04</span>/05</span><span class="num">2026</span></p>
                   <h3 class="rcard__title" id="rcard-medrec">MedRec</h3>
@@ -578,7 +598,7 @@
               <article class="rcard stk stk--paper stk--label stk--grain" data-stk-peel="br" aria-labelledby="rcard-mulat">
                 <span class="tape tape--tl rcard__tape rcard__tape--tl" aria-hidden="true"></span>
                 <span class="tape tape--tr rcard__tape rcard__tape--tr" aria-hidden="true"></span>
-                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/mulat-1-1600.webp" srcset="/assets/images/projects/intro-mulat.webp 520w, /assets/images/projects/mulat-1-1600.webp 1600w" sizes="(max-width: 720px) 80vw, 560px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+                <div class="rcard__cover" aria-hidden="true"><img src="/assets/images/projects/mulat-1-800.webp" srcset="/assets/images/projects/intro-mulat.webp 520w, /assets/images/projects/mulat-1-800.webp 800w, /assets/images/projects/mulat-1-1600.webp 1600w" sizes="(max-width: 500px) 260px, (max-width: 960px) 48vw, 480px" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
                 <div class="rcard__body">
                   <p class="rcard__meta label"><span class="rcard__no"><span class="num">05</span>/05</span><span class="num">2026</span></p>
                   <h3 class="rcard__title" id="rcard-mulat">Mulat Media</h3>
@@ -647,7 +667,7 @@
                   <div class="project__slides" data-gallery-track>
                     <div class="project__slide">
                       <button class="project__zoom" type="button" data-lightbox="advancare" aria-label="View larger: Staff console and resident app">
-                        <img src="/assets/images/projects/advancare-1-2400.webp" srcset="/assets/images/projects/advancare-1-1600.webp 1600w, /assets/images/projects/advancare-1-2400.webp 2400w, /assets/images/projects/advancare-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: staff console overview and resident app" width="3200" height="1800" loading="lazy" decoding="async" data-title="Staff console and resident app" data-desc="The LGU overview counts who is waiting for a caregiver, what is in progress, escalated and billed. Beside it, the resident app.">
+                        <img src="/assets/images/projects/advancare-1-2400.webp" srcset="/assets/images/projects/advancare-1-800.webp 800w, /assets/images/projects/advancare-1-1600.webp 1600w, /assets/images/projects/advancare-1-2400.webp 2400w, /assets/images/projects/advancare-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="AdvanCare: staff console overview and resident app" width="3200" height="1800" loading="lazy" decoding="async" data-title="Staff console and resident app" data-desc="The LGU overview counts who is waiting for a caregiver, what is in progress, escalated and billed. Beside it, the resident app.">
                       </button>
                       <p class="project__caption"><span class="label project__fig">Fig. 1.1 <span class="project__fig-of">of 7</span></span> <strong>Staff console and resident app</strong> The LGU overview counts who is waiting for a caregiver, what is in progress, escalated and billed. Beside it, the resident app.</p>
                     </div>
@@ -728,7 +748,7 @@
                   <div class="project__slides" data-gallery-track>
                     <div class="project__slide">
                       <button class="project__zoom" type="button" data-lightbox="medcore" aria-label="View larger: Hospital dashboard and patient app">
-                        <img src="/assets/images/projects/medcore-1-2400.webp" srcset="/assets/images/projects/medcore-1-1600.webp 1600w, /assets/images/projects/medcore-1-2400.webp 2400w, /assets/images/projects/medcore-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: hospital overview dashboard and patient app home" width="3200" height="1800" loading="lazy" decoding="async" data-title="Hospital dashboard and patient app" data-desc="Billing staff see discharge holds, pending HMO authorizations, bed census and receivables at a glance. The patient sees the balance left after coverage.">
+                        <img src="/assets/images/projects/medcore-1-2400.webp" srcset="/assets/images/projects/medcore-1-800.webp 800w, /assets/images/projects/medcore-1-1600.webp 1600w, /assets/images/projects/medcore-1-2400.webp 2400w, /assets/images/projects/medcore-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="MedCore: hospital overview dashboard and patient app home" width="3200" height="1800" loading="lazy" decoding="async" data-title="Hospital dashboard and patient app" data-desc="Billing staff see discharge holds, pending HMO authorizations, bed census and receivables at a glance. The patient sees the balance left after coverage.">
                       </button>
                       <p class="project__caption"><span class="label project__fig">Fig. 2.1 <span class="project__fig-of">of 7</span></span> <strong>Hospital dashboard and patient app</strong> Billing staff see discharge holds, pending HMO authorizations, bed census and receivables at a glance. The patient sees the balance left after coverage.</p>
                     </div>
@@ -811,7 +831,7 @@
                   <div class="project__slides" data-gallery-track>
                     <div class="project__slide">
                       <button class="project__zoom" type="button" data-lightbox="servio" aria-label="View larger: Home and live tracking">
-                        <img src="/assets/images/projects/servio-1-2400.webp" srcset="/assets/images/projects/servio-1-1600.webp 1600w, /assets/images/projects/servio-1-2400.webp 2400w, /assets/images/projects/servio-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: home, live tracking map and chat" width="3200" height="1800" loading="lazy" decoding="async" data-title="Home and live tracking" data-desc="Book a verified helper, then follow them on a real street map of Tuguegarao from accepted to arrived, and message them in the app.">
+                        <img src="/assets/images/projects/servio-1-2400.webp" srcset="/assets/images/projects/servio-1-800.webp 800w, /assets/images/projects/servio-1-1600.webp 1600w, /assets/images/projects/servio-1-2400.webp 2400w, /assets/images/projects/servio-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="SERVIO: home, live tracking map and chat" width="3200" height="1800" loading="lazy" decoding="async" data-title="Home and live tracking" data-desc="Book a verified helper, then follow them on a real street map of Tuguegarao from accepted to arrived, and message them in the app.">
                       </button>
                       <p class="project__caption"><span class="label project__fig">Fig. 3.1 <span class="project__fig-of">of 5</span></span> <strong>Home and live tracking</strong> Book a verified helper, then follow them on a real street map of Tuguegarao from accepted to arrived, and message them in the app.</p>
                     </div>
@@ -942,7 +962,7 @@
                   <div class="project__slides" data-gallery-track>
                     <div class="project__slide">
                       <button class="project__zoom" type="button" data-lightbox="mulat" aria-label="View larger: Front page on every screen">
-                        <img src="/assets/images/projects/mulat-1-2400.webp" srcset="/assets/images/projects/mulat-1-1600.webp 1600w, /assets/images/projects/mulat-1-2400.webp 2400w, /assets/images/projects/mulat-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="Mulat Media: front page on laptop, tablet and phone" width="3200" height="1800" loading="lazy" decoding="async" data-title="Front page on every screen" data-desc="The student newsroom front page on laptop, tablet and phone: masthead, featured story and newsroom photo, laid out for each screen.">
+                        <img src="/assets/images/projects/mulat-1-2400.webp" srcset="/assets/images/projects/mulat-1-800.webp 800w, /assets/images/projects/mulat-1-1600.webp 1600w, /assets/images/projects/mulat-1-2400.webp 2400w, /assets/images/projects/mulat-1-3200.webp 3200w" sizes="(max-width: 960px) 100vw, 60vw" alt="Mulat Media: front page on laptop, tablet and phone" width="3200" height="1800" loading="lazy" decoding="async" data-title="Front page on every screen" data-desc="The student newsroom front page on laptop, tablet and phone: masthead, featured story and newsroom photo, laid out for each screen.">
                       </button>
                       <p class="project__caption"><span class="label project__fig">Fig. 5.1 <span class="project__fig-of">of 3</span></span> <strong>Front page on every screen</strong> The student newsroom front page on laptop, tablet and phone: masthead, featured story and newsroom photo, laid out for each screen.</p>
                     </div>
@@ -1120,7 +1140,7 @@
                 <figure class="journey__figure journey__polaroid" data-journey-photo style="--photo-r: 2deg">
                   <span class="tape tape--top journey__tape journey__tape--photo" data-journey-tape data-tape-dir="left" aria-hidden="true"></span>
                   <span class="journey__photo-frame">
-                    <img class="journey__img journey__img--code" src="/assets/images/journey-first-code.webp" alt="Laptop in the dark running VS Code with HTML and CSS files side by side" width="1600" height="1143" loading="lazy" decoding="async">
+                    <img class="journey__img journey__img--code" src="/assets/images/journey-first-code.webp" srcset="/assets/images/journey-first-code-800.webp 800w, /assets/images/journey-first-code.webp 1600w" sizes="(max-width: 480px) 256px, (max-width: 960px) calc(100vw - 134px), 34vw" alt="Laptop in the dark running VS Code with HTML and CSS files side by side" width="1600" height="1143" loading="lazy" decoding="async">
                   </span>
                 </figure>
               </div>
@@ -1146,7 +1166,7 @@
                 <figure class="journey__figure journey__polaroid" data-journey-photo style="--photo-r: -2.2deg">
                   <span class="tape tape--top journey__tape journey__tape--photo" data-journey-tape data-tape-dir="right" aria-hidden="true"></span>
                   <span class="journey__photo-frame">
-                    <img class="journey__img journey__img--portrait" src="/assets/images/journey-portrait.webp" alt="McLein Jei Onza in a black shirt taking a mirror photo" width="1536" height="1024" loading="lazy" decoding="async">
+                    <img class="journey__img journey__img--portrait" src="/assets/images/journey-portrait.webp" srcset="/assets/images/journey-portrait-800.webp 800w, /assets/images/journey-portrait.webp 1536w" sizes="(max-width: 480px) 256px, (max-width: 960px) calc(100vw - 134px), 34vw" alt="McLein Jei Onza in a black shirt taking a mirror photo" width="1536" height="1024" loading="lazy" decoding="async">
                   </span>
                 </figure>
               </div>
@@ -1172,7 +1192,7 @@
                 <figure class="journey__figure journey__polaroid" data-journey-photo style="--photo-r: 1.8deg">
                   <span class="tape tape--top journey__tape journey__tape--photo" data-journey-tape data-tape-dir="left" aria-hidden="true"></span>
                   <span class="journey__photo-frame">
-                    <img class="journey__img" src="/assets/images/trainings/dti-yep-pitch-medcore.webp" alt="Pitching MedCore at the DTI Youth Entrepreneurship Program" width="1800" height="1012" loading="lazy" decoding="async">
+                    <img class="journey__img" src="/assets/images/trainings/dti-yep-pitch-medcore.webp" srcset="/assets/images/trainings/dti-yep-pitch-medcore-800.webp 800w, /assets/images/trainings/dti-yep-pitch-medcore.webp 1800w" sizes="(max-width: 480px) 256px, (max-width: 960px) calc(100vw - 134px), 34vw" alt="Pitching MedCore at the DTI Youth Entrepreneurship Program" width="1800" height="1012" loading="lazy" decoding="async">
                   </span>
                 </figure>
               </div>
@@ -1198,7 +1218,7 @@
                 <figure class="journey__figure journey__polaroid" data-journey-photo style="--photo-r: -1.9deg">
                   <span class="tape tape--top journey__tape journey__tape--photo" data-journey-tape data-tape-dir="right" aria-hidden="true"></span>
                   <span class="journey__photo-frame">
-                    <img class="journey__img" src="/assets/images/projects/mulat-1-1600.webp" alt="Mulat Media on laptop, tablet and phone" width="1600" height="900" loading="lazy" decoding="async">
+                    <img class="journey__img" src="/assets/images/projects/mulat-1-1600.webp" srcset="/assets/images/projects/intro-mulat.webp 520w, /assets/images/projects/mulat-1-800.webp 800w, /assets/images/projects/mulat-1-1600.webp 1600w" sizes="(max-width: 480px) 256px, (max-width: 960px) calc(100vw - 134px), 34vw" alt="Mulat Media on laptop, tablet and phone" width="1600" height="900" loading="lazy" decoding="async">
                   </span>
                 </figure>
               </div>
@@ -1224,7 +1244,7 @@
                 <figure class="journey__figure journey__polaroid" data-journey-photo style="--photo-r: 2.1deg">
                   <span class="tape tape--top journey__tape journey__tape--photo" data-journey-tape data-tape-dir="left" aria-hidden="true"></span>
                   <span class="journey__photo-frame">
-                    <img class="journey__img" src="/assets/images/awards/cih-2026-check.webp" alt="Holding the 2nd place prize check at Cagayan Innovation Hack 2026" width="1600" height="900" loading="lazy" decoding="async">
+                    <img class="journey__img" src="/assets/images/awards/cih-2026-check.webp" srcset="/assets/images/awards/cih-2026-check-800.webp 800w, /assets/images/awards/cih-2026-check.webp 1600w" sizes="(max-width: 480px) 256px, (max-width: 960px) calc(100vw - 134px), 34vw" alt="Holding the 2nd place prize check at Cagayan Innovation Hack 2026" width="1600" height="900" loading="lazy" decoding="async">
                   </span>
                 </figure>
               </div>
@@ -1251,28 +1271,28 @@
                   <figure class="journey__print journey__print--1" data-journey-print style="--print-r: -4.2deg">
                     <span class="tape tape--tl journey__tape journey__tape--print" data-journey-tape data-tape-dir="left" aria-hidden="true"></span>
                     <span class="journey__print-frame">
-                      <img class="journey__img" src="/assets/images/projects/intro-advancare.webp" srcset="/assets/images/projects/intro-advancare.webp 520w, /assets/images/projects/advancare-1-1600.webp 1600w" sizes="(max-width: 960px) 46vw, 22vw" alt="AdvanCare staff console and resident app" width="520" height="293" loading="lazy" decoding="async">
+                      <img class="journey__img" src="/assets/images/projects/intro-advancare.webp" srcset="/assets/images/projects/intro-advancare.webp 520w, /assets/images/projects/advancare-1-800.webp 800w, /assets/images/projects/advancare-1-1600.webp 1600w" sizes="(max-width: 960px) 40vw, 18vw" alt="AdvanCare staff console and resident app" width="520" height="293" loading="lazy" decoding="async">
                     </span>
                     <span class="journey__print-cap" aria-hidden="true">AdvanCare</span>
                   </figure>
                   <figure class="journey__print journey__print--2" data-journey-print style="--print-r: 3.4deg">
                     <span class="tape tape--tr tape--cobalt journey__tape journey__tape--print" data-journey-tape data-tape-dir="right" aria-hidden="true"></span>
                     <span class="journey__print-frame">
-                      <img class="journey__img" src="/assets/images/projects/intro-medcore.webp" srcset="/assets/images/projects/intro-medcore.webp 520w, /assets/images/projects/medcore-1-1600.webp 1600w" sizes="(max-width: 960px) 46vw, 22vw" alt="MedCore hospital billing dashboard and patient companion app" width="520" height="293" loading="lazy" decoding="async">
+                      <img class="journey__img" src="/assets/images/projects/intro-medcore.webp" srcset="/assets/images/projects/intro-medcore.webp 520w, /assets/images/projects/medcore-1-800.webp 800w, /assets/images/projects/medcore-1-1600.webp 1600w" sizes="(max-width: 960px) 40vw, 18vw" alt="MedCore hospital billing dashboard and patient companion app" width="520" height="293" loading="lazy" decoding="async">
                     </span>
                     <span class="journey__print-cap" aria-hidden="true">MedCore</span>
                   </figure>
                   <figure class="journey__print journey__print--3" data-journey-print style="--print-r: 2.8deg">
                     <span class="tape tape--bl tape--cobalt journey__tape journey__tape--print" data-journey-tape data-tape-dir="left" aria-hidden="true"></span>
                     <span class="journey__print-frame">
-                      <img class="journey__img" src="/assets/images/projects/intro-servio.webp" srcset="/assets/images/projects/intro-servio.webp 520w, /assets/images/projects/servio-1-1600.webp 1600w" sizes="(max-width: 960px) 46vw, 22vw" alt="SERVIO local services home, live tracking and chat on mobile" width="520" height="293" loading="lazy" decoding="async">
+                      <img class="journey__img" src="/assets/images/projects/intro-servio.webp" srcset="/assets/images/projects/intro-servio.webp 520w, /assets/images/projects/servio-1-800.webp 800w, /assets/images/projects/servio-1-1600.webp 1600w" sizes="(max-width: 960px) 40vw, 18vw" alt="SERVIO local services home, live tracking and chat on mobile" width="520" height="293" loading="lazy" decoding="async">
                     </span>
                     <span class="journey__print-cap" aria-hidden="true">SERVIO</span>
                   </figure>
                   <figure class="journey__print journey__print--4" data-journey-print style="--print-r: -3.2deg">
                     <span class="tape tape--br journey__tape journey__tape--print" data-journey-tape data-tape-dir="right" aria-hidden="true"></span>
                     <span class="journey__print-frame">
-                      <img class="journey__img" src="/assets/images/projects/intro-medrec.webp" srcset="/assets/images/projects/intro-medrec.webp 520w, /assets/images/projects/medrec-1-1600.webp 1600w" sizes="(max-width: 960px) 46vw, 22vw" alt="MedRec Medical ID, records list and QR share pass" width="520" height="293" loading="lazy" decoding="async">
+                      <img class="journey__img" src="/assets/images/projects/intro-medrec.webp" srcset="/assets/images/projects/intro-medrec.webp 520w, /assets/images/projects/medrec-1-800.webp 800w, /assets/images/projects/medrec-1-1600.webp 1600w" sizes="(max-width: 960px) 40vw, 18vw" alt="MedRec Medical ID, records list and QR share pass" width="520" height="293" loading="lazy" decoding="async">
                     </span>
                     <span class="journey__print-cap" aria-hidden="true">MedRec</span>
                   </figure>
@@ -1301,7 +1321,7 @@
                 <figure class="journey__figure journey__polaroid" data-journey-photo style="--photo-r: 1.6deg">
                   <span class="tape tape--top journey__tape journey__tape--photo" data-journey-tape data-tape-dir="right" aria-hidden="true"></span>
                   <span class="journey__photo-frame">
-                    <img class="journey__img" src="/assets/images/journey-workspace.webp" alt="My desk with MedCore code, a mobile app simulator and the staff dashboard on screen" width="1600" height="900" loading="lazy" decoding="async">
+                    <img class="journey__img" src="/assets/images/journey-workspace.webp" srcset="/assets/images/journey-workspace-800.webp 800w, /assets/images/journey-workspace.webp 1600w" sizes="(max-width: 480px) 256px, (max-width: 960px) calc(100vw - 134px), 34vw" alt="My desk with MedCore code, a mobile app simulator and the staff dashboard on screen" width="1600" height="900" loading="lazy" decoding="async">
                   </span>
                 </figure>
                 <span class="deco deco--md journey__tool-sticker" data-stk-slap data-stk-toss style="--r: 7deg" aria-hidden="true"><img src="/assets/stickers/deco/db-cylinder.svg" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
@@ -1720,7 +1740,7 @@
             <span class="tape tape--tr" aria-hidden="true"></span>
             <span class="stk stk--burst stk--cobalt recognition__burst" style="--r:7deg" data-proof-burst aria-hidden="true"><span>2nd Place</span><small>2026</small></span>
             <button type="button" class="recognition__trigger" data-lightbox="recognition" aria-label="View photo: 2nd place, Cagayan Innovation Hack 2026">
-              <img src="/assets/images/awards/cih-2026-check.webp" alt="Holding the 2nd place prize check at Cagayan Innovation Hack 2026" width="1600" height="900" loading="lazy" decoding="async" data-title="Cagayan Innovation Hack 2026, 2nd Place" data-desc="Final Pitch, October 19, 2026. AdvanCare took second place and a ₱10,000 prize at the iHub Innovation Hub event.">
+              <img src="/assets/images/awards/cih-2026-check.webp" srcset="/assets/images/awards/cih-2026-check-800.webp 800w, /assets/images/awards/cih-2026-check.webp 1600w" sizes="(max-width: 860px) 92vw, 46vw" alt="Holding the 2nd place prize check at Cagayan Innovation Hack 2026" width="1600" height="900" loading="lazy" decoding="async" data-title="Cagayan Innovation Hack 2026, 2nd Place" data-desc="Final Pitch, October 19, 2026. AdvanCare took second place and a ₱10,000 prize at the iHub Innovation Hub event.">
             </button>
           </div>
           <div class="recognition__entry">
@@ -1738,7 +1758,7 @@
             <span class="stk stk--burst stk--cobalt recognition__burst" style="--r:6deg" data-proof-burst aria-hidden="true"><span>Pitch Perfect</span></span>
             <span class="stk stk--burst stk--navy recognition__burst recognition__burst--second" style="--r:-6deg" data-proof-burst aria-hidden="true"><span>Silent Billionaire</span></span>
             <button type="button" class="recognition__trigger" data-lightbox="recognition" aria-label="View certificates: Pitch Perfect and Silent Billionaire">
-              <img src="/assets/images/awards/cert-pitch-and-silent-billionaire.webp" alt="Pitch Perfect and Silent Billionaire certificates" width="1800" height="1012" loading="lazy" decoding="async" data-title="Pitch Perfect &amp; Silent Billionaire" data-desc="Certificates of Recognition from DTI Region 02 for the MedCore pitch and exceptional impact during the Youth Entrepreneurship Program.">
+              <img src="/assets/images/awards/cert-pitch-and-silent-billionaire.webp" srcset="/assets/images/awards/cert-pitch-and-silent-billionaire-800.webp 800w, /assets/images/awards/cert-pitch-and-silent-billionaire.webp 1800w" sizes="(max-width: 860px) 92vw, 46vw" alt="Pitch Perfect and Silent Billionaire certificates" width="1800" height="1012" loading="lazy" decoding="async" data-title="Pitch Perfect &amp; Silent Billionaire" data-desc="Certificates of Recognition from DTI Region 02 for the MedCore pitch and exceptional impact during the Youth Entrepreneurship Program.">
             </button>
           </div>
           <div class="recognition__entry">
@@ -1789,7 +1809,7 @@
             <span class="tape tape--tl" aria-hidden="true"></span>
             <span class="tape tape--tr" aria-hidden="true"></span>
             <button type="button" class="training__trigger" data-lightbox="training" aria-label="View photo: Pitching MedCore">
-              <img src="/assets/images/trainings/dti-yep-pitch-medcore.webp" alt="Pitching MedCore, an AI-powered healthcare optimization concept" width="1800" height="1012" loading="lazy" decoding="async" data-title="Pitching MedCore" data-desc="Pitching MedCore, an AI-powered healthcare optimization concept.">
+              <img src="/assets/images/trainings/dti-yep-pitch-medcore.webp" srcset="/assets/images/trainings/dti-yep-pitch-medcore-800.webp 800w, /assets/images/trainings/dti-yep-pitch-medcore.webp 1800w" sizes="(max-width: 720px) 92vw, 45vw" alt="Pitching MedCore, an AI-powered healthcare optimization concept" width="1800" height="1012" loading="lazy" decoding="async" data-title="Pitching MedCore" data-desc="Pitching MedCore, an AI-powered healthcare optimization concept.">
             </button>
           </div>
           <figcaption class="training__caption label">The MedCore pitch</figcaption>
@@ -1965,12 +1985,7 @@
                     <stop offset="75%" stop-color="#8793B0"/>
                     <stop offset="100%" stop-color="#485370"/>
                   </radialGradient>
-                  <filter id="lace-sheen-blur" x="-30%" y="-10%" width="160%" height="120%">
-                    <feGaussianBlur stdDeviation="4"/>
-                  </filter>
-                  <filter id="lace-fold-blur" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="2.4"/>
-                  </filter>
+                  <path id="lace-sheen-p" data-lace-sheen d="M94 20 C112 54, 118 118, 120 194"/>
                   <path id="lace-under-text-p" d="M81 58 C87 100, 97 142, 109 182"/>
                   <path id="lace-main-text-p" data-lace-text d="M98 25 C113 62, 118 112, 120 170"/>
                 </defs>
@@ -1979,8 +1994,9 @@
                 <g class="lanyard__back-arch" clip-path="url(#lace-above-mat)">
                   <g clip-path="url(#lace-back-arch-clip)">
                     <rect x="0" y="6" width="94" height="54" fill="url(#lace-back-arch-g)"/>
-                    <!-- Soft blurred fold shadow strictly inside the back ribbon silhouette -->
-                    <path d="M66 11 C78 14, 86 27, 88 46" fill="none" stroke="#060D32" stroke-opacity="0.32" stroke-width="9" transform="translate(-3.5 1.5)" filter="url(#lace-fold-blur)"/>
+                    <!-- Soft feathered fold shadow strictly inside the back ribbon silhouette (filter-free) -->
+                    <path d="M66 11 C78 14, 86 27, 88 46" fill="none" stroke="#060D32" stroke-opacity="0.14" stroke-width="14" stroke-linecap="round" transform="translate(-3.5 1.5)"/>
+                    <path d="M66 11 C78 14, 86 27, 88 46" fill="none" stroke="#060D32" stroke-opacity="0.20" stroke-width="7.5" stroke-linecap="round" transform="translate(-3.5 1.5)"/>
                   </g>
                 </g>
 
@@ -1990,15 +2006,17 @@
                   <text dy="3.8" fill="rgb(225 233 255 / 0.38)" font-family="var(--display)" font-size="11.6" letter-spacing="1.6">
                     <textPath href="#lace-under-text-p" startOffset="6%">CAGAYAN STATE</textPath>
                   </text>
-                  <!-- Soft ambient occlusion along the overlap with the front ply -->
-                  <path d="M88 46 C91 74, 96 134, 98 190" fill="none" stroke="#040922" stroke-opacity="0.45" stroke-width="9" transform="translate(-2 1)" filter="url(#lace-fold-blur)"/>
+                  <!-- Soft feathered ambient occlusion along the overlap with the front ply (filter-free) -->
+                  <path d="M88 46 C91 74, 96 134, 98 190" fill="none" stroke="#040922" stroke-opacity="0.19" stroke-width="14" stroke-linecap="round" transform="translate(-2 1)"/>
+                  <path d="M88 46 C91 74, 96 134, 98 190" fill="none" stroke="#040922" stroke-opacity="0.26" stroke-width="7.5" stroke-linecap="round" transform="translate(-2 1)"/>
                 </g>
 
                 <!-- 3. Continuous unbroken 20mm front satin-polyester ribbon (raw hem folded on the back so front has zero cut lines) -->
                 <g clip-path="url(#lace-front-ply-clip)">
                   <rect x="62" y="4" width="90" height="200" fill="url(#lace-front-g)"/>
-                  <!-- Soft longitudinal satin fabric highlight down the center of the ribbon -->
-                  <path data-lace-sheen d="M94 20 C112 54, 118 118, 120 194" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="14" stroke-linecap="round" filter="url(#lace-sheen-blur)"/>
+                  <!-- Soft longitudinal satin fabric highlight down the center of the ribbon (2-pass feathered stroke, zero Gaussian blur) -->
+                  <use href="#lace-sheen-p" fill="none" stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="22" stroke-linecap="round"/>
+                  <use href="#lace-sheen-p" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="11" stroke-linecap="round"/>
                   <!-- Bold crisp sublimated lettering fitting cleanly above the silver rivet -->
                   <text dy="4.2" fill="#FFFFFF" stroke="#0D1B5E" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill" font-family="var(--display)" font-size="12.5" letter-spacing="1.25">
                     <textPath href="#lace-main-text-p" startOffset="4%">MCLEIN JEI ONZA · CSU</textPath>
@@ -2092,7 +2110,7 @@
                       </div>
                       <div class="idcard__photo-wrap">
                         <span class="idcard__photo">
-                          <img src="/assets/images/portrait.webp" alt="ID photo" width="1000" height="874" loading="lazy" decoding="async" draggable="false">
+                          <img src="/assets/images/portrait.webp" srcset="/assets/images/portrait-480.webp 480w, /assets/images/portrait.webp 1000w" sizes="140px" alt="ID photo" width="1000" height="874" loading="lazy" decoding="async" draggable="false">
                         </span>
                         <svg class="idcard__seal" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
                           <circle cx="36" cy="36" r="32" fill="rgb(252 253 255 / 0.72)" stroke="currentColor" stroke-width="2"/>

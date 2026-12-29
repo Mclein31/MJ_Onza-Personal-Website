@@ -22,11 +22,11 @@
   align-items: center;
 }
 
-/* ---- Wooden frame: mitred stiles (::before / ::after) with SVG wood grain ---- */
+/* ---- Wooden frame: mitred stiles (::before / ::after) with pre-baked seamless wood grain ---- */
 .stack__board {
   --frame: clamp(9px, 1vw, 15px);
-  --woodH: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='48'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .42' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .27 0 0 0 0 .14 0 0 0 0 .05 2.4 0 0 0 -.95'/%3E%3C/filter%3E%3Crect width='600' height='48' filter='url(%23w)'/%3E%3C/svg%3E");
-  --woodV: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='600'%3E%3Cfilter id='v' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42 .004' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .27 0 0 0 0 .14 0 0 0 0 .05 2.4 0 0 0 -.95'/%3E%3C/filter%3E%3Crect width='48' height='600' filter='url(%23v)'/%3E%3C/svg%3E");
+  --woodH: url('/assets/texture/stack/wood-h.webp');
+  --woodV: url('/assets/texture/stack/wood-v.webp');
   grid-column: 1 / -1;
   position: relative;
   min-width: 0;
@@ -37,7 +37,7 @@
   background-image:
     linear-gradient(180deg, rgb(255 234 206 / .32), rgb(255 234 206 / 0) 24%, rgb(255 234 206 / 0) 76%, rgb(var(--cork-ink) / .34)),
     var(--woodH);
-  background-size: auto, 600px 48px;
+  background-size: auto, 300px 48px;
   box-shadow:
     inset 0 1px 0 rgb(255 238 214 / .42),
     0 0 0 1px rgb(60 30 8 / .52),
@@ -54,7 +54,7 @@
   background-image:
     linear-gradient(90deg, rgb(255 234 206 / .32), rgb(255 234 206 / 0) 30%, rgb(255 234 206 / 0) 70%, rgb(var(--cork-ink) / .34)),
     var(--woodV);
-  background-size: var(--frame) 100%, 48px 600px;
+  background-size: var(--frame) 100%, 48px 300px;
   background-repeat: no-repeat, repeat;
   pointer-events: none;
 }
@@ -67,11 +67,9 @@
   clip-path: polygon(100% 0, 100% 100%, calc(100% - var(--frame)) calc(100% - var(--frame)), calc(100% - var(--frame)) var(--frame));
 }
 
-/* ---- Warm cork surface: layered matte granules + recessed inner frame shadow ---- */
+/* ---- Warm cork surface: pre-baked matte granule tile + studio lighting + recessed inner frame shadow ---- */
 .stack__cork {
-  --grainC: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' result='d' values='0 0 0 0 .38 0 0 0 0 .22 0 0 0 0 .09 3.4 0 0 0 -1.72'/%3E%3CfeColorMatrix in='n' result='l' values='0 0 0 0 .97 0 0 0 0 .84 0 0 0 0 .62 -3.4 0 0 0 1.42'/%3E%3CfeMerge%3E%3CfeMergeNode in='l'/%3E%3CfeMergeNode in='d'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23c)'/%3E%3C/svg%3E");
-  --chunks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='263' height='263'%3E%3Cfilter id='k' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16' numOctaves='2' seed='4' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' result='d' values='0 0 0 0 .44 0 0 0 0 .27 0 0 0 0 .12 2.2 0 0 0 -1.02'/%3E%3CfeColorMatrix in='n' result='l' values='0 0 0 0 .92 0 0 0 0 .76 0 0 0 0 .53 -2.2 0 0 0 .98'/%3E%3CfeMerge%3E%3CfeMergeNode in='l'/%3E%3CfeMergeNode in='d'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='263' height='263' filter='url(%23k)'/%3E%3C/svg%3E");
-  --specks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='317' height='317'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42' numOctaves='2' seed='23' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 .2 0 0 0 0 .11 0 0 0 0 .04 16 0 0 0 -11.1'/%3E%3C/filter%3E%3Crect width='317' height='317' filter='url(%23s)'/%3E%3C/svg%3E");
+  --cork-tex: url('/assets/texture/stack/cork.webp');
   position: relative;
   display: grid;
   grid-template-rows: auto auto;
@@ -80,13 +78,11 @@
   border-radius: 2px;
   background-color: #C59563;
   background-image:
-    var(--specks),
-    var(--grainC),
-    var(--chunks),
     radial-gradient(75% 65% at 18% 14%, rgb(255 232 196 / .24), rgb(255 232 196 / 0) 70%),
-    radial-gradient(65% 75% at 86% 90%, rgb(var(--cork-ink) / .16), rgb(var(--cork-ink) / 0) 72%);
-  background-size: 317px 317px, 180px 180px, 263px 263px, auto, auto;
-  background-position: 41px 17px, 0 0, 93px 61px, 0 0, 0 0;
+    radial-gradient(65% 75% at 86% 90%, rgb(var(--cork-ink) / .16), rgb(var(--cork-ink) / 0) 72%),
+    var(--cork-tex);
+  background-size: auto, auto, 256px 256px;
+  background-position: 0 0, 0 0, 0 0;
   box-shadow:
     inset 0 0 0 1px rgb(var(--cork-ink) / .45),
     inset 0 5px 8px -2px rgb(var(--cork-ink) / .56),
@@ -174,6 +170,9 @@
   filter:
     drop-shadow(1px 1.5px 0 rgb(var(--cork-ink) / .24))
     drop-shadow(2px 6px 6px rgb(var(--cork-ink) / .38));
+}
+@media (pointer: coarse) {
+  .stack__letter { filter: drop-shadow(2px 5px 5px rgb(var(--cork-ink) / .44)); }
 }
 .stack__word > .stack__letter:first-child {
   margin-left: calc(-1 * var(--bleed));
@@ -830,10 +829,10 @@
   opacity: 0;
   transform: translate3d(-9999px, -9999px, 0) scale(.92);
   transition: opacity 130ms var(--ease-out), transform 170ms var(--ease-out);
-  will-change: transform, opacity;
 }
 .stack__tip.is-show {
   opacity: 1;
+  will-change: transform, opacity;
 }
 
 /* ---- Interaction states (compositor-only: transform & opacity) ---- */

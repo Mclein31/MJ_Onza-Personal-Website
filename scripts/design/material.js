@@ -54,6 +54,19 @@ function initDial() {
 
 export function init() {
   if (started) return;
+  try {
+    if (matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches) {
+      const fineMQ = matchMedia('(pointer: fine)');
+      const onFine = (e) => {
+        if (!e.matches || started) return;
+        fineMQ.removeEventListener('change', onFine);
+        started = true;
+        try { initDial(); } catch {}
+      };
+      fineMQ.addEventListener('change', onFine);
+      return;
+    }
+  } catch {}
   started = true;
   try { initDial(); } catch (err) { console.warn('[material] dial failed:', err); }
 }

@@ -241,12 +241,6 @@ function initContactDesk() {
   const counters = initStatCounters(section);
   initTearTicket(section);
 
-  // Envelope open class synced when the message dialog opens from it
-  if (envelope) {
-    document.addEventListener('message:open', () => envelope.classList.add('is-open'));
-    document.addEventListener('message:close', () => envelope.classList.remove('is-open'));
-  }
-
   /** Crisp rubber-stamp thump micro-shake on the stamp sheet only. */
   const deskShake = (intensity = 1) => {
     if (reducedMotion() || !stampSheet) return;
@@ -443,13 +437,17 @@ function initLanyard(section) {
   let drag = null;       // { id, px, py, start, theta0, samples: [{t, a}] }
   let inView = false;
   let lastNudge = 0;
+  let lastClothDeg = 0;
 
   const RAD = 180 / Math.PI;
   const DEG = Math.PI / 180;
 
   const updateCloth = (deg) => {
     if (!frontClipPath) return;
-    const r = deg * DEG;
+    const qDeg = Math.abs(deg) < 0.05 ? 0 : Math.round(deg * 6) / 6;
+    if (qDeg === lastClothDeg) return;
+    lastClothDeg = qDeg;
+    const r = qDeg * DEG;
     const c = Math.cos(r);
     const s = Math.sin(r);
     // Pivot on the mat's top edge is (104, 46); rest D-ring centre is (120, 198) -> offset (16, 152)
@@ -932,8 +930,41 @@ export function init() {
     document.addEventListener('message:sent', () => { clearErrors(); resetSubmitLabel(); });
     document.addEventListener('message:error', resetSubmitLabel);
 
-    initMagnetic();
-    initContactDesk();
-    initStickerSlaps();
+    const envelope = document.querySelector('#contact [data-envelope]');
+    if (envelope) {
+      document.addEventListener('message:open', () => envelope.classList.add('is-open'));
+      document.addEventListener('message:close', () => envelope.classList.remove('is-open'));
+    }
+
+    let deskStarted = false;
+    const startDesk = () => {
+      if (deskStarted) return;
+      deskStarted = true;
+      initMagnetic();
+      initContactDesk();
+      initStickerSlaps();
+    };
+
+    const contactSection = document.querySelector('#contact');
+    if (!contactSection || typeof IntersectionObserver !== 'function' || location.hash === '#contact') {
+      startDesk();
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          startDesk();
+        },
+        { rootMargin: '420px 0px', threshold: 0 },
+      );
+      io.observe(contactSection);
+      document.addEventListener('nav:change', (e) => {
+        if (e.detail?.id === 'contact') { io.disconnect(); startDesk(); }
+      });
+      document.addEventListener('click', (e) => {
+        const a = e.target instanceof Element ? e.target.closest('a[href*="#contact"]') : null;
+        if (a) { io.disconnect(); startDesk(); }
+      }, true);
+    }
   } catch {}
 }

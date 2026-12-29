@@ -135,7 +135,20 @@ html.is-menu-open .site-header { transform: none; }
 .brandmark__l--n { --y: .038em;  --tx-x: -.4em; --tx-y: 2.1em; }
 
 /* hover (header only): the letters lift one after another and the N's corner lifts a little further */
-.site-header__brand .brandmark__l { transition: translate 300ms var(--ease-spring); }
+.site-header__brand .brandmark__l {
+  /* At 22-26px header height, .1em radius is ~2.4px (<1px per 22.5deg step), so 16 copies look identical to 48 */
+  --ring:
+    .1em 0 0 var(--cut), .0924em .0383em 0 var(--cut), .0707em .0707em 0 var(--cut), .0383em .0924em 0 var(--cut),
+    0 .1em 0 var(--cut), -.0383em .0924em 0 var(--cut), -.0707em .0707em 0 var(--cut), -.0924em .0383em 0 var(--cut),
+    -.1em 0 0 var(--cut), -.0924em -.0383em 0 var(--cut), -.0707em -.0707em 0 var(--cut), -.0383em -.0924em 0 var(--cut),
+    0 -.1em 0 var(--cut), .0383em -.0924em 0 var(--cut), .0707em -.0707em 0 var(--cut), .0924em -.0383em 0 var(--cut);
+  transition: translate 300ms var(--ease-spring);
+}
+@media (pointer: coarse) {
+  .brandmark__l {
+    filter: drop-shadow(0 min(.065em, 5px) min(.085em, 8px) rgb(14 26 79 / .30));
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .site-header__brand:hover .brandmark__l { translate: 0 calc(var(--y) - .075em); }
   .site-header__brand:hover .brandmark__l--n { --tx-peel: .28; }

@@ -13,16 +13,22 @@
 export const EAGER_AREAS = ['reveal', 'hero', 'contact', 'scrollbar'];
 
 export const LAZY_AREAS = [
-  { name: 'work', selector: '#work', rootMargin: '900px 0px' },
-  { name: 'about', selector: '#about', rootMargin: '800px 0px' },
-  { name: 'journey', selector: '#journey', rootMargin: '800px 0px' },
-  { name: 'activity', selector: '#activity, [data-activity]', rootMargin: '1100px 0px' },
-  { name: 'stack', selector: '#stack, [data-schema]', rootMargin: '800px 0px' },
-  { name: 'footer', selector: 'footer, [data-wordmark]', rootMargin: '800px 0px' },
+  { name: 'work', selector: '#work', rootMargin: '0px 0px -24px 0px' },
+  { name: 'about', selector: '#about', rootMargin: '360px 0px' },
+  { name: 'journey', selector: '#journey', rootMargin: '360px 0px' },
+  { name: 'activity', selector: '#activity, [data-activity]', rootMargin: '480px 0px' },
+  { name: 'stack', selector: '#stack, [data-schema]', rootMargin: '360px 0px' },
+  { name: 'proof', selector: '#recognition, #training', rootMargin: '420px 0px' },
+  { name: 'footer', selector: 'footer, [data-wordmark]', rootMargin: '360px 0px' },
 ];
 
 const ALL_AREAS = new Set([...EAGER_AREAS, ...LAZY_AREAS.map((a) => a.name)]);
 const loaded = new Map();
+let watchingScrollbarPointer = false;
+
+const hasFinePointer = () => {
+  try { return matchMedia('(pointer: fine)').matches; } catch { return true; }
+};
 
 /**
  * Idempotently imports `./${name}.js` and runs its `init()` once.
@@ -30,6 +36,21 @@ const loaded = new Map();
  */
 export function loadDesignArea(name) {
   if (!ALL_AREAS.has(name)) return Promise.resolve(null);
+  if (name === 'scrollbar' && !hasFinePointer()) {
+    if (!watchingScrollbarPointer) {
+      watchingScrollbarPointer = true;
+      try {
+        const fineMQ = matchMedia('(pointer: fine)');
+        const onFine = (e) => {
+          if (!e.matches) return;
+          fineMQ.removeEventListener('change', onFine);
+          loadDesignArea('scrollbar');
+        };
+        fineMQ.addEventListener('change', onFine);
+      } catch {}
+    }
+    return Promise.resolve(null);
+  }
   if (loaded.has(name)) return loaded.get(name);
   const p = (async () => {
     const mod = await import(`./${name}.js`);
@@ -117,9 +138,22 @@ export function observeDesignAreas({ onLoaded, onError } = {}) {
     if (name) trigger(name);
   };
 
+  const onClick = (e) => {
+    const a = e.target instanceof Element ? e.target.closest('a[href*="#"]') : null;
+    if (!a) return;
+    const raw = a.getAttribute('href') || '';
+    const idx = raw.indexOf('#');
+    if (idx < 0) return;
+    const id = decodeURIComponent(raw.slice(idx + 1));
+    const name = areaForTarget(id);
+    if (name) trigger(name);
+  };
+
+  document.addEventListener('click', onClick, true);
   document.addEventListener('nav:change', onNav);
   window.addEventListener('hashchange', onHash);
   cleanups.push(() => {
+    document.removeEventListener('click', onClick, true);
     document.removeEventListener('nav:change', onNav);
     window.removeEventListener('hashchange', onHash);
   });

@@ -160,7 +160,7 @@ function buildStrips(section) {
         img.width = 16;
         img.height = 16;
         img.decoding = 'async';
-        img.loading = 'eager';
+        img.loading = 'lazy';
         img.addEventListener('error', () => { badge.replaceChildren(makeInitial()); }, { once: true });
         badge.append(img);
       } else {
@@ -348,11 +348,12 @@ function createRibbon(section, strips) {
       // only cards about to turn edge-on fade, so nothing pops at the visibility cut
       const op = Math.round(clamp((100 - abs) / 24, 0, 1) * 20) / 20;
       if (op !== it._op) { it.style.opacity = String(op); it._op = op; }
-      // turned cards darken in cool navy, quantized to coarse steps so inherited --shade rarely invalidates card subtrees
+      // turned cards darken in cool navy; --w-shade is registered non-inherited on .rcard so its ~55 children never restyle
+      const card = cards[i] || it;
       const shade = Math.round(Math.min(1, abs / 76) ** 1.3 * 0.68 * 14) / 14;
-      if (shade !== it._shade) { it.style.setProperty('--shade', shade.toFixed(3)); it._shade = shade; }
+      if (shade !== it._shade) { card.style.setProperty('--w-shade', shade.toFixed(3)); it._shade = shade; }
       const dir = vertical ? (d > 0 ? 180 : 0) : (d > 0 ? 90 : 270);
-      if (dir !== it._dir) { it.style.setProperty('--shade-dir', `${dir}deg`); it._dir = dir; }
+      if (dir !== it._dir) { card.style.setProperty('--w-shade-dir', `${dir}deg`); it._dir = dir; }
     }
     const rt = ringTransform();
     if (rt !== lastRt) {
@@ -363,7 +364,7 @@ function createRibbon(section, strips) {
     for (let k = 0; k < ticks.length; k++) {
       const fill = (Math.round(clamp(pos + 1 - k, 0, 1) * 50) / 50).toFixed(2);
       if (fill !== ticks[k]._fill) {
-        ticks[k].style.setProperty('--fill', fill);
+        ticks[k].style.setProperty('--w-fill', fill);
         ticks[k]._fill = fill;
       }
     }
@@ -398,9 +399,6 @@ function createRibbon(section, strips) {
     if (announce && statusEl) statusEl.textContent = `Project ${f + 1} of ${N}: ${titles[f]}`;
     readWant = f;
     readDone = -1;   // a new card in front always plays its tape-snap + sticker-slap moment
-    // warm the first screenshot of the project in front, so its sheet opens on a loaded image
-    clearTimeout(warmTimer);
-    warmTimer = setTimeout(() => R?.warm?.(f), 400);
   }
 
   /* ---------- the motion moment: corner washi tapes snap on, tool stickers slap in left to right ---------- */
@@ -783,7 +781,8 @@ function createRibbon(section, strips) {
     items.forEach((li, i) => {
       resetCard(i);
       li.style.transform = ''; li.style.opacity = ''; li.style.visibility = ''; li.style.filter = '';
-      li.style.removeProperty('--shade'); li.style.removeProperty('--shade-dir');
+      li.style.removeProperty('--w-shade'); li.style.removeProperty('--w-shade-dir');
+      cards[i]?.style.removeProperty('--w-shade'); cards[i]?.style.removeProperty('--w-shade-dir');
       li._vis = li._op = li._shade = li._dir = li._tf = undefined;
     });
     opens.forEach((a) => a?.removeAttribute('tabindex'));
@@ -791,7 +790,7 @@ function createRibbon(section, strips) {
     ['--card-w', '--card-h', '--band-h', '--persp', '--ring-r'].forEach((p) => stage.style.removeProperty(p));
     ribbon.style.transform = '';
     reader.style.transform = '';
-    ticks.forEach((t) => { t.style.removeProperty('--fill'); t._fill = undefined; });
+    ticks.forEach((t) => { t.style.removeProperty('--w-fill'); t._fill = undefined; });
     readWant = readDone = -1;
   }
 
@@ -858,7 +857,27 @@ function createRibbon(section, strips) {
   window.addEventListener('touchcancel', onTouchEnd, { passive: true });
   pin.addEventListener('keydown', onKey);
   document.addEventListener('keydown', onDocKey);
-  pin.addEventListener('focusin', onFocusIn);
+  pin.addEventListener('focusin', (e) => {
+    onFocusIn(e);
+    const li = e.target instanceof Element ? e.target.closest('[data-ribbon-item]') : null;
+    if (li) {
+      const i = items.indexOf(li);
+      if (i >= 0) {
+        clearTimeout(warmTimer);
+        warmTimer = setTimeout(() => R?.warm?.(i), 120);
+      }
+    }
+  });
+  stage.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const li = e.target instanceof Element ? e.target.closest('[data-ribbon-item]') : null;
+    if (!li) return;
+    const i = items.indexOf(li);
+    if (i >= 0 && (mode === 'list' || i === front)) {
+      clearTimeout(warmTimer);
+      warmTimer = setTimeout(() => R?.warm?.(i), 140);
+    }
+  }, { passive: true });
   stage.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerup', onPointerUp);

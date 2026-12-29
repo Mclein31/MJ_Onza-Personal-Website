@@ -364,6 +364,9 @@
   filter: drop-shadow(0 1px 1px rgba(14, 26, 79, .2)) drop-shadow(0 8px 8px rgba(14, 26, 79, .18));
   transition: filter 200ms var(--ease-out);
 }
+@media (pointer: coarse) {
+  .activity__stats li { filter: drop-shadow(0 5px 7px rgba(14, 26, 79, .24)); }
+}
 
 .activity__stat {
   --r: 0deg;

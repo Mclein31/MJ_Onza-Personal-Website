@@ -61,10 +61,10 @@
 
 import { gsap } from '../../vendor/gsap/index.js';
 import { ScrollTrigger } from '../../vendor/gsap/ScrollTrigger.js';
-import { SplitText } from '../../vendor/gsap/SplitText.js';
 import { lockScroll, unlockScroll, isScrollLocked, applyScrollLock, setLockHandler } from './lock.js';
 import { whenIntroDone } from './intro.js';
 
+const SplitText = null;
 export { lockScroll, unlockScroll, isScrollLocked };
 export { gsap, ScrollTrigger, SplitText };
 
@@ -84,6 +84,7 @@ let lastRefreshW = 0;
 let lastRefreshVH = 0;
 let lastPinCount = 0;
 let pendingForce = false;
+let lastScrollAt = -1e9;
 const prefListeners = new Set();
 
 /* ---------- preference ---------- */
@@ -281,6 +282,11 @@ function countPins() {
 
 function doRefresh(force = false) {
   refreshTimer = 0;
+  const sinceScroll = performance.now() - lastScrollAt;
+  if (!force && hasRefreshedOnce && sinceScroll < 220) {
+    refreshTimer = setTimeout(() => doRefresh(false), Math.max(80, Math.ceil(240 - sinceScroll)));
+    return;
+  }
   const mustRun = force || pendingForce;
   pendingForce = false;
   const h = root.scrollHeight;
@@ -610,7 +616,7 @@ export function initMotion(options = {}) {
     if (!initialised) {
       initialised = true;
       if (Number.isFinite(options.lerp)) lerp = options.lerp;
-      try { gsap.registerPlugin(ScrollTrigger, SplitText); } catch {}
+      try { gsap.registerPlugin(ScrollTrigger); } catch {}
       try { ScrollTrigger.config({ ignoreMobileResize: true }); } catch {}
       watchPreference();
       syncMode();
@@ -618,6 +624,9 @@ export function initMotion(options = {}) {
       try { document.fonts?.ready?.then(() => refresh()); } catch {}
       try { whenIntroDone().then(() => refresh()); } catch {}
       if (document.readyState === 'complete') refresh(); else addEventListener('load', () => refresh(), { once: true });
+      window.addEventListener('scroll', () => {
+        lastScrollAt = performance.now();
+      }, { passive: true });
       // Invalidate cached header height on viewport resize (debounced inside ScrollTrigger/callers).
       let rzTimer = 0;
       window.addEventListener('resize', () => {
@@ -625,12 +634,13 @@ export function initMotion(options = {}) {
         clearTimeout(rzTimer);
         rzTimer = setTimeout(() => refresh(), 180);
       }, { passive: true });
-      // load / loadedmetadata do not bubble: capture them for late media, skipping hidden dialogs;
-      // doRefresh() itself skips ScrollTrigger.refresh() unless page height actually changed.
+      // load / loadedmetadata do not bubble: capture them for late media, skipping hidden dialogs
+      // and images whose width/height attributes already reserve their layout box.
       const late = (e) => {
         const t = e.target;
         if (!(t instanceof HTMLImageElement || t instanceof HTMLVideoElement)) return;
         if (t.closest?.('dialog:not([open])')) return;
+        if (t instanceof HTMLImageElement && t.getAttribute('width') && t.getAttribute('height')) return;
         refresh();
       };
       document.addEventListener('load', late, true);

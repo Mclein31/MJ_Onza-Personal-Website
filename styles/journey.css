@@ -188,7 +188,6 @@
   background-image: var(--grain);
   background-size: var(--grain-size);
   opacity: 0.035;
-  mix-blend-mode: multiply;
   pointer-events: none;
   z-index: 2;
 }

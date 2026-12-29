@@ -54,7 +54,7 @@ function bestSource(img) {
     .map(([u, w]) => ({ u, w: parseInt(w, 10) }))
     .sort((a, b) => a.w - b.w);
   if (!set.length) return img.currentSrc || img.src;
-  const need = Math.min(innerWidth * Math.min(devicePixelRatio || 1, 2), 2400);
+  const need = Math.min(Math.max(1600, innerWidth * Math.min(devicePixelRatio || 1, 2)), 2400);
   const pick = set.find((c) => c.w >= need) || set[set.length - 1];
   return new URL(pick.u, location.href).href;
 }

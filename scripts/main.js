@@ -60,8 +60,25 @@ async function step(name, fn) {
 }
 
 async function boot() {
-  // Start fetching the GSAP bundle now, in parallel with steps 1-2.
+  const flushDeferredCss = () => {
+    try {
+      document.querySelectorAll('link[data-defer-css]').forEach((l) => {
+        if (l.media !== 'all') l.media = 'all';
+      });
+    } catch {}
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target instanceof Element ? e.target.closest('[data-message-open],[data-lightbox],[data-lightbox-target],[data-video-open]') : null;
+    if (t) flushDeferredCss();
+  }, true);
+  if (document.readyState === 'complete') flushDeferredCss();
+  else addEventListener('load', flushDeferredCss, { once: true });
+
+  // Start fetching critical dynamic bundles in parallel with steps 1-2.
   const motionImport = import('./core/motion.js').catch((err) => { console.warn('[site] motion.js not available:', err); return null; });
+  const navImport = import('./core/nav.js').catch((err) => { console.warn('[site] nav.js not available:', err); return null; });
+  const stickersImport = import('./design/stickers.js').catch((err) => { console.warn('[site] stickers.js not available:', err); return null; });
+  const materialImport = import('./design/material.js').catch((err) => { console.warn('[site] material.js not available:', err); return null; });
 
   await step('theme', () => initTheme());
   await step('intro', () => { initIntro(); });
@@ -72,8 +89,9 @@ async function boot() {
   });
   await step('nav', async () => {
     if (!motion) throw new Error('needs motion.js');
-    const { initNav } = await import('./core/nav.js');
-    initNav();
+    const navMod = await navImport;
+    if (!navMod) throw new Error('nav.js did not load');
+    navMod.initNav();
   });
   await step('toast', () => initToast());
   await step('page', () => initPage());
@@ -83,10 +101,19 @@ async function boot() {
   await step('contact', () => initContact());
   await step('stats', () => initStats());
   await step('activity', () => initActivity());
-  await step('stickers', () => import('./design/stickers.js').then((m) => m.init()));
-  for (const [name, fn] of designSteps) await step(name, fn);
-  await step('material', () => import('./design/material.js').then((m) => m.init()));
-  await step('proof', () => import('./design/proof.js').then((m) => m.init()));
+  await Promise.all([
+    step('stickers', async () => {
+      const m = await stickersImport;
+      if (!m) throw new Error('stickers.js did not load');
+      return m.init();
+    }),
+    ...designSteps.map(([name, fn]) => step(name, fn)),
+    step('material', async () => {
+      const m = await materialImport;
+      if (!m) throw new Error('material.js did not load');
+      return m.init();
+    }),
+  ]);
 
   observeDesignAreas({
     onLoaded: () => {

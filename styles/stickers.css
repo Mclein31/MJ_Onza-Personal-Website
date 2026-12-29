@@ -364,6 +364,7 @@ img.deco {
    and lays .stk-peel__flap over it: the white matte back of the sticker, darkest at the fold, with a soft shadow on
    what is under it. .stk-peel__grip is the invisible corner handle (aria-hidden; it is what touch and mouse grab).
    Do not combine with .stk--peel. No gloss: flat colours only. */
+:where(.is-peelable) { position: relative; }
 .is-peelable { -webkit-touch-callout: none; }
 .stk-peel__flap {
   position: absolute;
@@ -376,11 +377,27 @@ img.deco {
 .stk-peel__grip {
   position: absolute;
   z-index: 8;
+  width: min(30px, 56%);
+  height: min(30px, 56%);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+.is-tossable > .stk-peel__grip,
+[data-stk-toss] > .stk-peel__grip {
+  width: min(22px, 34%);
+  height: min(22px, 34%);
+}
+@media (pointer: coarse) {
+  .stk-peel__grip { width: min(40px, 56%); height: min(40px, 56%); }
+  .is-tossable > .stk-peel__grip,
+  [data-stk-toss] > .stk-peel__grip { width: min(28px, 34%); height: min(28px, 34%); }
+}
+.stk-peel__grip--br { right: calc(-1 * var(--stk-cut, 0px)); bottom: calc(-1 * var(--stk-cut, 0px)); }
+.stk-peel__grip--tr { right: calc(-1 * var(--stk-cut, 0px)); top: calc(-1 * var(--stk-cut, 0px)); }
+.stk-peel__grip--bl { left: calc(-1 * var(--stk-cut, 0px)); bottom: calc(-1 * var(--stk-cut, 0px)); }
+.stk-peel__grip--tl { left: calc(-1 * var(--stk-cut, 0px)); top: calc(-1 * var(--stk-cut, 0px)); }
 @media (hover: hover) and (pointer: fine) {
   .stk-peel__grip { cursor: grab; }
   .is-peelable.is-peeling .stk-peel__grip { cursor: grabbing; }
