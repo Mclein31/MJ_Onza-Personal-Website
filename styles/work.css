@@ -310,6 +310,7 @@ dialog.work__sheet,
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -398,6 +399,10 @@ dialog.work__sheet,
   .rcard__tbadge { --stk-cut: 2px; }
   .rcard__unit { display: none; }
 }
+@container rcard (max-width: 295px) {
+  .rcard__strip { --stk-sz: 18px; gap: 5px; padding-inline: 8px; }
+  .rcard__stickers { gap: 1.5px; }
+}
 
 /* ==========================================================================
    LIST (default: no JS, reduced motion, very short screens)
@@ -426,7 +431,7 @@ dialog.work__sheet,
    RIBBON / WHEEL (JS + motion on, at least 520px tall)
    ========================================================================== */
 @media (min-height: 520px) {
-  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) { padding-top: 0; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) { padding-top: 0; scroll-margin-top: 0; }
   /* The pin's scroll runway (4 steps), reserved before work.js pins the section so nothing below jumps when it does;
      once pinned (.is-pinned) ScrollTrigger's pin spacer holds exactly this length instead. */
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list):not(.is-pinned)::after {
@@ -440,7 +445,7 @@ dialog.work__sheet,
     grid-template-rows: auto minmax(0, 1fr) auto;
     height: 100svh;
     padding-top: calc(var(--nav-h) + clamp(12px, 3vh, 36px));
-    padding-bottom: clamp(12px, 2.4vh, 26px);
+    padding-bottom: max(clamp(12px, 2.4vh, 26px), env(safe-area-inset-bottom));
     overflow: clip;
   }
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__head { margin-bottom: 0; align-items: end; }
@@ -638,6 +643,11 @@ dialog.work__sheet,
     border-radius: 4px;
     box-shadow: inset 0 0 0 1px var(--w-rule), 0 4px 10px -5px rgba(14, 26, 79, 0.28);
   }
+  .work__arrows .btn--icon:not(:disabled):active {
+    background: var(--w-cobalt);
+    color: #FFFFFF;
+    transform: scale(0.95);
+  }
   @media (hover: hover) and (pointer: fine) {
     .work__arrows .btn--icon:hover {
       background: var(--w-cobalt);
@@ -659,14 +669,33 @@ dialog.work__sheet,
 
 /* WHEEL: phones and the Duo folded / unfolded portrait */
 @media (max-width: 720px) and (min-height: 520px) {
-  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__pin { padding-top: calc(var(--nav-h) + 10px); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__head { row-gap: 6px; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__pin {
+    height: 100svh;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    padding-top: calc(var(--nav-h) + 8px);
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__head { grid-row: 1; row-gap: 4px; }
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__head > h2 { font-size: min(var(--t-h2), 9vw); }
+  /* Keep project counter, progress ticks and Prev/Next buttons directly below the heading so mobile browser bottom bars
+     never cover them and visitors can tap Prev/Next immediately from project 01 through 05 */
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__bar {
+    grid-row: 2;
+    position: relative;
+    z-index: 6;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__bar > .work__more { display: none; }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__ticks { max-width: none; }
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__stage {
-    --card-w: min(80vw, 400px);
+    grid-row: 3;
+    --card-w: min(82vw, 400px);
     --persp: calc(var(--card-w) * 3.2);
     perspective-origin: 50% 50%;
-    mask-image: linear-gradient(to bottom, transparent, #000 11%, #000 89%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
   }
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon { transform: rotateY(-9deg) rotateZ(-2deg); }
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item {
@@ -675,6 +704,12 @@ dialog.work__sheet,
       rotateX(calc(var(--d) * -40deg))
       translateZ(calc(var(--card-w) * 1.35));
   }
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .ribbon__item :is(.rcard__role, .rcard__chips, .rcard__open) {
+    transition-duration: 200ms;
+  }
+  .work.is-ribbon:not(.is-list) .ribbon__item.is-front .rcard__open { transition-delay: 0ms; }
+  /* Hide the horizontal-rail read-head tab on the vertical wheel so it never overlaps cards rolling vertically */
+  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__reader { display: none; }
   /* The wheel's navy shadow on the paper behind it */
   .work.is-ribbon.is-wheel:not(.is-list) .work__stage::before {
     content: '';
@@ -686,7 +721,7 @@ dialog.work__sheet,
     margin: calc(var(--card-h, 300px) * -1.15 + 26px) 0 0 calc(var(--card-w) * -0.65 + 18px);
     border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(closest-side, rgba(14, 26, 79, 0.18), rgba(14, 26, 79, 0.06) 62%, transparent);
+    background: radial-gradient(closest-side, rgba(14, 26, 79, 0.14), rgba(14, 26, 79, 0.05) 62%, transparent);
   }
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard { --pad: 14px; --stk-cut: 6px; }
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__tape { --tape-w: 58px; --tape-h: 17px; top: -9px; }
@@ -696,11 +731,6 @@ dialog.work__sheet,
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__plat,
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__sep { display: none; }
   :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .rcard__chips { flex-wrap: nowrap; overflow: hidden; margin: 8px 0 10px; mask-image: linear-gradient(to right, #000 80%, transparent); }
-  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__reader-tab { width: 34px; height: 13px; margin-left: -17px; }
-
-  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__bar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; }
-  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__bar > .work__more { display: none; }
-  :is(.work.is-ribbon, .has-reveal .work):not(.is-list) .work__ticks { max-width: none; }
 }
 
 /* LIST on phones: one card per row, compact */

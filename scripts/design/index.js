@@ -55,6 +55,7 @@ export function loadDesignArea(name) {
   const p = (async () => {
     const mod = await import(`./${name}.js`);
     if (typeof mod.init === 'function') await mod.init();
+    try { document.dispatchEvent(new CustomEvent('design:area-ready', { detail: { name } })); } catch {}
     return mod;
   })().catch((err) => {
     loaded.delete(name);
@@ -148,6 +149,25 @@ export function observeDesignAreas({ onLoaded, onError } = {}) {
     const name = areaForTarget(id);
     if (name) trigger(name);
   };
+
+  const onFirstScrollIntent = () => {
+    window.removeEventListener('scroll', onFirstScrollIntent);
+    window.removeEventListener('touchstart', onFirstScrollIntent);
+    window.removeEventListener('wheel', onFirstScrollIntent);
+    trigger('work');
+  };
+  if (window.scrollY > 8) {
+    trigger('work');
+  } else {
+    window.addEventListener('scroll', onFirstScrollIntent, { passive: true });
+    window.addEventListener('touchstart', onFirstScrollIntent, { passive: true });
+    window.addEventListener('wheel', onFirstScrollIntent, { passive: true });
+    cleanups.push(() => {
+      window.removeEventListener('scroll', onFirstScrollIntent);
+      window.removeEventListener('touchstart', onFirstScrollIntent);
+      window.removeEventListener('wheel', onFirstScrollIntent);
+    });
+  }
 
   document.addEventListener('click', onClick, true);
   document.addEventListener('nav:change', onNav);

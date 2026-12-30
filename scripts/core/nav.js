@@ -290,8 +290,17 @@ export function initNav({ initialHash = true } = {}) {
       const stop = () => { mine = false; };
       const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
       evs.forEach((t) => window.addEventListener(t, stop, { once: true, passive: true }));
+      const reaim = () => {
+        if (token !== landToken || !mine || isScrollLocked()) return;
+        const off = el ? targetY(el) - window.scrollY : -window.scrollY;
+        if (Math.abs(off) > 6) scrollTo(targetY(el));
+      };
+      document.addEventListener('design:area-ready', reaim);
+      document.addEventListener('motion:refresh', reaim);
       const finish = () => {
         evs.forEach((t) => window.removeEventListener(t, stop));
+        document.removeEventListener('design:area-ready', reaim);
+        document.removeEventListener('motion:refresh', reaim);
         if (token === landToken) { jumping = false; ref = window.scrollY; dir = 0; }   // the jump itself must not count as a scroll-down
       };
       let tries = 0, lastY = -1, still = 0;

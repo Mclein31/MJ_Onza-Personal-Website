@@ -49,7 +49,8 @@ const DEG = Math.PI / 180;
 // neighbours sit further out and the next ones show at the edges (was theta 38, radius 1.52).
 const H = { theta: 30, radius: 2.2, persp: 2.6, tilt: -8 };
 const V = { theta: 40, radius: 1.44, persp: 2.6, tiltY: -9, tiltZ: -2 };
-const SPRING = { w: 12.5, z: 0.64 };       // stepping: natural frequency (rad/s), damping ratio (a small settle)
+const SPRING = { w: 12.5, z: 0.64 };       // stepping (desktop horizontal ribbon): natural frequency (rad/s), damping ratio
+const SPRING_WHEEL = { w: 26, z: 1 };      // phone vertical wheel: crisp, critically damped so active cards never lag or overshoot
 const SPRING_DRAG = { w: 32, z: 1 };       // under the mouse: stiff, no overshoot
 const TILT_MAX = 6;                        // pointer tilt, degrees (fine pointers)
 const SLAP_DELAY = 70;                     // ms after front settle before the first tool sticker slaps in
@@ -348,12 +349,16 @@ function createRibbon(section, strips) {
       // only cards about to turn edge-on fade, so nothing pops at the visibility cut
       const op = Math.round(clamp((100 - abs) / 24, 0, 1) * 20) / 20;
       if (op !== it._op) { it.style.opacity = String(op); it._op = op; }
-      // turned cards darken in cool navy; --w-shade is registered non-inherited on .rcard so its ~55 children never restyle
+      // turned cards darken in cool navy; active front zone (|d| <= 0.52) stays completely clear (0) so active cards never hold a dark veil
       const card = cards[i] || it;
-      const shade = Math.round(Math.min(1, abs / 76) ** 1.3 * 0.68 * 14) / 14;
+      const dead = theta * 0.52;
+      const rawShade = abs <= dead ? 0 : Math.min(1, (abs - dead) / Math.max(1, 82 - dead)) ** 1.15 * (vertical ? 0.38 : 0.62);
+      const shade = Math.round(rawShade * 100) / 100;
       if (shade !== it._shade) { card.style.setProperty('--w-shade', shade.toFixed(3)); it._shade = shade; }
-      const dir = vertical ? (d > 0 ? 180 : 0) : (d > 0 ? 90 : 270);
-      if (dir !== it._dir) { card.style.setProperty('--w-shade-dir', `${dir}deg`); it._dir = dir; }
+      if (shade > 0) {
+        const dir = vertical ? (d > 0 ? 180 : 0) : (d > 0 ? 90 : 270);
+        if (dir !== it._dir) { card.style.setProperty('--w-shade-dir', `${dir}deg`); it._dir = dir; }
+      }
     }
     const rt = ringTransform();
     if (rt !== lastRt) {
@@ -504,7 +509,7 @@ function createRibbon(section, strips) {
     }
     const dt = Math.min(0.05, (now - (last || now - 16.7)) / 1000);
     last = now;
-    const sp = dragging ? SPRING_DRAG : SPRING;
+    const sp = dragging ? SPRING_DRAG : (mode === 'v' ? SPRING_WHEEL : SPRING);
     const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
     for (let k = 0; k < n; k++) {
       vel += (sp.w * sp.w * (target - pos) - 2 * sp.z * sp.w * vel) * h;
@@ -595,8 +600,8 @@ function createRibbon(section, strips) {
     const dist = Math.abs(o.y - y) / step;
     tween = gsap.to(o, {
       y,
-      duration: Math.min(0.9, 0.42 + 0.12 * dist),
-      ease: 'power2.inOut',
+      duration: mode === 'v' ? Math.min(0.45, 0.26 + 0.08 * dist) : Math.min(0.9, 0.42 + 0.12 * dist),
+      ease: mode === 'v' ? 'power2.out' : 'power2.inOut',
       onUpdate: () => window.scrollTo({ top: o.y, behavior: 'instant' }),
       onComplete: () => { tween = null; pending = null; lastIdx = restIdx = i; },
     });
@@ -640,9 +645,9 @@ function createRibbon(section, strips) {
       onUpdate: (self) => { target = self.progress * (N - 1); kick(); },
       snap: {
         snapTo: (v) => snapIndex(v * (N - 1)) / (N - 1),
-        duration: { min: 0.3, max: 0.6 },
-        delay: 0.05,
-        ease: 'power2.inOut',
+        duration: mode === 'v' ? { min: 0.16, max: 0.32 } : { min: 0.26, max: 0.52 },
+        delay: mode === 'v' ? 0.02 : 0.05,
+        ease: mode === 'v' ? 'power2.out' : 'power2.inOut',
         inertia: false,
         onStart: () => { snapping = true; },
         onInterrupt: () => { snapping = false; gestureFrom = idxAtScroll(); },

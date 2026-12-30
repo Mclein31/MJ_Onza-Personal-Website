@@ -5,12 +5,18 @@ project: Personal Website
 tags:
   - changelog
   - history
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 ---
 
 # 📜 Personal Website — Changelog
 
 Newest first. Entries dated 2026-10-31 and older (including the versioned 1.0.0–3.0.0 releases) are archived verbatim in [archive/CHANGELOG_ARCHIVE.md](archive/CHANGELOG_ARCHIVE.md).
+
+## 2026-12-30 — Phone Work wheel polish: visible project nav bar and instant active-card brightness
+- **Phone project navigation bar** (`styles/work.css`, `scripts/design/index.js`, `scripts/core/nav.js`): moved `.work__bar` (`01/05` counter, progress ticks, and `<` / `>` buttons) into grid row 2 directly under `.work__head` (`z-index: 6`) on `@media (max-width: 720px) and (min-height: 520px)` so Safari/Chrome mobile bottom toolbars never cover the controls while `.work__pin` (`height: 100svh`) is pinned, making Previous/Next buttons immediately visible and tappable from Project `01/05` through `05/05`. Added `scroll-margin-top: 0` on pinned `.work` (overriding `base.css` `[id] { scroll-margin-top: var(--header-h) }`), preloaded `work.js` on first `scroll` / `touchstart` / `wheel` intent after initial load, and re-aimed `nav.js` `land()` on `design:area-ready` / `motion:refresh` so tapping `"See the work →"` lands flush at `workTop = 0`.
+- **Active card shadow & settle** (`scripts/design/work.js`, `styles/work.css`): added a front-card shade dead-zone (`|d| <= 0.52` → `--w-shade: 0.000`, holding `--w-shade-dir` steady while `shade === 0`) so active cards on the wheel never carry a dark navy veil or flip gradient direction across `d = 0`; switched the phone vertical wheel (`mode === 'v'`) to a critically damped spring (`SPRING_WHEEL = { w: 26, z: 1 }`), faster `ScrollTrigger` snap (`0.16–0.32s`, `delay: 0.02`, `power2.out`) and button scroll (`power2.out`), `200ms` zero-delay front-card detail reveal, and a tighter `6%..94%` vertical stage mask.
+- **Phone card & stage polish** (`styles/work.css`): hid the horizontal-rail `.work__reader` blue tab on the vertical phone wheel so it no longer overlaps cards/CTAs, added `:active` press feedback on `.work__arrows .btn--icon`, and added `overflow: hidden` + `@container rcard (max-width: 295px)` badge sizing so `"8 of 24"` on compact phone cards is never clipped.
+- **Verified**: Playwright phone (`390×664` mobile browser height, `320×568`, `390×844`, `430×932`), tablet (`768×1024`), and desktop (`1440×900`) layout & interaction checks — `.work__bar` at `y = 156..200px` on `390×664`, `<` / `>` taps and touch swipes step `01 ↔ 05` with `frontShade = 0.000`, desktop horizontal ribbon unchanged (`readerVisible = true`), `0` horizontal overflow, `0` console/page errors, `node --test tests/stats-api.node.mjs` 4/4 passed.
 
 ## 2026-12-29 — Phone and tablet performance pass (load, Work jank, scroll refreshes, textures, overdraw)
 - **Batch 1 — `#work` lazy boundary, cover `800w` variants & sheet preload** (`scripts/design/index.js`, `scripts/design/work.js`, `index.html`, `scripts/core/viewer.js`, `assets/images/projects/{advancare,medcore,servio,mulat}-1-800.webp`): tightened `#work` `rootMargin` from `'900px 0px'` (which intersected `#work` at `scrollY = 0` below the `100svh` hero) to `'0px 0px -24px 0px'` with a capture-phase `a[href*="#"]` listener for instant anchor jumps; switched `.rcard__tbadge` tool icons from `eager` to `lazy`; stopped `setFront()` from warming hidden `<dialog class="work__sheet">` slides during passive scrolling (warming on `focusin` / mouse `pointerover` instead); added `800w` responsive cover/slide-1 variants and set a `1600w` floor in `viewer.js` `bestSource()` so lightbox zoom keeps full resolution (`1600w`–`2400w`).
